@@ -15,3 +15,15 @@ WAV : 44,1 kHz, 16 bits, mono. La boucle est fondue automatiquement.
 Son trouvé en ligne : noter ici sa source et sa licence (usage commercial obligatoire).
 
 ## Sources
+Enregistrements « USC Cinema and/or the Sunset Editorial Collection », déposés sur Archive.org
+sous licence CC0 (usage commercial permis, sans mention obligatoire). Extraits recoupés et ajustés en volume.
+À vérifier avant la vente : la licence est celle affichée par Archive.org, copie d'écran à garder.
+
+| Fichier | Original | Page |
+|---|---|---|
+| `mer.wav` | G53-13-Distant Waves on Rocks | archive.org/details/GOLD_TAPE_53_54_Water |
+| `vent.wav` | G56-25-Low Wind | archive.org/details/GOLD_TAPE_55_56_Weather-Wind |
+| `porte.wav` | R26-04-Castle Door or Gate | archive.org/details/Red_Library_Doors |
+| `clef.wav` | R09-44-Unlocking a Door | archive.org/details/Red_Library_Doors |
+| `erreur.wav` | R09-12-Wooden Thuds and Slams | archive.org/details/Red_Library_Doors |
+| `mensonge.wav` | G19-15-Single Clock Tower Hits | archive.org/details/GOLD_TAPE_19_20_Bells_Buzzers |

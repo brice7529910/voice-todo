@@ -1,6 +1,6 @@
 // Sons enregistrés du dossier sons/. Un fichier absent est simplement ignoré.
 const CLE = 'porte1576-son';
-const VOLUME = { mer: 0.35, vent: 0.25, porte: 0.8, clef: 0.9, erreur: 0.6, mensonge: 0.8 };
+const VOLUME = { mer: 0.6, vent: 0.45, porte: 0.8, clef: 0.9, erreur: 0.6, mensonge: 0.8 };
 const BOUCLES = ['mer', 'vent'], FONDU = 1.5;
 
 export function sons() {
