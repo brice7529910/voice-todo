@@ -1,0 +1,26 @@
+{
+  "name": "qui-a-rouvert-la-porte",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Jeu de piste — Ville-Close de Concarneau, janvier 1576. Coque Android (Capacitor).",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "sync": "npm run build && cap sync android",
+    "android": "npm run sync && cap open android",
+    "test": "npm run build && node tests/coque.js"
+  },
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "^9.0.0",
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/preferences": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "esbuild": "^0.28.2"
+  }
+}

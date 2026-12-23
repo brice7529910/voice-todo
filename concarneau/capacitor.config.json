@@ -1,0 +1,11 @@
+{
+  "appId": "fr.quiarouvertlaporte.jeu",
+  "appName": "Qui a rouvert la porte ?",
+  "webDir": "www",
+  "backgroundColor": "#0d1113",
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
+}

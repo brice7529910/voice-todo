@@ -1,0 +1,31 @@
+# Qui a rouvert la porte ? — coque Android (Capacitor)
+
+Jeu de piste, Ville-Close de Concarneau, janvier 1576. Indépendant de La Dernière Pêche.
+
+## Générer l'appli sur le PC
+1. Installer Node 24 ou plus et Android Studio (il fournit le SDK et Java 21).
+2. Dans ce dossier : `npm install`
+3. `npm run android` : prépare le jeu et ouvre Android Studio.
+4. Brancher le téléphone (débogage USB activé), bouton ▶.
+   Ou menu Build > Generate APKs pour obtenir un fichier APK.
+
+## Mettre à jour le jeu
+Remplacer `jeu/index.html` par la nouvelle version du chat, puis `npm run android`.
+Ne jamais modifier `www/` (généré).
+
+## Ce que fait la coque (`src/natif.js`)
+- Sauvegarde hors ligne : doublée dans le stockage natif, restaurée si le WebView la perd.
+- Voix du téléphone pour « Écouter ».
+- Bouton Retour : ferme la fenêtre, puis carte, puis sortie.
+- « Prendre la photo » ouvre l'appareil, « Mettre ma photo » la galerie. Aucune permission photo.
+
+`npm test` : 7 contrôles dans Chromium (Playwright requis), pont natif simulé.
+
+## Avant publication
+- `appId` `fr.quiarouvertlaporte.jeu` : provisoire, définitif une fois publié. Il figure dans
+  `capacitor.config.json` et dans `android/` (build.gradle, strings.xml, dossier de MainActivity).
+- Icône provisoire : `icone/icone.svg`. À remplacer dans Android Studio (New > Image Asset).
+- Paiement : le bouton 5,99 € ouvre encore la suite gratuitement.
+- Les photos des joueurs restent dans l'appli : désinstaller les efface.
+- Diplôme : l'appui long pour l'enregistrer ne marche pas dans l'appli, capture d'écran seulement.
+- Écran « Tes photos » : outil de construction, à retirer.

@@ -26,6 +26,11 @@ Réponses : courtes, directes, en français, sans intro ni conclusion. Ne pas va
 - APK : `.github/workflows/android.yml` (npm ci → tests → `expo prebuild` → `gradlew assembleRelease`, signé clé de debug) → artefact `la-derniere-peche-apk`. Dossiers `mobile/android`, `mobile/ios` générés, jamais édités à la main : tout passe par `mobile/app.json`.
 - Identifiant `fr.dernierepeche.jeu` (Android et iOS). Version : `mobile/app.json` (version + versionCode/buildNumber à incrémenter à chaque publication).
 
+## Autre jeu : `concarneau/` (Capacitor)
+- « Qui a rouvert la porte ? », Ville-Close de Concarneau, 1576. Projet autonome, rien de partagé avec La Dernière Pêche. Voir `concarneau/README.md`.
+- `concarneau/jeu/index.html` = export du chat, jamais modifié ici. Le natif est dans `concarneau/src/natif.js`. Test : `cd concarneau && npm test`.
+- APK : `.github/workflows/concarneau.yml` → artefact `concarneau-debug-apk`.
+
 ## Moteur (repères)
 - `has(key)` : `i:ID` indice, `q:perso.qid` question, `c:Cx` conclusion, sinon flag.
 - Sauvegarde localStorage `ENG1:derniere-peche` (SCHEMA 2). Options `ENG1:options`.

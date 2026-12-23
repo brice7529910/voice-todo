@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <!-- Icône PROVISOIRE : la clef du jeu. Zone sûre Android = cercle de 66 au centre. -->
+  <defs><linearGradient id="or" x1="0" y1="0" x2="80" y2="190" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#ffe08a"/><stop offset=".45" stop-color="#c98f12"/><stop offset=".6" stop-color="#f7cf55"/><stop offset="1" stop-color="#7d5508"/></linearGradient></defs>
+  <g transform="rotate(35 54 54) translate(41 24) scale(.32)">
+    <rect x="19" y="11" width="42" height="42" fill="none" stroke="url(#or)" stroke-width="10"/>
+    <rect x="28" y="54" width="24" height="9" fill="url(#or)"/><rect x="34" y="55" width="12" height="126" rx="2" fill="url(#or)"/>
+    <rect x="44" y="132" width="24" height="10" fill="url(#or)"/><rect x="44" y="149" width="18" height="10" fill="url(#or)"/><rect x="44" y="166" width="24" height="10" fill="url(#or)"/>
+  </g>
+</svg>
