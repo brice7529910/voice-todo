@@ -29,7 +29,7 @@ window.__retour = () => Capacitor.fromNative({ callbackId: __ev.backButton, plug
   const srv = http.createServer((q, r) => {
     const f = path.join(W, q.url === '/' ? 'index.html' : path.basename(q.url));
     if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); }
-    r.setHeader('Content-Type', f.endsWith('.js') ? 'text/javascript' : 'text/html'); r.end(fs.readFileSync(f));
+    r.setHeader('Content-Type', f.endsWith('.js') ? 'text/javascript' : f.endsWith('.css') ? 'text/css' : 'text/html'); r.end(fs.readFileSync(f));
   }).listen(0);
   const url = `http://localhost:${srv.address().port}/`;
   const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
@@ -52,6 +52,23 @@ window.__retour = () => Capacitor.fromNative({ callbackId: __ev.backButton, plug
   await p.waitForTimeout(50);
   assert.equal(await p.evaluate(k => __natif[k] === localStorage.getItem(k), KEY), true);
   ok('sauvegarde doublée côté natif');
+
+  // Effets : on triche sur l'état enregistré puis on force un redessin, comme le jeu le fait.
+  const simule = (champ, val) => p.evaluate(([k, c, v]) => {
+    window.__vib = []; navigator.vibrate = m => { __vib.push(m); return true; };
+    const s = JSON.parse(localStorage.getItem(k)); s[c] = v; localStorage.setItem(k, JSON.stringify(s));
+    document.getElementById('app').insertAdjacentHTML('beforeend', '<div class="gain"></div>');
+    return new Promise(r => setTimeout(() => {
+      const x = { vib: __vib.length, eclats: document.querySelectorAll('.eclat').length, rate: document.getElementById('app').classList.contains('rate') };
+      document.querySelector('.gain').remove(); r(x);
+    }, 60));
+  }, [KEY, champ, val]);
+  assert.deepEqual(await simule('er', { 0: 1 }), { vib: 1, eclats: 0, rate: true });
+  assert.deepEqual(await simule('ok', { 0: 1 }), { vib: 1, eclats: 18, rate: true });
+  await p.evaluate(() => document.documentElement.classList.add('calme'));
+  assert.equal((await simule('ok', { 0: 1, 1: 1 })).eclats, 0);
+  await simule('ok', {});
+  ok('effets : clef gagnée, erreur, et rien en mode calme');
 
   await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForSelector('.ph');
   assert.equal(await vue(), 'lieu'); ok('localStorage vidé : partie restaurée au bon écran');

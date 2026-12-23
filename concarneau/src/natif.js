@@ -4,6 +4,8 @@ import { App } from '@capacitor/app';
 import { Preferences } from '@capacitor/preferences';
 import { TextToSpeech } from '@capacitor-community/text-to-speech';
 
+import { effets } from './effets.js';
+
 const KEY = 'porte1576-v1';
 
 // 1. Sauvegarde : localStorage reste la référence du jeu, doublé dans le stockage natif
@@ -78,6 +80,7 @@ function photo() {
     photo();
     App.addListener('backButton', retour);
   }
+  effets(KEY);
   const s = document.createElement('script');
   s.src = 'jeu.js';
   document.body.append(s);
