@@ -12,6 +12,8 @@ Jeu de piste, Ville-Close de Concarneau, janvier 1576. Indépendant de La Derni�
 ## Mettre à jour le jeu
 Remplacer `jeu/index.html` par la nouvelle version du chat, puis `npm run android`.
 Ne jamais modifier `www/` (généré).
+Les textes clarifiés sont dans `src/textes.js`, appliqués par-dessus le jeu. Si une phrase a changé
+dans le chat, la préparation affiche la correction à revoir.
 
 ## Ce que fait la coque (`src/natif.js`)
 - Sauvegarde hors ligne : doublée dans le stockage natif, restaurée si le WebView la perd.
@@ -24,6 +26,7 @@ Ne jamais modifier `www/` (généré).
 - « Prendre la photo » ouvre l'appareil, « Mettre ma photo » la galerie. Aucune permission photo.
 
 `npm test` : 10 contrôles dans Chromium (Playwright requis), pont natif simulé.
+Puis une partie entière jouée avec les bonnes réponses, en Enquête et en Promenade.
 
 ## Avant publication
 - `appId` `fr.quiarouvertlaporte.jeu` : provisoire, définitif une fois publié. Il figure dans

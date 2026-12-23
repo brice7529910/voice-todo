@@ -10,7 +10,7 @@
     "build": "node scripts/build.js",
     "sync": "npm run build && cap sync android",
     "android": "npm run sync && cap open android",
-    "test": "npm run build && node tests/coque.js"
+    "test": "npm run build && node tests/coque.js && node tests/partie.js"
   },
   "dependencies": {
     "@capacitor-community/text-to-speech": "^9.0.0",

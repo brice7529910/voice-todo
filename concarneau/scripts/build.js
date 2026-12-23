@@ -7,7 +7,19 @@ const html = fs.readFileSync(path.join(R, 'jeu/index.html'), 'utf8');
 const a = html.indexOf('<script>'), b = html.lastIndexOf('</script>');
 if (a < 0 || b < a || html.indexOf('<script', a + 1) !== -1)
   throw new Error('jeu/index.html : un seul bloc <script> attendu. Adapter scripts/build.js.');
-const jeu = html.slice(a + 8, b);
+let jeu = html.slice(a + 8, b);
+const ratees = [];
+for (const [avant, apres] of require('../src/textes.js')) {
+  if (jeu.includes(avant)) jeu = jeu.split(avant).join(apres);
+  else if (!jeu.includes(apres)) ratees.push(avant);
+}
+if (ratees.length) {
+  console.warn(`\n/!\\ ${ratees.length} texte(s) du jeu ont changé, correction non appliquée. À revoir dans src/textes.js :`);
+  ratees.forEach(t => console.warn('  - ' + t.slice(0, 110)));
+  if (process.env.CI) process.exitCode = 1;
+}
+require('esbuild').transformSync(jeu); // arrête ici si une correction casse le script
+
 if (!jeu.includes('const KEY="porte1576-v1"'))
   throw new Error('Clé de sauvegarde changée dans le jeu : la reporter dans src/natif.js et ici.');
 
