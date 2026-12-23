@@ -19,9 +19,11 @@ Ne jamais modifier `www/` (généré).
 - Bouton Retour : ferme la fenêtre, puis carte, puis sortie.
 - Effets (`src/effets.js`, `src/effets.css`) : lanterne, transitions, éclats de clef, vibrations.
   Coupés par « Aucune animation » dans Confort (les vibrations restent).
+- Sons (`src/sons.js`) : vrais enregistrements à déposer dans `sons/`, voir `sons/LISEZMOI.md`.
+  Bouton « Sons » dans Confort.
 - « Prendre la photo » ouvre l'appareil, « Mettre ma photo » la galerie. Aucune permission photo.
 
-`npm test` : 8 contrôles dans Chromium (Playwright requis), pont natif simulé.
+`npm test` : 10 contrôles dans Chromium (Playwright requis), pont natif simulé.
 
 ## Avant publication
 - `appId` `fr.quiarouvertlaporte.jeu` : provisoire, définitif une fois publié. Il figure dans

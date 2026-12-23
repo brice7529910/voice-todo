@@ -1,12 +1,12 @@
 // Effets : réagissent à ce que le jeu enregistre, sans toucher à son code.
-export function effets(KEY) {
+export function effets(KEY, jouer) {
   const app = document.getElementById('app'), d = document.getElementById('d');
   const lire = () => {
     let s = {};
     try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
     const vrais = o => Object.values(o || {}).filter(Boolean).length;
     return {
-      vue: s.v + ':' + s.i, clefs: vrais(s.ok), mensonges: vrais(s.me),
+      v: s.v || 'accueil', vue: s.v + ':' + s.i, clefs: vrais(s.ok), mensonges: vrais(s.me),
       erreurs: Object.values(s.er || {}).reduce((a, b) => a + b, 0),
     };
   };
@@ -31,9 +31,10 @@ export function effets(KEY) {
   const voir = () => {
     const s = lire(), a = av; av = s;
     if (s.vue !== a.vue) marque('entre', 340);
-    if (s.clefs === a.clefs + 1) { vibre([40, 60, 120]); eclats(); }
-    if (s.erreurs > a.erreurs) { vibre(180); marque('rate', 420); }
-    if (s.mensonges > a.mensonges) vibre([30, 40, 30, 40, 160]);
+    if (a.v === 'accueil' && s.v !== 'accueil') jouer('porte');
+    if (s.clefs === a.clefs + 1) { vibre([40, 60, 120]); eclats(); jouer('clef'); }
+    if (s.erreurs > a.erreurs) { vibre(180); marque('rate', 420); jouer('erreur'); }
+    if (s.mensonges > a.mensonges) { vibre([30, 40, 30, 40, 160]); jouer('mensonge'); }
   };
   const o = new MutationObserver(voir);
   o.observe(app, { childList: true }); o.observe(d, { childList: true });

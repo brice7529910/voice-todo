@@ -5,6 +5,7 @@ import { Preferences } from '@capacitor/preferences';
 import { TextToSpeech } from '@capacitor-community/text-to-speech';
 
 import { effets } from './effets.js';
+import { sons } from './sons.js';
 
 const KEY = 'porte1576-v1';
 
@@ -80,7 +81,7 @@ function photo() {
     photo();
     App.addListener('backButton', retour);
   }
-  effets(KEY);
+  effets(KEY, sons());
   const s = document.createElement('script');
   s.src = 'jeu.js';
   document.body.append(s);

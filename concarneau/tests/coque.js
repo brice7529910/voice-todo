@@ -6,6 +6,8 @@ const R = path.join(__dirname, '..'), W = path.join(R, 'www'), KEY = 'porte1576-
 const pont = fs.readFileSync(path.join(R, 'node_modules/@capacitor/android/capacitor/src/main/assets/native-bridge.js'), 'utf8');
 
 const faux = `
+{ const o = AudioBufferSourceNode.prototype.start; window.__sons = [];
+AudioBufferSourceNode.prototype.start = function () { __sons.push([this.loop, +this.buffer.duration.toFixed(1)]); window.__ctx = this.context; return o.apply(this, arguments); }; }
 window.__natif = JSON.parse(sessionStorage.getItem('natif') || '{}'); window.__appels = [];
 window.androidBridge = { postMessage(m) {
   const c = JSON.parse(m); if (!c.pluginId) return;
@@ -25,8 +27,19 @@ ${pont}
 window.__retour = () => Capacitor.fromNative({ callbackId: __ev.backButton, pluginId: 'App', methodName: 'addListener', success: true, save: true, data: { canGoBack: false } });
 `;
 
+// WAV d'essai : chaque son a sa durée, pour savoir lequel est joué.
+const DUREES = { mer: 8, vent: 7, porte: 2, clef: 1, erreur: 0.5, mensonge: 3 };
+const wav = d => {
+  const n = Math.round(d * 44100) * 2, b = Buffer.alloc(44 + n);
+  b.write('RIFF', 0); b.writeUInt32LE(36 + n, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20);
+  b.writeUInt16LE(1, 22); b.writeUInt32LE(44100, 24); b.writeUInt32LE(88200, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34);
+  b.write('data', 36); b.writeUInt32LE(n, 40); return b;
+};
+
 (async () => {
   const srv = http.createServer((q, r) => {
+    if (q.url === '/sons/liste.json') return r.end(JSON.stringify(Object.fromEntries(Object.keys(DUREES).map(k => [k, k + '.wav']))));
+    if (q.url.startsWith('/sons/')) return r.end(wav(DUREES[path.basename(q.url, '.wav')]));
     const f = path.join(W, q.url === '/' ? 'index.html' : path.basename(q.url));
     if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); }
     r.setHeader('Content-Type', f.endsWith('.js') ? 'text/javascript' : f.endsWith('.css') ? 'text/css' : 'text/html'); r.end(fs.readFileSync(f));
@@ -47,11 +60,18 @@ window.__retour = () => Capacitor.fromNative({ callbackId: __ev.backButton, plug
   if (process.argv[2]) await p.screenshot({ path: path.join(process.argv[2], 'accueil.png') });
   ok('le jeu démarre');
 
+  assert.deepEqual(await p.evaluate(() => __sons), []);
   await clic('go:mission'); await p.locator('[data-a^="debut:"]').first().click();
   await p.waitForSelector('.ph'); assert.equal(await vue(), 'lieu');
   await p.waitForTimeout(50);
   assert.equal(await p.evaluate(k => __natif[k] === localStorage.getItem(k), KEY), true);
   ok('sauvegarde doublée côté natif');
+
+  await p.waitForTimeout(400);
+  const joues = await p.evaluate(() => __sons);
+  assert.deepEqual(joues.filter(x => x[0]).sort(), [[true, 5.5], [true, 6.5]]); // fondu de 1,5 s déduit
+  assert.deepEqual(joues.filter(x => !x[0]), [[false, 2]]);
+  ok('sons : rien avant le premier toucher, puis ambiance en boucle et porte');
 
   // Effets : on triche sur l'état enregistré puis on force un redessin, comme le jeu le fait.
   const simule = (champ, val) => p.evaluate(([k, c, v]) => {
@@ -68,6 +88,18 @@ window.__retour = () => Capacitor.fromNative({ callbackId: __ev.backButton, plug
   await p.evaluate(() => document.documentElement.classList.add('calme'));
   assert.equal((await simule('ok', { 0: 1, 1: 1 })).eclats, 0);
   await simule('ok', {});
+  await simule('me', { x: 1 });
+  assert.deepEqual((await p.evaluate(() => __sons)).slice(3), [[false, 0.5], [false, 1], [false, 1], [false, 3]]);
+  await p.evaluate(() => { const e = document.createElement('button'); e.dataset.a = 'conf'; document.body.append(e); e.click(); e.remove(); });
+  await p.locator('.son').click(); await p.waitForTimeout(150);
+  assert.equal(await p.evaluate(() => __ctx.state), 'suspended');
+  if (process.argv[2]) await p.screenshot({ path: path.join(process.argv[2], 'confort.png') });
+  const avant = await p.evaluate(() => __sons.length);
+  await simule('er', { 0: 2 }); assert.equal(await p.evaluate(() => __sons.length), avant);
+  await p.locator('.son').click(); await p.waitForTimeout(150);
+  assert.equal(await p.evaluate(() => __ctx.state), 'running');
+  await p.evaluate(() => document.getElementById('d').close());
+  ok('sons : clef, erreur, mensonge, et bouton pour couper');
   ok('effets : clef gagnée, erreur, et rien en mode calme');
 
   await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForSelector('.ph');
