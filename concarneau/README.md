@@ -24,6 +24,7 @@ dans le chat, la préparation affiche la correction à revoir.
 - Sons (`src/sons.js`) : vrais enregistrements à déposer dans `sons/`, voir `sons/LISEZMOI.md`.
   Bouton « Sons » dans Confort.
 - Défis « lettres mêlées » (`src/mots.js`) : cadran solaire, porte au Vin, cale du Passage.
+  Serrure à crocheter (`src/serrure.js`) : retour à la porte.
   Listes de mots à changer en haut du fichier, 20 lettres au total par liste, sans accents.
 - « Prendre la photo » ouvre l'appareil, « Mettre ma photo » la galerie. Aucune permission photo.
 

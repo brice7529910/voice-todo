@@ -2,9 +2,9 @@
 // jeu/index.html reste intact. Aucune réponse d'énigme n'est changée ici.
 // Dans une chaîne du jeu entre '…', écrire \\' pour une apostrophe ; jamais de " droit.
 module.exports = [
-// Défi « lettres mêlées » (src/mots.js) : trois lieux de plus avec un défi
-[`const JEU={4:`, `const JEU={1:["mots1","Les mots du cadran","Glisse ton doigt d'une lettre à l'autre pour former les mots cachés."],6:["mots2","Les mots de l'assaut","Glisse ton doigt d'une lettre à l'autre pour former les mots cachés."],7:["mots3","Les mots de la mer","Glisse ton doigt d'une lettre à l'autre pour former les mots cachés."],4:`],
-[` if(k=="puz"){let o=`, ` if(k.startsWith("mots"))window.mots(k,Z,app2,gagn,bip);\n if(k=="puz"){let o=`],
+// Défis ajoutés : lettres mêlées (src/mots.js) et serrure (src/serrure.js)
+[`const JEU={4:`, `const JEU={9:["serrure","Crocheter la serrure","Tourne la clef avec le doigt. Quand ça vibre et que ça brille, ne bouge plus. Trois ressorts à ouvrir."],1:["mots1","Les mots du cadran","Glisse ton doigt d'une lettre à l'autre pour former les mots cachés."],6:["mots2","Les mots de l'assaut","Glisse ton doigt d'une lettre à l'autre pour former les mots cachés."],7:["mots3","Les mots de la mer","Glisse ton doigt d'une lettre à l'autre pour former les mots cachés."],4:`],
+[` if(k=="puz"){let o=`, ` if(k.startsWith("mots"))window.mots(k,Z,app2,gagn,bip);\n if(k=="serrure")window.serrure(Z,app2,gagn,bip);\n if(k=="puz"){let o=`],
 
 // Présentation
 [`<h1>Une ville, une nuit, dix clefs</h1><p>En janvier 1576, des cavaliers prennent la Ville-Close par ruse. Cinq jours plus tard, quelqu'un rouvre la porte.</p><p>Tu vas marcher sur leurs traces. À chaque lieu, une énigme, une clef et un indice. À la fin, tu accuses.</p><p><b class="j">Tout est vrai, ou presque.</b> Les faits viennent de sources anciennes. Ta mission, le guetteur, les clefs, les codes, les messages cachés, les dépositions et les fins ratées sont inventés pour le jeu. Quand on ne sait pas, on te le dit.</p><p>L'été, pars avant 10 h ou après 19 h : moins de monde, moins chaud. Attention aux quais et aux pavés mouillés.</p><p class="g">Récit violent par moments. Conseillé dès 12 ans.</p>`,
@@ -41,6 +41,9 @@ module.exports = [
 [`Évocation, pas le vrai plan. Il sera redessiné.`, `Dessin d'ambiance, pas le vrai plan.`],
 
 // 1. L'entrée
+[`"Les obstacles pointus posés sur les murs"`, `"Les pointes en pierre, en haut du mur, qui empêchent de passer"`],
+[`Ces « dames » ont été ajoutées en 1844, pour empêcher de marcher sur le mur.`,
+ `On les appelle des « dames ». Elles ont été ajoutées en 1844, pour empêcher de marcher sur le mur.`],
 [`"Halte. Personne n'entre sans me dire comment cette ville est tombée."`, `"Halte. Dis-moi d'abord comment ces cavaliers ont pris la ville."`],
 [`r:"Rien ne presse, ce 17 janvier 1576. Un cavalier laisse tomber des lettres devant la porte. Sans se méfier, le portier se baisse. Et il ne se relève pas."`,
  `r:"<b class='j'>R</b>ien ne presse, ce 17 janvier 1576. <br><b class='j'>U</b>n cavalier laisse tomber des lettres devant la porte. <br><b class='j'>S</b>ans se méfier, le portier se baisse. <br><b class='j'>E</b>t il ne se relève pas."`],
@@ -77,7 +80,7 @@ module.exports = [
  `Chaque nuit, ceux du dehors donnent de fausses alertes. Les occupants ne sont que trente pour tout surveiller. Ils ne dorment plus. Leur chef, Kermassonnet, loge chez un marchand de la ville.`],
 [`Combien de ces huit choses existaient déjà en 1576 ? Ce nombre est aussi celui des dents de la bonne clef.`,
  `Combien de ces huit choses existaient déjà en 1576 ? La bonne clef a le même nombre de dents.`],
-[`<p>Les dames sur les murs</p>`, `<p>Les obstacles pointus sur les murs</p>`],
+[`<p>Les dames sur les murs</p>`, `<p>Les pointes en pierre sur le mur</p>`],
 
 // 7. La porte au Vin
 [`Une échelle a 20 barreaux, un tous les 30 cm. Le mur fait 7 mètres au-dessus du sol d'aujourd'hui. Combien de barreaux manquaient en 1576 ?`,

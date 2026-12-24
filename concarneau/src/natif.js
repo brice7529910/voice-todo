@@ -7,6 +7,7 @@ import { TextToSpeech } from '@capacitor-community/text-to-speech';
 import { effets } from './effets.js';
 import { sons } from './sons.js';
 import { mots } from './mots.js';
+import { serrure } from './serrure.js';
 
 const KEY = 'porte1576-v1';
 
@@ -82,8 +83,10 @@ function photo() {
     photo();
     App.addListener('backButton', retour);
   }
-  window.mots = mots; // appelé par le jeu, branché dans src/textes.js
-  effets(KEY, sons());
+  window.mots = mots; // défis appelés par le jeu, branchés dans src/textes.js
+  const jouer = sons();
+  window.serrure = (...a) => serrure(...a, jouer);
+  effets(KEY, jouer);
   const s = document.createElement('script');
   s.src = 'jeu.js';
   document.body.append(s);
