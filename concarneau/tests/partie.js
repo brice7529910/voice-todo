@@ -36,7 +36,7 @@ const REP = {
       }
       assert.ok((await S()).ok[i], `mode ${m}, lieu ${i + 1} : réponse refusée`);
       assert.ok(!(await S()).er[i], `mode ${m}, lieu ${i + 1} : compté comme erreur`);
-      if (i === 2) await photo('apres2');
+      if (i < 10) { await act('tri:1'); await photo('apres' + i); }
     }
     for (const i of [15, 11, 10, 14, 12, 16]) await act('ord:' + i);
     assert.equal((await S()).onze, 1); assert.deepEqual(err, []);
