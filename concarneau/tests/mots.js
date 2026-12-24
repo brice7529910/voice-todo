@@ -30,6 +30,8 @@ const path = require('path'), assert = require('assert');
   await tracer(await chemin('SOLEIL')); if (process.argv[2]) await p.screenshot({ path: path.join(process.argv[2], 'mots-a.png') }); await p.mouse.up(); assert.equal(await n(), 1);
   for (const x of await chemin('TOUR')) await p.mouse.click(...x); assert.equal(await n(), 2);
   await p.getByText('Un indice').click(); assert.equal(await p.locator('.mo-g .indice').count(), 1);
+  await p.getByText('Un indice').click(); await p.getByText('Un indice').click(); assert.equal(await p.locator('.mo-g .indice').count(), 3);
+  assert.equal((await p.locator('[data-m="1"]').innerText()).replace(/\s/g, ''), 'OMB'); assert.match(await p.locator('#ji').innerText(), /diagonale/);
   if (process.argv[2]) { await p.waitForTimeout(350); await p.screenshot({ path: path.join(process.argv[2], 'mots-b.png') }); }
   for (const m of ['OMBRE', 'HEURE']) { await tracer(await chemin(m)); await p.mouse.up(); }
   assert.equal(await n(), 4); assert.match(await p.locator('#ji').innerText(), /Réussi/);

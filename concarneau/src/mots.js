@@ -3,7 +3,7 @@
 const COL = 4, LIG = 5; // la somme des lettres de chaque liste doit faire 20
 export const LISTES = {
   mots1: ['SOLEIL', 'OMBRE', 'HEURE', 'TOUR'],
-  mots2: ['BOULET', 'PORTE', 'ECHEC', 'BOIS'],
+  mots2: ['ECHELLE', 'BOULET', 'BOIS', 'MUR'],
   mots3: ['BATEAU', 'VOILE', 'MAREE', 'VENT'],
 };
 const VOISINS = [...Array(COL * LIG).keys()].map(a => [...Array(COL * LIG).keys()].filter(b =>
@@ -46,7 +46,7 @@ export function grille(mots) {
 
 export function mots(k, Z, afficher, gagne, bip) {
   const liste = LISTES[k], g = grille(liste), trouves = [];
-  let sel = [], glisse = false, appui = false;
+  let sel = [], glisse = false, appui = false, aide = { m: -1, k: 0 };
   afficher(`<div class="mo-l">${liste.map((m, i) => `<div data-m="${i}" aria-label="Mot de ${m.length} lettres">${[...m].map((c, j) => `<i>${j ? '' : c}</i>`).join('')}</div>`).join('')}</div>
     <p class="mo-c" aria-live="polite">&nbsp;</p>
     <div class="mo-g">${g.map((c, i) => `<b data-c="${i}">${c}</b>`).join('')}</div>
@@ -100,12 +100,24 @@ export function mots(k, Z, afficher, gagne, bip) {
     if (!verifier() && glisse) { sel = []; peindre(); } // sans glisser, on peut aussi toucher lettre par lettre
   };
   Z.querySelector('.jeu .s').onclick = () => {
-    const m = liste.findIndex((_, i) => !trouves.includes(i));
-    const c = g.findIndex((x, i) => x === liste[m][0] && commence(g, liste[m], i));
-    T[c].classList.remove('indice'); void T[c].offsetWidth; T[c].classList.add('indice');
+    // Une lettre de plus à chaque appui, toujours sur le même mot tant qu'il n'est pas trouvé.
+    if (aide.m < 0 || trouves.includes(aide.m)) aide = { m: liste.findIndex((_, i) => !trouves.includes(i)), k: 0 };
+    const mot = liste[aide.m], c = chemin(g, mot);
+    aide.k = Math.min(mot.length, aide.k + 1);
+    c.slice(0, aide.k).forEach((x, j) => {
+      T[x].classList.add('indice');
+      Z.querySelector(`[data-m="${aide.m}"]`).children[j].textContent = mot[j];
+    });
   };
 }
-function commence(g, mot, c) {
-  const va = (x, i, vus) => g[x] === mot[i] && !vus.includes(x) && (i === mot.length - 1 || VOISINS[x].some(v => va(v, i + 1, [...vus, x])));
-  return va(c, 0, []);
+// Les cases d'un mot, dans l'ordre.
+function chemin(g, mot) {
+  const va = (c, i, vus) => {
+    if (g[c] !== mot[i] || vus.includes(c)) return null;
+    const v2 = [...vus, c];
+    if (i === mot.length - 1) return v2;
+    for (const v of VOISINS[c]) { const r = va(v, i + 1, v2); if (r) return r; }
+    return null;
+  };
+  for (let c = 0; c < g.length; c++) { const r = va(c, 0, []); if (r) return r; }
 }

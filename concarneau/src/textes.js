@@ -20,7 +20,7 @@ module.exports = [
 ['</p>`:""}`}\n else c=', '</p><p><b class="j">Réfléchis.</b> ${PENSE[i]}</p>`:""}`}\n else c='],
 ['<h1>Ton carnet</h1>${suspects()}', '<h1>Ton carnet</h1>${suspects()}<details><summary>Qui est qui ?</summary>${QUI}</details>'],
 // Défis ajoutés : lettres mêlées (src/mots.js) et serrure (src/serrure.js)
-[`const JEU={4:`, `const JEU={9:["serrure","Crocheter la serrure","Tourne la clef avec le doigt. Quand ça vibre et que ça brille, ne bouge plus. Trois ressorts à ouvrir."],1:["mots1","Les mots du cadran","Glisse ton doigt d'une lettre à l'autre pour former les mots cachés."],6:["mots2","Les mots de l'assaut","Glisse ton doigt d'une lettre à l'autre pour former les mots cachés."],7:["mots3","Les mots de la mer","Glisse ton doigt d'une lettre à l'autre pour former les mots cachés."],4:`],
+[`const JEU={4:`, `const JEU={9:["serrure","Crocheter la serrure","Tourne la clef avec le doigt. Quand ça vibre et que ça brille, ne bouge plus. Trois ressorts à ouvrir."],1:["mots1","Les mots du cadran","Trouve 4 mots sur le thème du cadran solaire. Glisse d'une lettre à sa voisine, même en diagonale."],6:["mots2","Les mots de l'assaut","Trouve 4 mots sur le thème de l'attaque. Glisse d'une lettre à sa voisine, même en diagonale."],7:["mots3","Les mots de la mer","Trouve 4 mots sur le thème de la mer. Glisse d'une lettre à sa voisine, même en diagonale."],4:`],
 [` if(k=="puz"){let o=`, ` if(k.startsWith("mots"))window.mots(k,Z,app2,gagn,bip);\n if(k=="serrure")window.serrure(Z,app2,gagn,bip);\n if(k=="puz"){let o=`],
 
 // Présentation

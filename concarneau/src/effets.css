@@ -22,16 +22,14 @@
 .mo-l i{width:22px;height:26px;border-radius:3px;background:#1c2428;color:#a3abae;display:grid;place-items:center;font:700 18px/1 BS}
 .mo-l .ok i{background:var(--j);color:#0d1113}
 .jeu .mo-c{min-height:32px;text-align:center;font:700 30px/32px BS;letter-spacing:.08em;color:var(--j)}
-.mo-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:clamp(190px,calc((100dvh - 390px)*.8),340px);margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.mo-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:clamp(190px,calc((100dvh - 415px)*.8),340px);margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
 .mo-g b{aspect-ratio:1;border-radius:6px;background:#2b3539;border:2px solid #56636a;display:grid;place-items:center;font:700 38px/1 BS;cursor:pointer}
 .mo-g .on{background:var(--j);border-color:var(--j);color:#0d1113}
 .mo-g .parti{visibility:hidden;opacity:0;transform:scale(.3)}
 @media (prefers-reduced-motion:no-preference){
   html:not(.calme) .mo-g .parti{transition:opacity .3s,transform .3s,visibility .3s}
-  html:not(.calme) .mo-g .indice{animation:indice .5s 3}
-  @keyframes indice{50%{background:#f2b90f;color:#0d1113}}
 }
-.calme .mo-g .indice{outline:4px solid var(--j)}
+.mo-g .indice{border-color:var(--j);border-width:4px}
 /* Serrure */
 .se-r{display:flex;justify-content:center;gap:12px}
 .se-r i{width:46px;height:12px;border-radius:6px;background:#1c2428;border:2px solid #56636a}.se-r .ok{background:var(--j);border-color:var(--j)}
