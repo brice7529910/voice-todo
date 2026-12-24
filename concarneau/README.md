@@ -32,6 +32,8 @@ dans le chat, la préparation affiche la correction à revoir.
 Puis une partie entière jouée avec les bonnes réponses, en Enquête et en Promenade.
 
 ## Avant publication
+- Signature : `android/app/essai.keystore` ne sert qu'aux versions d'essai. Créer une clef secrète
+  pour la version vendue, et la garder hors du dépôt.
 - `appId` `fr.quiarouvertlaporte.jeu` : provisoire, définitif une fois publié. Il figure dans
   `capacitor.config.json` et dans `android/` (build.gradle, strings.xml, dossier de MainActivity).
 - Icône provisoire : `icone/icone.svg`. À remplacer dans Android Studio (New > Image Asset).
