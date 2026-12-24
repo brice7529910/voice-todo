@@ -16,7 +16,7 @@ const path = require('path'), assert = require('assert');
   p.on('pageerror', e => err.push(e.message));
   await p.goto('file://' + path.join(__dirname, '../www/index.html')); await p.waitForSelector('.acc');
   const act = a => p.evaluate(x => { const e = document.createElement('button'); e.dataset.a = x; document.body.append(e); e.click(); e.remove(); }, a);
-  await act('debut:1'); await act('sol'); await act('lieu:1'); await act('sol');
+  await act('debut:1'); await act('sol'); await act('lieu:1'); await act('sol'); while (await p.locator('[data-a="et"]').count()) await act('et');
   await p.locator('[data-a="jeu:mots1"]').click(); await p.waitForSelector('.mo-g');
   const chemin = mot => p.evaluate(m => {
     const g = [...document.querySelectorAll('.mo-g b')].map(e => e.classList.contains('parti') ? '' : e.textContent);

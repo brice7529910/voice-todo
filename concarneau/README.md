@@ -12,7 +12,8 @@ Jeu de piste, Ville-Close de Concarneau, janvier 1576. Indépendant de La Derni�
 ## Mettre à jour le jeu
 Remplacer `jeu/index.html` par la nouvelle version du chat, puis `npm run android`.
 Ne jamais modifier `www/` (généré).
-Les textes clarifiés sont dans `src/textes.js`, appliqués par-dessus le jeu. Si une phrase a changé
+**Toute l'histoire est dans `src/recit.js`** : scènes du guetteur, énigmes, indices, enchaînement des écrans.
+Les petites retouches du code du jeu sont dans `src/textes.js`, appliquées par-dessus. Si une phrase a changé
 dans le chat, la préparation affiche la correction à revoir.
 
 ## Ce que fait la coque (`src/natif.js`)

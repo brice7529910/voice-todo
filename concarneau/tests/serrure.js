@@ -8,9 +8,10 @@ const path = require('path'), assert = require('assert');
   await p.goto('file://' + path.join(__dirname, '../www/index.html')); await p.waitForSelector('.acc');
   const act = a => p.evaluate(x => { const e = document.createElement('button'); e.dataset.a = x; document.body.append(e); e.click(); e.remove(); }, a);
   await act('debut:1');
-  await act('sol'); assert.match(await p.locator('#app').innerText(), /pointes en pierre/i);
+  await act('sol'); await act('et'); await act('et'); assert.match(await p.locator('#app').innerText(), /pointes en pierre/i);
   await act('tri:0'); assert.match(await p.locator('#app').innerText(), /On les appelle des « dames »/);
   await act('paye'); for (let i = 1; i < 10; i++) { await act('lieu:' + i); await act('sol'); }
+  while (await p.locator('[data-a="et"]').count()) await act('et');
   await p.locator('[data-a="jeu:serrure"]').click(); await p.waitForSelector('.se-c');
   const r = await p.locator('.se-c').boundingBox(), cx = r.x + r.width / 2, cy = r.y + r.height / 2, R = r.width * 0.36;
   const h = await p.evaluate(() => { const e = document.querySelector('.jeu'); return [e.scrollHeight, e.clientHeight]; }); assert.ok(h[0] <= h[1], 'dépasse : ' + h);

@@ -15,16 +15,16 @@ const REP = {
     p.on('pageerror', e => err.push(e.message));
     const act = a => p.evaluate(x => { const e = document.createElement('button'); e.dataset.a = x; document.body.append(e); e.click(); e.remove(); }, a);
     const S = () => p.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
-    const photo = async n => { if (cap && m) { await p.waitForTimeout(400); await p.screenshot({ path: path.join(cap, `j${n}.png`), fullPage: true }); } };
+    const photo = async n => { if (cap && m) { await p.waitForTimeout([0, 1, 9].some(x => String(n).startsWith(x)) || /^m/.test(n) ? 2600 : 60); await p.screenshot({ path: path.join(cap, `j${n}.png`), fullPage: true }); } };
     await p.goto('file://' + W); await p.waitForSelector('.acc');
-    await act('go:mission'); await photo('m'); await act('debut:' + m); await act('paye');
+    await act('go:mission'); await photo('m'); for (let k = 1; k < 5; k++) { await act('sl:' + k); await photo('m' + k); } await act('debut:' + m); await act('paye');
     for (let i = 0; i < 17; i++) {
       if (i === 10) {
         await act('go:accuse'); await act('sus:marchand');
         for (const j of [3, 5, 8].map((x, k) => m ? x : [1, 3, 5][k])) await act('pr:' + j);
         await photo('preuves'); await act('juge'); assert.equal((await S()).fin, 'gagne', 'accusation'); await photo('fin'); await act('av2:d');
       }
-      await act('lieu:' + i); const r = REP[m][i]; await photo(i);
+      await act('lieu:' + i); const r = REP[m][i]; await photo(i + 's'); if (r !== null) { await act('enigme'); await photo(i); }
       if (r === null) await act('rien');
       else {
         if (typeof r === 'number') await act('nb:' + r);
@@ -36,7 +36,8 @@ const REP = {
       }
       assert.ok((await S()).ok[i], `mode ${m}, lieu ${i + 1} : réponse refusée`);
       assert.ok(!(await S()).er[i], `mode ${m}, lieu ${i + 1} : compté comme erreur`);
-      if (i < 10) { await act('tri:1'); await photo('apres' + i); }
+      for (let k = 0; r !== null && await p.locator('[data-a="et"]').count(); k++) { await photo(i + 'g' + k); await act('et'); assert.ok(k < 5); }
+      if (r !== null) { await photo(i + 'gz'); assert.equal(await p.locator('[data-a="suite"]').count(), 1); }
     }
     for (const i of [15, 11, 10, 14, 12, 16]) await act('ord:' + i);
     assert.equal((await S()).onze, 1); assert.deepEqual(err, []);
