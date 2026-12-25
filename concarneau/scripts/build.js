@@ -40,6 +40,18 @@ for (const f of fs.readdirSync(path.join(R, 'sons'))) {
   liste[nom] = f; fs.copyFileSync(path.join(R, 'sons', f), path.join(W, 'sons', f));
 }
 fs.writeFileSync(path.join(W, 'sons/liste.json'), JSON.stringify(liste));
+// Photos (photos/01-entree-large.jpg…) et voix enregistrée (voix/01-scene.m4a…) : ce qui est là est livré.
+for (const [d, ok] of [['photos', /^(00-accueil|\d\d-[a-z0-9-]+-(large|detail))\.jpg$/], ['voix', /^\d\d-(marche|scene|enquete|promenade)\.(m4a|mp3|ogg|wav)$/]]) {
+  const src = path.join(R, d), l = [];
+  fs.mkdirSync(path.join(W, d));
+  for (const f of fs.existsSync(src) ? fs.readdirSync(src) : []) {
+    if (/\.md$/.test(f)) continue;
+    if (!ok.test(f)) { console.warn(`${d}/${f} ignoré : nom inconnu`); continue; }
+    l.push(f); fs.copyFileSync(path.join(src, f), path.join(W, d, f));
+  }
+  fs.writeFileSync(path.join(W, d, 'liste.json'), JSON.stringify(l));
+  console.log(`${d} : ${l.length}`);
+}
 console.log('sons manquants :', NOMS.filter(n => !liste[n]).join(', ') || 'aucun');
 require('esbuild').buildSync({
   entryPoints: [path.join(R, 'src/natif.js')], outfile: path.join(W, 'natif.js'),

@@ -9,6 +9,9 @@ import { sons } from './sons.js';
 import { mots } from './mots.js';
 import { serrure } from './serrure.js';
 import { recit } from './recit.js';
+import { gps } from './gps.js';
+import { PORTRAITS, vue } from './dessins.js';
+import { voixGuetteur } from './voix.js';
 
 const KEY = 'porte1576-v1';
 
@@ -84,6 +87,13 @@ function photo() {
     photo();
     App.addListener('backButton', retour);
   }
+  const liste = f => fetch(f).then(r => r.json()).catch(() => []);
+  const [photos, voixListe] = await Promise.all([liste('photos/liste.json'), liste('voix/liste.json')]);
+  window.photosLivrees = photos;
+  window.voixGuetteur = voixGuetteur(voixListe);
+  window.gps = gps(clic);
+  window.portrait = k => PORTRAITS[k]();
+  window.dessin = (i, fleche) => `<div class="ph dessin"><img src="${vue(i)}" alt=""><button class="ic" style="left:14px" data-a="go:carte" aria-label="Retour à la carte">${fleche}</button></div>`;
   window.recit = recit;
   window.mots = mots; // défis appelés par le jeu, branchés dans src/textes.js
   const jouer = sons();

@@ -16,6 +16,13 @@ Ne jamais modifier `www/` (généré).
 Les petites retouches du code du jeu sont dans `src/textes.js`, appliquées par-dessus. Si une phrase a changé
 dans le chat, la préparation affiche la correction à revoir.
 
+## Photos, voix, GPS
+
+- `photos/` : photos livrées avec le jeu, sinon une vue dessinée (`src/dessins.js`, avec les portraits).
+- `voix/` : voix enregistrée du guetteur, sinon celle du téléphone. `npm run voix` réécrit la fiche `voix/A-LIRE.md`.
+- `src/points.json` : points GPS, `{"0":[lat,lon]}` (0 = lieu 1). Relevés sur place dans l'écran Photos, « Repérage GPS ».
+  Sans point, le jeu ne parle pas de GPS. Facultatif pour le joueur, la position reste sur son téléphone.
+
 ## Ce que fait la coque (`src/natif.js`)
 - Sauvegarde hors ligne : doublée dans le stockage natif, restaurée si le WebView la perd.
 - Voix du téléphone pour « Écouter ».
