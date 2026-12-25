@@ -4,7 +4,7 @@
 module.exports = [
 // Passe la main à src/recit.js juste avant que le jeu démarre
 [`const act=e=>{const b=e.target.closest("[data-a]")`,
- `window.recit&&window.recit({V,A,L,X,SUS,DEP,JEU,PLUS,FAUX,IMG,K,P,G,CL,clef,sceau,photo,tour,bul,esc,ret,draw,S:()=>S,U:()=>U});\nconst act=e=>{const b=e.target.closest("[data-a]")`],
+ `window.recit&&window.recit({V,A,L,X,SUS,DEP,JEU,PLUS,FAUX,IMG,PIN,suiv,K,P,G,CL,clef,sceau,photo,tour,bul,esc,ret,draw,S:()=>S,U:()=>U});\nconst act=e=>{const b=e.target.closest("[data-a]")`],
 
 // Défis ajoutés : lettres mêlées (src/mots.js) et serrure (src/serrure.js)
 [`const JEU={4:`, `const JEU={9:["serrure","Crocheter la serrure","Tourne la clef avec le doigt. Quand ça vibre et que ça brille, ne bouge plus. Trois ressorts à ouvrir."],1:["mots1","Les mots du cadran","Trouve 4 mots sur le thème du cadran solaire. Glisse d'une lettre à sa voisine, même en diagonale."],6:["mots2","Les mots de l'assaut","Trouve 4 mots sur le thème de l'attaque. Glisse d'une lettre à sa voisine, même en diagonale."],7:["mots3","Les mots de la mer","Trouve 4 mots sur le thème de la mer. Glisse d'une lettre à sa voisine, même en diagonale."],4:`],
@@ -38,6 +38,8 @@ module.exports = [
 [`Une accusation tient si l'on sait où étaient les clefs, et qui pouvait les approcher. Relis ton carnet.`,
  `Il te faut trois preuves : où étaient les clefs, où dormait le chef, et qui pouvait encore circuler dans la ville. Relis ton carnet.`],
 [`Le chef dormait chez lui, les clefs au bras. Le Bris le tue, prend les clefs et court à la porte. On raconte`,
- `Le chef des occupants dormait sous son toit, les clefs attachées au bras. Le Bris l'a tué, a pris les clefs et a couru ouvrir la porte. La ville était libre. On raconte`],
+ `Le chef des occupants dormait sous son toit, les clefs attachées au bras. Le Bris l'a tué, a pris les clefs et a couru ouvrir la porte. La ville était délivrée. On raconte`],
 [`Moreau, lui, avait choisi son camp.`, `Jean Moreau, le prêtre qui a raconté cette histoire, avait choisi son camp.`],
+// Fin : les ombres s'en vont
+['<p><b>Et pour toi, qui était-il ?</b>', '<p>Le nom est dit. Une à une, les ombres quittent la ville. Seul le guetteur attend encore ta réponse.</p><p><b>Et pour toi, qui était-il ?</b>'],
 ];

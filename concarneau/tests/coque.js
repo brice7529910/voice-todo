@@ -61,7 +61,7 @@ const wav = d => {
   ok('le jeu démarre');
 
   assert.deepEqual(await p.evaluate(() => __sons), []);
-  await clic('go:mission'); await clic('sl:4'); await p.locator('[data-a^="debut:"]').first().click();
+  await clic('go:mission'); await clic('sl:' + 4); await p.locator('[data-a^="debut:"]').first().click();
   await p.waitForSelector('.ph'); assert.equal(await vue(), 'lieu');
   await p.waitForTimeout(50);
   assert.equal(await p.evaluate(k => __natif[k] === localStorage.getItem(k), KEY), true);

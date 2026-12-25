@@ -37,6 +37,11 @@
 .se-c svg{display:block;width:100%}.se-h{fill:#f2b90f;opacity:0}
 .se-c.la svg>circle:first-child,.se-c.ouvert svg>circle:first-child{stroke:#f2b90f;stroke-width:8}
 .jeu .se-t{text-align:center;font:700 30px/1.1 BS;min-height:34px;color:var(--j)}
+/* Marche d'un lieu à l'autre */
+.trajet{display:block;width:100%;aspect-ratio:1/.62;background:#0b0c0c center/cover}.dehors{aspect-ratio:1/.45}
+.trajet path{fill:none;stroke:var(--j);stroke-width:1.6;stroke-dasharray:3 3;stroke-linecap:round}.trajet .but{fill:none;stroke:var(--j);stroke-width:1.6}.trajet .moi{fill:#fff}
+@media (prefers-reduced-motion:no-preference){html:not(.calme) .trajet .moi{animation:marche 5s ease-in-out infinite}@keyframes marche{0%{transform:translate(var(--x),var(--y))}80%,100%{transform:none}}}
+.recit .bas .lien{text-align:center}
 /* Mise en scène du récit */
 .film{min-height:100dvh;padding:24px 22px;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;background:#0b0c0c center/cover;position:relative;isolation:isolate;cursor:pointer;overflow:hidden}
 .film::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0a0c0d99,#0a0c0d40 30%,#0a0c0df2 72%)}
