@@ -21,6 +21,27 @@ Règle : 1576 reste le fil. Une autre époque n'entre dans le jeu que si elle é
 | 1917, vers 1924 | Incendie du presbytère, puis dispensaire et maternité grâce au don de Katerine Wylie. | Ouest-France, 27/05/2022 | 4, « Pour les curieux » (maternité seule) |
 | 2024 | Le « crocodile » de la fontaine est un gavial du Gange. | Le Télégramme, 13/06/2024 | 5 |
 
+## Tout voir
+
+Contrôle fait avec le plan du guide officiel (« Focus La Ville-Close », 2024), qui numérote 24 points. Liste du jeu : `VOIR` dans `src/recit.js`.
+
+| Points du guide | Lieu du jeu |
+|---|---|
+| 1 ravelin, 2 pont-levis, 3 demi-lune | 1 et 10 |
+| 4 beffroi | 2 |
+| 5 tour du Major | 10 |
+| 6 tour du Gouverneur, 20 maison du Gouverneur | 3 |
+| 7 tour de la Fortune, 8 tour du Maure, 9 poudrière, 10 Fer à Cheval | 6 |
+| 11 porte du Passage, 12 bac, 13 porte des Larrons | 8 |
+| 14 tour au Vin, 15 tour Neuve, 19 façade de l'église | 7 |
+| 16 Trinité, 17 rue Vauban, 23 Musée de la Pêche, 24 maisons à pignon | 4 |
+| 18 place Saint-Guénolé | 5 |
+| 21 trous de presse, 22 puits | 9 |
+
+À vérifier sur place : que chaque curiosité est bien visible depuis l'arrêt où le jeu la range, en particulier la façade de l'église, le Musée de la Pêche, les trous de presse et les tours du sud.
+La phrase du cadran vient d'un blog (trace-ta-route.com) : la relire sur le mur.
+Animaux de la fontaine : quatre d'après Le Télégramme (gavial, poisson, tortue, loutre), d'autres sites citent une panthère ou une grenouille. Les compter sur place, l'énigme de la Promenade en dépend.
+
 ## Meurtrières
 
 L'Inventaire du patrimoine (dossier IA29001871) a photographié deux vues depuis les canonnières du Fer à Cheval : le large, et la tour du Gouverneur.
@@ -32,4 +53,4 @@ L'Inventaire du patrimoine (dossier IA29001871) a photographié deux vues depuis
 - Beffroi en travaux : de février 2027 à 2028, prévision (La Belle Bretagne, 10/12/2026). Touche le lieu 2 et ses photos.
 - Rempart est, entre le Fer à Cheval et la tour aux Chiens : restauration d'urgence annoncée en avril 2026 (concarneau.fr).
 - Restauration des fortifications votée jusqu'en 2032, en commençant par le nord, donc le côté de la porte au Vin (La Belle Bretagne).
-- Musée de la Pêche fermé pour travaux depuis novembre 2025.
+- Musée de la Pêche fermé pour travaux depuis novembre 2025. Réouverture prévue vers juin 2027 (Routard).

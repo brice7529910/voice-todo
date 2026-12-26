@@ -108,7 +108,7 @@ Toi, tu entends les gens qui discutent. Moi, à cet endroit, j'entends toujours 
 
 Et ils sont venus. Des centaines. Des paysans, des voisins, tout le pays. En quelques jours, ils faisaient le tour de la ville.
 
-Les cavaliers, eux, étaient coincés dedans. Ils s'étaient installés dans l'église, là, sur la place. Ils rigolaient déjà moins.
+Les cavaliers, eux, étaient coincés dedans. Ils s'étaient installés dans l'église, juste à côté. Ils rigolaient déjà moins.
 
 ### 05-question
 

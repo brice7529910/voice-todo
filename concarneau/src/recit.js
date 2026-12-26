@@ -34,7 +34,7 @@ export const LIEUX = [
   sx: ["Bon, entre. Il a laissé trois coffres. Vas-y, fouille. Moi, je n'ai rien vu."],
   g: "Ah, quand on parle du loup ! Le voilà, notre capitaine. En retard, comme d'habitude. Va le voir, il a sûrement une bonne excuse.",
   y: ["Il connaissait la clef de la ville mieux que personne. Trouve à quoi elle ressemble : tu en auras besoin à la fin, pour rouvrir la porte."],
-  v: ["Elle s'appelle « maison du Gouverneur ». Et le gouverneur, il dormait où ?", "Pas ici ! Apparemment, aucun gouverneur n'y a jamais habité. Le gardien des remparts, si, juste à côté, avec sa famille. Jusqu'en 1977.", "Guide de la Ville-Close, office de tourisme"],
+  v: ["Elle s'appelle « maison du Gouverneur ». Et le gouverneur, il dormait où ?", "Pas ici ! D'après le guide de la ville, il logeait dans la grosse tour, à l'entrée : la tour du Gouverneur. Et dans le logis d'à côté, il y a eu le gardien des remparts, avec sa famille. Jusqu'en 1977.", "Guide de la Ville-Close, office de tourisme"],
   f: "Le capitaine n'était pas en ville.",
   p: "La porte a été ouverte de l'intérieur. Et lui, il était dehors. Tu vois où je veux en venir ?" },
 { w: ["On prend la grande rue. Il y a du monde, aujourd'hui, hein ? Des glaces, des cartes postales…", "Cette semaine-là, il n'y avait personne. Pas un chat. Je t'explique en arrivant."],
@@ -51,7 +51,7 @@ export const LIEUX = [
   o: "la place Saint-Guénolé et sa fontaine au crocodile",
   s: ["Ça sonnait dans tous les villages autour. Ça voulait dire : « Venez vite, Concarneau est prise ! »",
     "Et ils sont venus. Des centaines. Des paysans, des voisins, tout le pays. En quelques jours, ils faisaient le tour de la ville.",
-    "Les cavaliers, eux, étaient coincés dedans. Ils s'étaient installés dans l'église, là, sur la place. Ils rigolaient déjà moins."],
+    "Les cavaliers, eux, étaient coincés dedans. Ils s'étaient installés dans l'église, juste à côté. Ils rigolaient déjà moins."],
   g: "Tu vois celui-là, avec sa belle plume ? C'est La Vigne, un des chefs des cavaliers. Il fait le malin, mais regarde ses mains : il tremble. Vas-y, il adore parler de lui.",
   y: ["Les cloches nous disaient quelque chose. Trouve le mot, et tu sauras ce que les gens du dehors étaient en train de préparer."], yp: ["Ils arrivaient de partout, par groupes. J'en ai compté autant qu'il y a d'animaux sur la fontaine. Combien ?"],
   v: ["Regarde bien le museau du crocodile. Tu en as déjà vu un avec un museau aussi fin, toi ?", "C'est normal : ce n'est pas un crocodile. C'est un gavial du Gange, une bête qu'on trouve en Inde. On s'en est rendu compte en la réparant, pour son retour en 2024.", "Le Télégramme, 13 juin 2024"],
@@ -169,6 +169,32 @@ const PROMENADE = {
 7: { q: "Leurs bateaux arrivent du large, et le vent souffle contre eux. Il se passe quoi ?", c: ["Ils arrivent plus vite", "Ils sont repoussés", "Ils entrent quand même"], a: 1, h: ["Souffle sur un bateau en papier.", "À l'époque, pas de moteur.", "Personne n'est jamais arrivé."] },
 9: { q: "Neuf clefs, une seule bonne. Laquelle ?" },
 };
+// Tout ce que le guide officiel signale dans la Ville-Close, rangé par lieu du jeu (docs/histoire.md, « Tout voir »).
+// Sans texte : on le voit forcément en jouant. Avec texte : à cocher, quand on l'a repéré.
+export const VOIR = [
+  [0, "La porte et son blason"],
+  [0, "Les deux cours, avant la porte", "Avant d'arriver à la porte, on traverse deux petites cours fortifiées. Un ennemi qui prenait la première ne pouvait se cacher nulle part. La petite maison, c'était celle des gardes."],
+  [1, "Le beffroi"], [1, "Le cadran solaire"],
+  [1, "Les mots du cadran", "Il y a une phrase écrite dessus : « Le temps passe comme l'ombre ». Lis-la en vrai."],
+  [2, "La maison du Gouverneur"],
+  [2, "La Maison du Patrimoine", "Entre, c'est gratuit. Il y a une exposition, et c'est par là qu'on monte sur les remparts."],
+  [3, "La rue Vauban et ses maisons à pignon"],
+  [3, "La vieille porte du Musée de la Pêche", "L'arc en pointe, au-dessus de l'entrée, vient d'une chapelle. Elle était réservée aux soldats. Le musée est en travaux, mais la porte se regarde de la rue."],
+  [3, "Le grand mur de la Trinité", "Un pignon avec une grande verrière. Ici, on soignait les pauvres. Les malades suivaient la messe depuis leur lit."],
+  [4, "La fontaine"],
+  [4, "Les maisons des presseurs de sardines", "Sur la place, elles montrent leur côté le plus long. Celle qui a trois étages est plus récente : 1930, après un grand incendie."],
+  [5, "La poudrière"],
+  [5, "Le Fer à Cheval et le Petit Château", "La grosse tour ronde, face à la mer. Juste à côté, les Concarnois appellent ça le Petit Château. Les soldats s'y entraînaient."],
+  [5, "La tour de la Fortune et la tour du Maure", "Deux tours, côté sud. Leurs noms, personne ne sait d'où ils viennent. Dans celle du Maure, il reste les traces d'une cheminée : quelqu'un vivait là."],
+  [6, "La porte au Vin et sa tour"], [6, "Les trois boulets"],
+  [6, "La façade de l'église", "Une façade toute seule, avec son clocher rond, et plus d'église derrière. L'église de 1576, celle où les cavaliers s'étaient installés, était à cet endroit."],
+  [7, "La cale et le bac"], [7, "La porte des Larrons"],
+  [7, "Le carré des Larrons", "Le petit théâtre en plein air, près de la porte des Larrons. L'été, il y a des spectacles."],
+  [8, "Les trous de presse à sardines"],
+  [8, "Les trois pierres du puits", "Gris, rose et noir : trois pierres différentes. Il vient d'un château. Le propriétaire l'a offert dans les années 1960, en espérant que la ville achèterait le château avec. Raté !"],
+  [9, "Les traces du pont-levis"],
+  [9, "La tour du Major", "L'autre grosse tour de l'entrée. Regarde en haut : les pierres qui dépassent ressemblent à des pyramides à l'envers. En 1840, on l'a remplie pour qu'elle résiste aux canons."],
+];
 // Les trois questions de l'enquête, et les lieux qui y répondent.
 export const QUESTIONS = [
   ["Qui pouvait aller jusqu'à la porte ?", [0, 2, 3, 6]],
@@ -374,6 +400,8 @@ export function recit(J) {
     const s = S(), j = LIEUX[i].jeu || i === 9 ? 0 : JEU[i], pn = 'pose-' + (i + 1); let c = '';
     const po = { 0: "Rejouez la scène : l'un fait tomber une lettre, l'autre se baisse.", 6: "Monte la garde devant la porte, l'air méfiant.", 16: "Toute l'équipe, dos au rempart, face à la mer." }[i];
     if (j) c += `<div class="carte"><b class="j">Défi${s.jx[j[0]] ? ' réussi' : ''}</b><h3>${j[1]}</h3><p>${j[2]}</p>${K(s.jx[j[0]] ? 'Rejouer' : 'Jouer', 'jeu:' + j[0], 's w')}</div>`;
+    const vo = VOIR.map((v, j) => v[0] === i && v[2] ? j : -1).filter(j => j >= 0);
+    if (vo.length) c = `<div><b class="j">Pendant que tu es là</b><ul class="voir">${vo.map(ligneVoir).join('')}</ul></div>` + c;
     if (po) c += `<div class="carte"><b class="j">Mission photo</b><p>${po}</p>${P[pn] ? `<img src="${P[pn]}" alt="Ta photo">` : ''}${K(P[pn] ? 'Refaire la photo' : 'Prendre la photo', 'pose:' + pn, 's w')}</div>`;
     if (i === 0) c += `<div class="carte"><b class="j">Fais apparaître le guetteur</b><p>Vise la porte avec ton téléphone. Il prend son poste devant toi.</p>${P['pose-18'] ? `<img src="${P['pose-18']}" alt="Le guetteur devant la porte">` : ''}${K('Viser la porte', 'pose:ar', 's w')}${K('Essayer sans photo', 'ar', 's w')}</div>`;
     if (PLUS[i]) { const [a, b] = PLUS[i].split('|'); c += `<details><summary>Pour les curieux</summary><p>${a}</p><p class="g" style="margin-top:8px">Source : ${b}</p>${moreau[i] ? `<p class="g">La scène vient du récit de Jean Moreau, un prêtre catholique qui détestait les protestants. À prendre avec prudence.</p>` : ''}</details>`; }
@@ -394,11 +422,18 @@ export function recit(J) {
     return `<div class="cartes sus">${Object.keys(SUS).filter(croise).map(k => { const c = carteSuspect(k, SUS[k], { eteint: out.has(k), texte: role ? SUSPECTS[k] : '', plus: U().ec === k ? 'souffle' : '' });
       return s.m ? `<button class="csb" data-a="ec:${k}" aria-pressed="${out.has(k)}">${c}</button>` : c; }).join('')}${dosSuspect().repeat(Object.keys(SUS).length - n)}</div>
       <p class="g">${!n ? "Tu n'as encore rencontré personne. Suis le guetteur." : s.m ? "Tu penses que ce n'est pas lui ? Touche sa carte pour éteindre sa lanterne. Si tu te trompes, je ne dirai rien." : "Une lanterne éteinte, c'est quelqu'un qu'on a écarté."}</p>`; };
-  const connus = (h, role) => h.replace(/<div class="sus">.*?<\/div>(<p class="g">[^<]*<\/p>)?/s, () => jeuDeCartes(role));
+  const connus = (h, role) => h.replace(/<div class="sus">.*?<\/div>(<p class="g">[^<]*<\/p>)?/s, () => jeuDeCartes(role) + (role ? toutVoir() : ''));
   const carnet = V.carnet, carte = V.carte;
   V.carte = () => connus(carte());
   const photos = V.photos;
   V.photos = () => photos().replace('</h1>', `</h1>${J.gps.reperage(L.map(l => l.n))}`);
+  // Tout voir : une ligne par curiosité, cochée en jouant ou à la main.
+  const aVu = j => VOIR[j][2] ? !!(S().vo || {})[j] : !!S().ok[VOIR[j][0]];
+  const ligneVoir = j => `<li><button data-a="voir:${j}" aria-pressed="${aVu(j)}"><i aria-hidden="true"></i><span><b>${VOIR[j][1]}</b>${VOIR[j][2]}</span></button></li>`;
+  A.voir = j => { const s = S(); s.vo ??= {}; s.vo[j] = s.vo[j] ? 0 : 1; U().voir = 1; J.save(); J.draw(); };
+  const toutVoir = () => { const n = VOIR.filter((_, j) => aVu(j)).length, fini = n === VOIR.length;
+    return `<details${U().voir ? ' open' : ''}><summary>Tout voir : ${n} sur ${VOIR.length}</summary>${fini ? '<p class="pense">Tu as tout vu ! Moi, il m\'a fallu 450 ans.</p>' : ''}<ul class="voir">${VOIR.map((v, j) => s2(v, j)).join('')}</ul><p class="g">D'après, surtout, le guide de la Ville-Close de l'office de tourisme.</p></details>`; };
+  const s2 = (v, j) => !S().ok[v[0]] ? `<li class="g">${L[v[0]].n} : à découvrir</li>` : v[2] ? ligneVoir(j) : `<li class="vu"><i aria-hidden="true"></i><b>${v[1]}</b></li>`;
   // Le carnet range les indices sous les trois questions de l'enquête.
   const avancee = () => { const s = S(); return `<div><b class="j">Où en est l'enquête</b><ul class="q3" style="margin-top:12px">${QUESTIONS.map(([q, l]) => { const f = l.filter(i => s.ok[i]);
     return `<li class="${f.length === l.length ? 'su' : ''}"><b>${q}</b>${f.map(i => `<p>${J.G(i).f}</p>`).join('') || '<p class="g">On ne sait pas encore.</p>'}</li>`; }).join('')}</ul></div>`; };

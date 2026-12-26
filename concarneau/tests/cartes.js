@@ -15,7 +15,11 @@ const path = require('path'), assert = require('assert'), cap = process.argv[2];
     for (let i = 1; i < 9; i++) { await act('lieu:' + i); await act('sol'); }
     await act('go:carnet'); assert.equal(await n('.dos'), 1); assert.equal(await n('.nuit'), m ? 0 : 2);
     if (m) { await p.locator('[data-a="ec:capitaine"]').click(); assert.equal(await n('.nuit'), 1); await p.locator('[data-a="ec:capitaine"]').click(); assert.equal(await n('.nuit'), 0); await p.locator('[data-a="ec:portier"]').click(); await p.locator('[data-a="ec:capitaine"]').click(); }
-    await photo('carnet'); await tient('carnet'); await act('go:carte'); assert.equal(await n('.dos'), 1); await photo('carte'); await tient('carte');
+    await photo('carnet'); await tient('carnet');
+    // Tout voir : se coche dans le carnet comme sur place
+    const vus = async () => +(await p.locator('details:has(.voir) summary').textContent()).match(/\d+/)[0], v0 = await vus();
+    await p.locator('details:has(.voir) summary').click(); await p.locator('.voir button').first().click(); assert.equal(await vus(), v0 + 1); assert.ok(await p.locator('details:has(.voir)').evaluate(d => d.open)); await photo('voir');
+    await act('lieu:6'); for (let k = 0; k < 8 && !await n('.voir'); k++) await act('et'); assert.match(await p.locator('.voir').innerText(), /façade de l'église/i); await p.locator('.voir button').click(); assert.equal(await n('.voir [aria-pressed=true]'), 1); await photo('voir6'); await act('go:carnet'); assert.equal(await vus(), v0 + 2); await act('go:carte'); assert.equal(await n('.dos'), 1); await photo('carte'); await tient('carte');
     await act('lieu:9'); await act('sol');
     if (!m) { for (let k = 0; k < 8 && !await n('.cartes'); k++) await act('et'); await photo('ecartes'); assert.equal(await n('.nuit'), 3); assert.match(await p.locator('#app').innerText(), /ne reste qu'un suspect/); }
     await act('go:accuse'); assert.equal(await n('.csb'), 6); await photo('accuse'); await tient('accuse'); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'déborde');
