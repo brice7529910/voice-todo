@@ -44,10 +44,10 @@ const REP = {
       }
       assert.ok((await S()).ok[i], `mode ${m}, lieu ${i + 1} : réponse refusée`);
       assert.ok(!(await S()).er[i], `mode ${m}, lieu ${i + 1} : compté comme erreur`);
-      for (let k = 0; r !== null && await p.locator('[data-a="et"]').count(); k++) { await photo(i + 'g' + k); if (await p.locator('[data-a="oeil"]').count()) { await act('oeil'); await photo(i + 'oeil'); } await act('et'); assert.ok(k < 7); }
+      for (let k = 0; r !== null && await p.locator('[data-a="et"]').count(); k++) { await photo(i + 'g' + k); if (await p.locator('[data-a="oeil"]').count()) { await act('oeil'); await photo(i + 'oeil'); } await act('et'); assert.ok(k < 8); }
       if (r !== null) { await photo(i + 'gz'); assert.equal(await p.locator('[data-a="suite"]').count(), 1);
         // Repartir mène à pied au lieu suivant, et on ne voit que les gens déjà croisés.
-        await act('go:carte'); if (i < 9) assert.equal(await p.locator('.sus h3').count(), [0, 2, 3, 4, 7].filter(x => x <= i).length); if (i === 3) await photo('carte');
+        await act('go:carte'); if (i < 9) assert.equal(await p.locator('.sus .cs:not(.dos)').count(), [0, 2, 3, 4, 7].filter(x => x <= i).length); if (i === 3) await photo('carte');
         await act('suite'); if (i !== 9 && i !== 16) assert.match(await p.locator('#app').innerText(), /En marche vers/); }
     }
     for (const i of [15, 11, 10, 14, 12, 16]) await act('ord:' + i);

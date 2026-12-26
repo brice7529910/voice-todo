@@ -1,4 +1,4 @@
-import { PORTRAITS, vue as dessin, fente } from './dessins.js';
+import { carteSuspect, dosSuspect, vue as dessin, fente } from './dessins.js';
 
 // Le récit : tout le scénario et sa mise en scène. Le guetteur raconte, scène par scène.
 // Le jeu (jeu/index.html) fournit les règles ; ce fichier fournit les mots. Aucune réponse n'est changée ici.
@@ -253,7 +253,7 @@ export function recit(J) {
   const anime = c => { const neuve = c !== vue; vue = c; return neuve ? ' joue' : ''; };
   const lignes = (t, d = 0) => t.map((x, j) => `<p style="--d:${(d + j * 0.55).toFixed(2)}s">${x}</p>`).join('');
   const croise = k => S().ok[DEP[k].i] || S().libre;
-  const quiEstQui = () => `<ul class="qui">${Object.keys(SUSPECTS).filter(croise).map(k => `<li>${PORTRAITS[k]()}<b>${SUS[k]}</b> ${SUSPECTS[k]}</li>`).join('')}</ul>`;
+  const reste = () => Object.keys(SUS).length - J.out().size;
 
   // --- Ouverture
   V.mission = () => {
@@ -344,8 +344,11 @@ export function recit(J) {
       ? `<div class="gain">${J.clef(...(i < 9 ? J.CL[i] : J.CL[6]))}<h1>${i === 9 ? "La porte s'ouvre" : 'Clef gagnée'}</h1><p class="g">${J.sceau(i)} sceau${J.sceau(i) > 1 ? 'x' : ''} sur 3. Une erreur ou une aide coûte un sceau.</p></div>${U().rep ? `<p>${U().rep}</p>` : ''}
         <div class="carte"><b class="j">Ce qu'on vient d'apprendre</b><p>${l.f}</p>${l.k ? `<p><b>Une marque de la vraie clef.</b> ${l.k}</p>` : ''}</div><p class="g">Ça aide à répondre à : <b class="j">${QUESTIONS.find(q => q[1].includes(i))[0]}</b></p><p class="pense">${LIEUX[i].p}</p>`
       : `<div class="gain"><b class="j">${l.dl}</b><h1 class="date">${l.d}</h1></div>${U().rep ? `<p>${U().rep}</p>` : ''}<p style="text-align:center">Cette date rejoint ton carnet.</p>`);
-    if (su) e.push(() => `<div class="gain">${PORTRAITS[su]()}<b class="j">Tu croises quelqu'un</b><h1>${SUS[su]}</h1></div>
+    if (su) e.push(() => `<div class="gain">${carteSuspect(su, SUS[su], { texte: SUSPECTS[su], plus: 'grande' })}<b class="j">Tu croises quelqu'un</b></div>
       <div class="gd voix"><img src="${IMG.face}" alt="Le guetteur"><div><p>${LIEUX[i].g}</p></div></div>${s.me[su] ? `<p class="j">Tu l'as eu : il mentait.</p>` : ''}${K(s.vu[su] ? 'Revoir ses réponses' : 'Lui parler', 'dep:' + su, 's w')}${DEP[su].v ? `<p class="g">${DEP[su].v}</p>` : ''}`);
+    // En Promenade, le jeu écarte les suspects tout seul : on le montre.
+    const hors = s.m ? [] : (L[i].x || []).filter(croise);
+    if (hors.length) e.push(() => `<div class="gain"><b class="j">On avance</b><h1>${hors.length > 1 ? 'Eux, on les écarte' : 'Lui, on l\'écarte'}</h1></div><div class="cartes">${hors.map(k => carteSuspect(k, SUS[k], { eteint: 1, plus: 'souffle' })).join('')}</div><p class="pense">${hors.length > 1 ? 'Leurs lanternes s\'éteignent.' : 'Sa lanterne s\'éteint.'} Il ${reste() > 1 ? `reste ${reste()} suspects` : 'ne reste qu\'un suspect'}.</p>`);
     if (i === 5) e.push(meurtriere);
     if (LIEUX[i].v) e.push(() => { const [q, r, src] = LIEUX[i].v, vu = (s.oe || {})[i];
       return `<div class="gain"><b class="j">Ouvre l'œil</b></div><p class="pense">${q}</p>${vu ? `<div class="gd voix"><img src="${IMG.face}" alt="Le guetteur"><div><p>${r}</p></div></div><p class="g">Source : ${src}</p>` : K("J'ai regardé. Alors ?", 'oeil', 's w')}`; });
@@ -385,11 +388,13 @@ export function recit(J) {
   }
   A.et = () => { U().et = (U().et || 0) + 1; J.draw(); scrollTo(0, 0); };
 
-  // Sur la carte et dans le carnet, seuls les gens déjà croisés apparaissent.
-  const connus = h => {
-    for (const k in SUS) if (!croise(k)) h = h.replace(new RegExp(`<button data-a="ec:${k}"[^>]*><h3[^>]*>[^<]*</h3></button>`), '').replace(new RegExp(`<h3 class="x?">${SUS[k]}</h3>`), '');
-    return h.replace(/<div class="sus"><\/div>(<p class="g">[^<]*<\/p>)?/, '<p>Tu n\'as encore rencontré personne. Suis le guetteur.</p>');
-  };
+  // Les cartes des suspects : face visible si on l'a croisé, lanterne éteinte si on l'a écarté.
+  const ec = A.ec; A.ec = k => { U().ec = k; ec(k); };
+  const jeuDeCartes = role => { const s = S(), out = J.out(), n = Object.keys(SUS).filter(croise).length;
+    return `<div class="cartes sus">${Object.keys(SUS).filter(croise).map(k => { const c = carteSuspect(k, SUS[k], { eteint: out.has(k), texte: role ? SUSPECTS[k] : '', plus: U().ec === k ? 'souffle' : '' });
+      return s.m ? `<button class="csb" data-a="ec:${k}" aria-pressed="${out.has(k)}">${c}</button>` : c; }).join('')}${dosSuspect().repeat(Object.keys(SUS).length - n)}</div>
+      <p class="g">${!n ? "Tu n'as encore rencontré personne. Suis le guetteur." : s.m ? "Tu penses que ce n'est pas lui ? Touche sa carte pour éteindre sa lanterne. Si tu te trompes, je ne dirai rien." : "Une lanterne éteinte, c'est quelqu'un qu'on a écarté."}</p>`; };
+  const connus = (h, role) => h.replace(/<div class="sus">.*?<\/div>(<p class="g">[^<]*<\/p>)?/s, () => jeuDeCartes(role));
   const carnet = V.carnet, carte = V.carte;
   V.carte = () => connus(carte());
   const photos = V.photos;
@@ -398,5 +403,5 @@ export function recit(J) {
   const avancee = () => { const s = S(); return `<div><b class="j">Où en est l'enquête</b><ul class="q3" style="margin-top:12px">${QUESTIONS.map(([q, l]) => { const f = l.filter(i => s.ok[i]);
     return `<li class="${f.length === l.length ? 'su' : ''}"><b>${q}</b>${f.map(i => `<p>${J.G(i).f}</p>`).join('') || '<p class="g">On ne sait pas encore.</p>'}</li>`; }).join('')}</ul></div>`; };
   const rangee = h => { for (let i = 0; i < 10; i++) h = h.replace(`<div style="border-top:1px solid var(--l);padding-top:12px"><b>${L[i].n}</b><p>${J.G(i).f}</p></div>`, ''); return h.replace("<p>Il est vide. Gagne ta première clef pour y écrire un indice.</p>", ''); };
-  V.carnet = () => rangee(connus(carnet())).replace('</h1>', `</h1>${avancee()}${Object.keys(SUS).some(croise) ? `<details><summary>Qui est qui ?</summary>${quiEstQui()}</details>` : ''}`);
+  V.carnet = () => rangee(connus(carnet(), 1)).replace('</h1>', `</h1>${avancee()}`);
 }

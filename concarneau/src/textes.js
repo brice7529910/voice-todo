@@ -4,14 +4,14 @@
 module.exports = [
 // Passe la main à src/recit.js juste avant que le jeu démarre
 [`const act=e=>{const b=e.target.closest("[data-a]")`,
- `window.recit&&window.recit({V,A,L,X,SUS,DEP,JEU,PLUS,FAUX,IMG,PIN,suiv,gps:window.gps,rue:window.rue,gagne,save,voix:window.voixGuetteur,photos:window.photosLivrees||[],K,P,G,CL,clef,sceau,photo,tour,bul,esc,ret,draw,S:()=>S,U:()=>U});\nconst act=e=>{const b=e.target.closest("[data-a]")`],
+ `window.recit&&window.recit({V,A,L,X,SUS,DEP,JEU,PLUS,FAUX,IMG,PIN,suiv,out,gps:window.gps,rue:window.rue,gagne,save,voix:window.voixGuetteur,photos:window.photosLivrees||[],K,P,G,CL,clef,sceau,photo,tour,bul,esc,ret,draw,S:()=>S,U:()=>U});\nconst act=e=>{const b=e.target.closest("[data-a]")`],
 
 // Pas encore de photo : une vue dessinée (src/dessins.js) à la place de « Photo à venir »
 [`function photo(i){const k=`, `function photo(i){if(window.dessin&&!P[nom(i,0)]&&!P[nom(i,1)])return window.dessin(i,ret);const k=`],
 // Portraits dans les interrogatoires et l'accusation
 ['<div><b class="j">${d.l}</b><h2>${SUS[k]}</h2></div>${d.q', '<div class="tete">${window.portrait(k)}<div><b class="j">${d.l}</b><h2>${SUS[k]}</h2></div></div>${d.q'],
 [`</b>. Choisis trois preuves.</p>`, `</b>. Choisis trois preuves : une qui montre qu'il pouvait aller jusqu'à la porte, et deux qui montrent qu'il pouvait prendre les clefs.</p>`],
-['Object.entries(SUS).map(([k,v])=>K(v,"sus:"+k))', 'Object.entries(SUS).map(([k,v])=>K(window.portrait(k)+"<span>"+v+"</span>","sus:"+k,"face"))'],
+['Object.entries(SUS).map(([k,v])=>K(v,"sus:"+k))', 'Object.entries(SUS).map(([k,v])=>K(window.carteSuspect(k,v,{eteint:out().has(k)}),"sus:"+k,"csb"))'],
 
 // Défis ajoutés : lettres mêlées (src/mots.js) et serrure (src/serrure.js)
 [`const JEU={4:`, `const JEU={9:["serrure","Ouvrir la porte","Tourne la clef avec le doigt. Quand ça vibre et que ça brille, ne bouge plus. Trois ressorts à ouvrir."],4:`],

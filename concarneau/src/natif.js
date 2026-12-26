@@ -12,7 +12,7 @@ import { bras } from './bras.js';
 import { rue } from './rue.js';
 import { recit } from './recit.js';
 import { gps } from './gps.js';
-import { PORTRAITS, vue } from './dessins.js';
+import { PORTRAITS, vue, carteSuspect } from './dessins.js';
 import { voixGuetteur } from './voix.js';
 
 const KEY = 'porte1576-v1';
@@ -95,6 +95,7 @@ function photo() {
   window.voixGuetteur = voixGuetteur(voixListe);
   window.gps = gps(clic);
   window.portrait = k => PORTRAITS[k]();
+  window.carteSuspect = carteSuspect;
   window.dessin = (i, fleche) => `<div class="ph dessin"><img src="${vue(i)}" alt=""><button class="ic" style="left:14px" data-a="go:carte" aria-label="Retour à la carte">${fleche}</button></div>`;
   window.recit = recit;
   window.mots = mots; // défis appelés par le jeu, branchés dans src/textes.js

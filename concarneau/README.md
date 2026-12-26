@@ -35,6 +35,7 @@ dans le chat, la préparation affiche la correction à revoir.
   Serrure à crocheter (`src/serrure.js`) : retour à la porte.
   Listes de mots à changer en haut du fichier, 20 lettres au total par liste, sans accents.
 - Jeux de l'enquête : rue à la lanterne (`src/rue.js`), garde de nuit, clefs au bras du chef (`src/bras.js`).
+- Cartes de suspects : `carteSuspect` dans `src/dessins.js` (visage, objet, lanterne éteinte si écarté). L'objet ne doit pas trahir le coupable.
 - Règle : dans `src/recit.js`, `y` dit pourquoi on joue, `f` ce qu'on apprend, et `QUESTIONS` range l'indice sous une des trois questions de l'enquête.
   Un jeu en plus (lieux 2, 5, 7, 8) offre un indice gratuit.
 - Réserve d'histoire sourcée, accès et travaux à vérifier : `docs/histoire.md`. À regarder sur place : champ `v` de `src/recit.js`.

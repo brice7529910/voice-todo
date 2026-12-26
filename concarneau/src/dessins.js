@@ -46,8 +46,7 @@ export const PORTRAITS = {
     habit: epaules('#2a2430', 84) + '<path d="M56 154q20 30 34 66H34q2-46 22-66zM144 154q-20 30-34 66h56q-2-46-22-66z" fill="#6b4a2c"/><path d="M58 160q16 26 28 60M142 160q-16 26-28 60" stroke="#8d6640" stroke-width="5" fill="none" stroke-dasharray="3 5"/>',
     col: '<path d="M78 142q22 18 44 0l4 12q-26 16-52 0z" fill="#e4ddcd"/>', yeux: regard({ r: -3, ouv: 4, sg: 1, sd: 1, c: '#2a1a10' }), bouche: levres('M89 118q12 8 23-1'),
     poil: '<path d="M74 104q4 40 26 44 22-4 26-44-4 9-12 9-6-4-14-4t-14 4q-8 0-12-9z" fill="#33210f"/><path d="M90 119q11 7 21-1" stroke="#a5523f" stroke-width="3" fill="none"/>',
-    coiffe: '<path d="M62 74q-8-34 38-36 46 2 38 36-16-8-38-8t-38 8z" fill="#1b1a22"/><path d="M60 72q18-10 40-10t40 10v8q-18-10-40-10t-40 10z" fill="#2c2a36"/>',
-    plus: `<path d="M126 196q14-4 24 4" stroke="#b98c1c" stroke-width="4" fill="none"/><circle cx="152" cy="204" r="6" fill="none" stroke="#b98c1c" stroke-width="3"/>` }),
+    coiffe: '<path d="M62 74q-8-34 38-36 46 2 38 36-16-8-38-8t-38 8z" fill="#1b1a22"/><path d="M60 72q18-10 40-10t40 10v8q-18-10-40-10t-40 10z" fill="#2c2a36"/>' }),
   vigne: () => buste({ peau: '#d8ab88',
     habit: epaules('#1d2a33', 86) + '<path d="M100 160l-52 60h104z" fill="#24343f"/><path d="M100 164v56" stroke="#8d7a45" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><path d="M20 220q6-50 40-64l-8 64zM180 220q-6-50-40-64l8 64z" fill="#0f171d"/>',
     col: fraise('#eee9dc', 145), yeux: regard({ r: 1, ouv: 7, sg: -3, sd: -3, c: '#5a2f14' }), bouche: levres('M91 121q9-4 18 0'),
@@ -65,6 +64,20 @@ export const PORTRAITS = {
     poil: '<path d="M72 102q2 26 28 36 26-10 28-36-3 26-28 29-25-3-28-29z" fill="#2b1a0e" opacity=".75"/>',
     coiffe: '<path d="M62 74q0-44 38-46 38 2 38 46z" fill="#8a959b"/><path d="M98 14q-26 6-34 40 14-24 36-26 22 2 36 26-8-34-34-40z" fill="#a9b4b9"/><path d="M34 84q14-20 66-20t66 20q-18-8-66-8t-66 8z" fill="#737e84"/><path d="M66 74q34-10 68 0" stroke="#525c62" stroke-width="2.5" fill="none" stroke-dasharray="1 7" stroke-linecap="round"/>' }),
 };
+
+// --- Cartes de suspects : l'objet de chacun, sur un médaillon. Aucun ne trahit le coupable.
+const OBJETS = {
+  portier: ['une lettre', '<path d="M8 14h32v22H8z" fill="#efe6cb"/><path d="M8 14l16 13 16-13M8 36l12-12M40 36L28 24" fill="none" stroke="#5a4522" stroke-width="2"/><circle cx="24" cy="28" r="5" fill="#a52f20"/>'],
+  capitaine: ['une botte de voyage', '<path d="M15 6h15v22q2 4 9 5 4 1 4 7H15z" fill="#5a3218"/><path d="M13 5h19v7H13z" fill="#7d4a26"/><path d="M15 40h28v4H15z" fill="#20130a"/><path d="M15 32H8M8 27v10M3 32h5" stroke="#3c4549" stroke-width="2.6"/>'],
+  marchand: ['une cruche de vin', '<path d="M17 8h13l-1 8q9 6 9 15 0 11-14 11T10 31q0-9 8-15z" fill="#8f4526"/><path d="M33 17q11 0 9 9-1 6-7 7" fill="none" stroke="#8f4526" stroke-width="4"/><path d="M12 27q12 6 25 0" fill="none" stroke="#e0b48a" stroke-width="2.4"/><path d="M15 6h17v4H15z" fill="#5e2a14"/>'],
+  vigne: ['une épée', '<path d="M41 5l-3 8-19 19-4-4L34 9z" fill="#d5dde0" stroke="#4d585d" stroke-width="1.4"/><path d="M10 23q1 13 14 14" fill="none" stroke="#5a4012" stroke-width="4" stroke-linecap="round"/><path d="M17 30L8 39" stroke="#3b2413" stroke-width="5"/><circle cx="7" cy="41" r="3.6" fill="#5a4012"/>'],
+  domestique: ['une chaîne en or', '<g fill="none" stroke="#fff0b0" stroke-width="3.4"><ellipse cx="11" cy="13" rx="5" ry="6.5"/><ellipse cx="17" cy="23" rx="6.5" ry="5"/><ellipse cx="29" cy="24" rx="6.5" ry="5"/><ellipse cx="36" cy="14" rx="5" ry="6.5"/></g><circle cx="23" cy="36" r="7" fill="#fff0b0" stroke="#7a5608" stroke-width="2.4"/>'],
+  soldat: ['une hallebarde', '<path d="M24 14v31" stroke="#4a2f18" stroke-width="4.4"/><path d="M24 2l4 13h-8z" fill="#dfe6e8" stroke="#4d585d" stroke-width="1.2"/><path d="M26 15q12-5 15 3-1 9-15 8z" fill="#dfe6e8" stroke="#4d585d" stroke-width="1.2"/><path d="M22 17l-12 3 12 4z" fill="#b8c3c7" stroke="#4d585d" stroke-width="1.2"/>'],
+};
+const LANTERNE = '<svg class="lan" viewBox="0 0 24 34" aria-hidden="true"><path d="M7 9q5-9 10 0" fill="none" stroke="#8d9aa0" stroke-width="2"/><path d="M4 9h16v4H4zM4 28h16v4H4z" fill="#8d9aa0"/><path class="fl" d="M6 13h12v15H6z"/><path d="M6 13v15M18 13v15M12 13v15" stroke="#8d9aa0" stroke-width="1.4"/></svg>';
+// eteint : suspect écarté, sa lanterne s'éteint. texte : ligne sous le nom.
+export const carteSuspect = (k, nom, { eteint = 0, texte = '', plus = '' } = {}) => `<span class="cs${eteint ? ' nuit' : ''}${plus ? ' ' + plus : ''}"><span class="cs-i">${PORTRAITS[k]()}${LANTERNE}<svg class="obj" viewBox="-6 -6 60 60" role="img" aria-label="Son objet : ${OBJETS[k][0]}"><circle cx="24" cy="24" r="28" fill="#c18f1c" stroke="#ffe08a" stroke-width="2"/>${OBJETS[k][1]}</svg></span><b>${nom.replace(/ de La Vigne$/, '')}</b>${texte ? `<small>${texte}</small>` : ''}${eteint ? '<em>Écarté</em>' : ''}</span>`;
+export const dosSuspect = () => `<span class="cs dos" role="img" aria-label="Quelqu'un que tu n'as pas encore croisé"><span class="cs-i"><svg viewBox="0 0 200 220" aria-hidden="true"><rect width="200" height="220" fill="#131a1d"/><path d="M12 12h176v196H12z" fill="none" stroke="#56636a" stroke-width="2"/><path d="M100 60q-34 0-36 42-22 18-24 118h120q-2-100-24-118-2-42-36-42z" fill="#20292d"/><path d="M100 74q-22 0-22 32t22 34 22-34-22-32z" fill="#0b0e10"/></svg></span><b>?</b></span>`;
 
 // --- Vues : 390 x 390, silhouettes de nuit et une source de lumière
 const f = (x, y, w = 10, h = 14) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${J}" opacity=".9"/><rect x="${x - 6}" y="${y - 6}" width="${w + 12}" height="${h + 12}" fill="${J}" opacity=".13"/>`;
