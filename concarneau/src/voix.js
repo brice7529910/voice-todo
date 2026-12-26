@@ -1,4 +1,4 @@
-// Voix enregistrée du guetteur : voix/NN-marche, NN-scene, NN-enquete, NN-promenade. Textes à lire : voix/A-LIRE.md.
+// Voix enregistrée du guetteur : voix/NN-marche, NN-scene, NN-enquete, NN-promenade, NN-question. Textes à lire : voix/A-LIRE.md.
 export function voixGuetteur(liste) {
   const fichiers = Object.fromEntries(liste.map(f => [f.replace(/\.\w+$/, ''), f]));
   let son = null;

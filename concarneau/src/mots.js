@@ -2,9 +2,9 @@
 // Chaque lettre sert une seule fois : quand tout est trouvé, le plateau est vide.
 const COL = 4, LIG = 5; // la somme des lettres de chaque liste doit faire 20
 export const LISTES = {
-  mots1: ['SOLEIL', 'OMBRE', 'HEURE', 'TOUR'],
-  mots2: ['ECHELLE', 'BOULET', 'BOIS', 'MUR'],
-  mots3: ['BATEAU', 'VOILE', 'MAREE', 'VENT'],
+  mots1: ['TRENTE', 'CHEF', 'CLEFS', 'GARDE'],
+  mots2: ['ECHELLE', 'COURTE', 'MUR', 'BOIS'],
+  mots3: ['SECOURS', 'BATEAU', 'VENT', 'MER'],
 };
 const VOISINS = [...Array(COL * LIG).keys()].map(a => [...Array(COL * LIG).keys()].filter(b =>
   a !== b && Math.abs(a % COL - b % COL) < 2 && Math.abs((a / COL | 0) - (b / COL | 0)) < 2));

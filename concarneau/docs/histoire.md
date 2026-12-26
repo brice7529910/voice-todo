@@ -1,0 +1,35 @@
+# La Ville-Close, réserve d'histoires vraies
+
+Règle : 1576 reste le fil. Une autre époque n'entre dans le jeu que si elle éclaire l'enquête ou se voit sur place.
+« Réserve » : fait trouvé, pas encore utilisé.
+
+| Époque | Fait | Source | Lieu du jeu |
+|---|---|---|---|
+| 1373 | Du Guesclin prend la ville. Selon Froissart, un expert, l'abbé de Malpaye, avait percé la muraille par une sape. | Guide de la Ville-Close (office de tourisme) | 7 : en 1576, pas de trou |
+| 1489 | Les Français prennent la ville après quinze jours de résistance. | Guide ; Becedia | Réserve |
+| 1576 | Prise le 17 janvier, par ruse. Assaillants : environ 30 cavaliers (Moreau), une cinquantaine (guide), 36 gentilshommes et 45 arquebusiers (SHAB 1936). | Voir colonne 2 | 2, « Pour les curieux » |
+| 1576 | Reprise le 22 (Moreau) ou le 21 (SHAB 1936). Le jeu suit Moreau. | Voir colonne 2 | Tout le jeu |
+| 1576 | Autre version (d'Aubigné) : le marchand, nommé Caillehotte, aurait fait boire les soldats. | SHAB 1936 | 9, « Pour les curieux » |
+| Ancien régime | Porte des Larrons : passage des condamnés vers le gibet du Passage. | Guide ; AVAP | 8 |
+| Fin XVIe | Un prétendant au trône du Portugal, dom Antoine, se réfugie à Concarneau. | infobretagne, d'après Moréri : à recouper | Réserve |
+| 1619 | Louis XIII fait assiéger la ville pour la reprendre à son gouverneur. | Wikipédia ; AVAP | Réserve |
+| Avant les conserves | Presses à sardines ; l'huile sert à s'éclairer. | Guide | 9 |
+| 1819, 1830 | Blason royal posé, puis martelé. | Guide | 1 |
+| 1853, 1906 | Cadran solaire, puis beffroi. Horloge longtemps bloquée sur 11 h 55. | Ouest-France, 30/07/2026 | 2 |
+| 1898, 1899 | L'armée veut vendre les remparts. Pétition de 263 habitants, soutien des peintres, classement. | Becedia ; guide | 10 |
+| 1905 | Première fête des Filets Bleus, pour aider les familles de pêcheurs. | Festival ; Musée de la Pêche | Réserve |
+| 1917, vers 1924 | Incendie du presbytère, puis dispensaire et maternité grâce au don de Katerine Wylie. | Ouest-France, 27/05/2022 | 4, « Pour les curieux » (maternité seule) |
+| 2024 | Le « crocodile » de la fontaine est un gavial du Gange. | Le Télégramme, 13/06/2024 | 5 |
+
+## Meurtrières
+
+L'Inventaire du patrimoine (dossier IA29001871) a photographié deux vues depuis les canonnières du Fer à Cheval : le large, et la tour du Gouverneur.
+À vérifier sur place : lesquelles, l'endroit exact, si le public y accède, et ce qu'on voit d'autre (île, phare, fort du Cabellou).
+
+## Accès, à revérifier avant chaque saison
+
+- Une partie du chemin de ronde n'ouvre que du début des vacances de printemps à la fin de celles de la Toussaint, 9 h 30 à 18 h 30 (Maison du Patrimoine).
+- Beffroi en travaux : de février 2027 à 2028, prévision (La Belle Bretagne, 10/12/2026). Touche le lieu 2 et ses photos.
+- Rempart est, entre le Fer à Cheval et la tour aux Chiens : restauration d'urgence annoncée en avril 2026 (concarneau.fr).
+- Restauration des fortifications votée jusqu'en 2032, en commençant par le nord, donc le côté de la porte au Vin (La Belle Bretagne).
+- Musée de la Pêche fermé pour travaux depuis novembre 2025.

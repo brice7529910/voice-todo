@@ -10,7 +10,7 @@
     "build": "node scripts/build.js",
     "sync": "npm run build && cap sync android",
     "android": "npm run sync && cap open android",
-    "test": "npm run build && node tests/coque.js && node tests/partie.js && node --no-warnings tests/mots.js && node tests/serrure.js && node tests/guide.js",
+    "test": "npm run build && node tests/coque.js && node tests/partie.js && node --no-warnings tests/mots.js && node tests/serrure.js && node tests/guide.js && node tests/jeux.js",
     "voix": "node scripts/voix.js"
   },
   "dependencies": {

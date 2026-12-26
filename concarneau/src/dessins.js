@@ -99,3 +99,9 @@ const VUES = [
   () => ciel() + '<path d="M250 236l8-92M300 240l6-108M340 240l2-76" stroke="#0b1114" stroke-width="5"/><path d="M226 170l54 6M276 164l56 4M286 196l50 2" stroke="#0b1114" stroke-width="3"/><path d="M212 230h160l-22 30H238z" fill="#0b1114"/>' + mer(250) + [0, 1, 2].map(j => [0, 1, 2, 3, 4, 5].map(i => { const x = i * 72 - (j % 2) * 34, y = 296 + j * 34; return `<rect x="${x}" y="${y}" width="66" height="30" rx="13" fill="#6b7371"/><path d="M${x + 18} ${y + 1}v28M${x + 48} ${y + 1}v28" stroke="#4a5250" stroke-width="3"/><ellipse cx="${x + 8}" cy="${y + 15}" rx="6" ry="13" fill="#848c89"/>`; }).join('')).join(''),
 ];
 export const vue = i => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 390">${VUES[i]()}</svg>`);
+
+// Ce qu'on voit par une meurtrière du Fer à Cheval : le large, ou la tour du Gouverneur (vues attestées par l'Inventaire du patrimoine).
+export const fente = large => { const n = 'f' + uid++; return `<svg class="fente" viewBox="0 0 390 390" aria-hidden="true"><defs><clipPath id="${n}"><path d="M150 60q45-34 90 0v210q-45 26-90 0z"/></clipPath></defs>
+  <rect width="390" height="390" fill="#30393c"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(j => `<path d="M0 ${j * 50}h390M${j % 2 ? 60 : 130} ${j * 50}v50M${j % 2 ? 300 : 340} ${j * 50}v50" stroke="#1a2123" stroke-width="4"/>`).join('')}
+  <path d="M96 20h198l-54 40q-45-34-90 0zM96 340h198l-54-70q-45 26-90 0zM96 20v320l54-70V60zM294 20v320l-54-70V60z" fill="#20282b"/>
+  <g clip-path="url(#${n})"><rect width="390" height="390" fill="#27424f"/><circle cx="214" cy="84" r="13" fill="#e9e3c8"/>${large ? mer(170) + '<path d="M140 170q50-8 110 0v4H140z" fill="#132128"/>' : mer(236) + mur(100, 206, 200, '#58676b') + mur(158, 120, 60, '#74858a') + '<path d="M182 158h10v20h-10z" fill="#f2b90f"/>'}</g></svg>`; };

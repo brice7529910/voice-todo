@@ -1,4 +1,4 @@
-import { PORTRAITS, vue as dessin } from './dessins.js';
+import { PORTRAITS, vue as dessin, fente } from './dessins.js';
 
 // Le récit : tout le scénario et sa mise en scène. Le guetteur raconte, scène par scène.
 // Le jeu (jeu/index.html) fournit les règles ; ce fichier fournit les mots. Aucune réponse n'est changée ici.
@@ -6,19 +6,25 @@ import { PORTRAITS, vue as dessin } from './dessins.js';
 // f : l'indice noté dans le carnet. p : la question qui fait avancer l'enquête.
 // w : la marche jusqu'ici, avec le guetteur. o : ce qu'il faut chercher des yeux pour savoir qu'on est arrivé.
 // g : comment le guetteur présente la personne que l'on croise ici.
+// y : pourquoi on joue ici, dit juste avant l'énigme (yp : en mode Promenade). jeu : le lieu se gagne avec ce jeu.
+// v : « Ouvre l'œil », une chose vraie à regarder sur place : [où regarder, ce que c'est, source]. Faits : docs/histoire.md.
 // Le ton : un vieux du port qui te parle. Oral, simple, chaleureux. Une pique de temps en temps, pas de phrases d'effet.
 export const LIEUX = [
 { s: ["Tu vois cette porte ? En 1576, il n'y avait qu'un gars pour la garder. Le portier. Je le connaissais bien, un brave homme.",
     "Le 17 janvier, un cavalier arrive. Il s'arrête là, juste où tu es, et il fait tomber son courrier. Le portier se baisse pour l'aider. Normal, tu aurais fait pareil.",
     "Eh ben l'autre l'a poignardé. Comme ça. J'étais là-haut, j'ai tout vu, et j'ai rien pu faire."],
   g: "Tiens, il est toujours là, le pauvre. Depuis ce jour-là, il ne dit plus un mot. Demande-moi ce que tu veux, je réponds pour lui.",
-  f: "Le portier a été tué le 17 janvier, au tout début.",
+  y: ["Une de leurs lettres est restée par terre. Lis-la. Je veux savoir comment ils ont préparé leur coup."], yp: ["Avant de chercher qui a ouvert, il faut savoir combien de temps on est restés enfermés. Tu comptes avec moi ?"],
+  v: ["Lève la tête, côté pont. Au-dessus de la porte, il y a un blason. Qu'est-ce qu'il a de bizarre ?", "Il est tout abîmé, et c'est fait exprès ! C'était le blason du roi, posé en 1819. En 1830, on l'a cassé à coups de marteau.", "Guide de la Ville-Close, office de tourisme"],
+  f: "Ils sont entrés par ruse. Le portier a été tué tout de suite, le 17 janvier.",
   p: "La porte a été rouverte le 22, cinq jours après. Donc lui, tu peux déjà le rayer de ta liste." },
 { w: ["Allez viens, on entre. Reste près de moi.", "C'est ce qu'ils ont fait, eux aussi. Plus de portier, la porte ouverte : ils sont passés tranquillement."],
-  o: "un beffroi, avec une horloge et un cadran solaire",
+  o: "un beffroi, avec une horloge et un cadran solaire. Il est peut-être caché par des échafaudages : on le répare",
   s: ["Tu vois le beffroi ? Avant, à cet endroit, il y avait un poste de guet. C'était ma place.",
     "Je les ai comptés, les cavaliers : une trentaine, pas plus. Des protestants, et armés. Le temps que je descende, c'était fini. Ils avaient la ville.",
     "Leur chef s'appelait Kermassonnet. La première chose qu'il a demandée, c'est les clefs. Et il ne les a plus lâchées, même pas pour manger."],
+  y: ["Je les ai notés au fur et à mesure, en chiffres romains, comme sur le cadran. Additionne tout ça. S'ils ne sont pas nombreux, ils vont vite fatiguer."],
+  v: ["Regarde l'horloge, puis le cadran solaire. À ton avis, lequel est le plus vieux ?", "Le cadran : il est là depuis 1853. L'horloge, c'est 1906. Et elle est restée bloquée des années sur 11 h 55 ! Le cadran, lui, n'est jamais tombé en panne.", "Ouest-France, juillet 2026"],
   f: "Une trentaine de cavaliers tiennent toute la ville. Leur chef, Kermassonnet, garde les clefs sur lui.",
   p: "Trente bonshommes pour surveiller toute la ville, jour et nuit. À ton avis, ils vont tenir combien de temps ?" },
 { w: ["Tu te demandes où étaient nos soldats, hein ? Moi aussi. Ça fait 450 ans que je me le demande.", "On avait un capitaine, pourtant. Viens, on va voir s'il est rentré."],
@@ -27,6 +33,8 @@ export const LIEUX = [
     "Sauf que le 17, il n'était pas là. Et le pire, c'est que les cavaliers étaient au courant : le portier le leur avait dit. Il ne pensait pas à mal."],
   sx: ["Bon, entre. Il a laissé trois coffres. Vas-y, fouille. Moi, je n'ai rien vu."],
   g: "Ah, quand on parle du loup ! Le voilà, notre capitaine. En retard, comme d'habitude. Va le voir, il a sûrement une bonne excuse.",
+  y: ["Il connaissait la clef de la ville mieux que personne. Trouve à quoi elle ressemble : tu en auras besoin à la fin, pour rouvrir la porte."],
+  v: ["Elle s'appelle « maison du Gouverneur ». Et le gouverneur, il dormait où ?", "Pas ici ! Apparemment, aucun gouverneur n'y a jamais habité. Le gardien des remparts, si, juste à côté, avec sa famille. Jusqu'en 1977.", "Guide de la Ville-Close, office de tourisme"],
   f: "Le capitaine n'était pas en ville.",
   p: "La porte a été ouverte de l'intérieur. Et lui, il était dehors. Tu vois où je veux en venir ?" },
 { w: ["On prend la grande rue. Il y a du monde, aujourd'hui, hein ? Des glaces, des cartes postales…", "Cette semaine-là, il n'y avait personne. Pas un chat. Je t'explique en arrivant."],
@@ -35,6 +43,8 @@ export const LIEUX = [
     "Enfin, presque tout le monde. Il fallait bien que leurs chefs dorment quelque part. Alors ceux qui les hébergeaient, eux, on les laissait tranquilles."],
   sx: ["De mon temps, on disait la Grand-Rue. Le nom de Vauban, c'est venu en 1868.", "On n'y voit rien, par ici. Tiens, prends ma lanterne. Mais tu me la rends, hein ?"],
   g: "Chut, regarde. Il y a une porte qui s'ouvre. C'est un marchand. Toute la rue est enfermée, et lui, il sort prendre l'air. Tu ne trouves pas ça bizarre, toi ? Va lui parler.",
+  y: ["Ils ont barré toutes les portes de la rue. Toutes, sauf une. Trouve-la : c'est quelqu'un qui pouvait sortir, la nuit du 22."], yp: ["Pour ouvrir la porte de la ville, il fallait d'abord pouvoir sortir de chez soi. Réfléchis un peu : qui pouvait ?"],
+  v: ["Regarde tout en haut des maisons, sous le toit. Tu vois de toutes petites ouvertures ?", "C'était pour faire des courants d'air. Les marins mettaient leurs filets à sécher dans le grenier.", "Guide de la Ville-Close, office de tourisme"],
   f: "Tout le monde était enfermé, sauf ceux qui hébergeaient les chefs.",
   p: "Pour aller ouvrir la porte de la ville, il fallait déjà pouvoir sortir de chez soi." },
 { w: ["Continue, la place est au bout.", "Toi, tu entends les gens qui discutent. Moi, à cet endroit, j'entends toujours les cloches."],
@@ -43,6 +53,8 @@ export const LIEUX = [
     "Et ils sont venus. Des centaines. Des paysans, des voisins, tout le pays. En quelques jours, ils faisaient le tour de la ville.",
     "Les cavaliers, eux, étaient coincés dedans. Ils s'étaient installés dans l'église, là, sur la place. Ils rigolaient déjà moins."],
   g: "Tu vois celui-là, avec sa belle plume ? C'est La Vigne, un des chefs des cavaliers. Il fait le malin, mais regarde ses mains : il tremble. Vas-y, il adore parler de lui.",
+  y: ["Les cloches nous disaient quelque chose. Trouve le mot, et tu sauras ce que les gens du dehors étaient en train de préparer."], yp: ["Ils arrivaient de partout, par groupes. J'en ai compté autant qu'il y a d'animaux sur la fontaine. Combien ?"],
+  v: ["Regarde bien le museau du crocodile. Tu en as déjà vu un avec un museau aussi fin, toi ?", "C'est normal : ce n'est pas un crocodile. C'est un gavial du Gange, une bête qu'on trouve en Inde. On s'en est rendu compte en la réparant, pour son retour en 2024.", "Le Télégramme, 13 juin 2024"],
   f: "Dehors, des centaines de gens entourent la ville.",
   p: "Eux, dehors, ils n'attendaient qu'une chose : que quelqu'un leur ouvre." },
 { w: ["On va du côté des remparts. C'est là que ça se passait, la nuit.", "Tu commences à avoir mal aux pieds ? Dis-toi que les cavaliers, eux, ça faisait des nuits qu'ils couraient."],
@@ -50,6 +62,7 @@ export const LIEUX = [
   s: ["Ceux du dehors étaient malins. Toutes les nuits, ils faisaient semblant d'attaquer. Ça criait, ça tapait, et puis plus rien.",
     "Et à chaque fois, mes trente bonshommes se levaient et couraient partout. Pour rien ! Au bout de quelques nuits, ils ne tenaient plus debout.",
     "Le chef, Kermassonnet, c'était pareil. Il rentrait se poser chez celui qui l'hébergeait. Un marchand."],
+  jeu: 'garde', y: ["Tiens, prends mon poste pour une nuit. Les feux s'allument sur les tours, et toi, tu dois suivre. Tu vas comprendre pourquoi leur chef est allé se coucher."],
   f: "Kermassonnet, le chef des cavaliers, dormait chez un marchand.",
   p: "Un marchand… Dis donc, on n'en aurait pas croisé un, tout à l'heure ?" },
 { w: ["On longe le mur. Touche-le, si tu veux. Il en a vu, celui-là.", "À force de faire semblant, ceux du dehors ont fini par attaquer pour de bon."],
@@ -57,6 +70,8 @@ export const LIEUX = [
   s: ["Ils ont mis du bois contre la porte pour la brûler. Et ils ont sorti les échelles, pour passer par-dessus le mur.",
     "Sauf que les échelles étaient trop courtes ! Je te jure. J'ai rigolé tout seul dans mon coin.",
     "Résultat : personne n'est entré. Ni par la porte, ni par-dessus."],
+  y: ["Est-ce que quelqu'un a pu passer par-dessus le mur ? C'est ça qu'on doit savoir. Fais le calcul avec moi."],
+  v: ["Il y a des boules de fer plantées dans le mur, du côté de la tour Neuve. Combien tu en vois ?", "Trois boulets. Ils sont du XIXe siècle, rien à voir avec nous. Mais une fois, en 1373, la ville a été prise parce qu'on avait creusé sous le mur. En 1576, pas de trou, pas de boulet : la porte s'est ouverte, c'est tout.", "Guide de la Ville-Close, office de tourisme"],
   f: "Les échelles étaient trop courtes : personne n'est entré de l'extérieur.",
   p: "Si personne n'a pu entrer, c'est que quelqu'un a ouvert de l'intérieur. Quelqu'un d'ici." },
 { w: ["On descend vers l'eau. Tu sens le vent ? Garde ça dans un coin de ta tête.", "Les cavaliers ne pouvaient plus sortir. Il leur restait un seul espoir, et ça devait arriver par la mer."],
@@ -65,14 +80,18 @@ export const LIEUX = [
     "Tous les matins, ils venaient regarder la mer. Et tous les matins, le vent soufflait du mauvais côté.",
     "Ils n'ont jamais vu arriver personne."],
   g: "Il y en a un qui regarde encore, là, au bout. C'est le domestique de La Vigne. Son patron l'envoie surveiller la mer. Pas bavard, mais essaie toujours.",
+  y: ["Si leurs bateaux arrivent, ils sont sauvés, et ils gardent la porte fermée. Est-ce qu'ils pouvaient arriver, avec ce vent ? Prends la barre, tu vas voir."], yp: ["Si leurs bateaux arrivent, ils sont sauvés. Mais regarde le vent. Tu crois qu'ils pouvaient arriver, toi ?"],
+  v: ["Pas loin de la cale, cherche une petite porte dans le mur : la porte des Larrons. Tu oserais passer dessous ?", "Les larrons, ce sont les voleurs. Seuls les condamnés à mort passaient par là. Une barque les attendait, pour les emmener au gibet, en face. On disait que ça portait malheur de prendre le même chemin.", "Guide de la Ville-Close, office de tourisme"],
   f: "Les bateaux qui devaient aider les cavaliers n'arrivaient pas.",
   p: "Mets-toi à la place d'un cavalier. Tu ouvres la porte, et tout le pays te tombe dessus. Tu l'ouvrirais, toi ?" },
 { w: ["On remonte vers les maisons. Doucement, là. On arrive à la dernière nuit.", "Tu as déjà rencontré presque tout le monde. Il te manque juste ce qui s'est passé dans une chambre."],
   o: "une cour, avec un vieux puits",
   s: ["On est le 22 janvier. Kermassonnet n'en peut plus. Il rentre chez le marchand et il s'écroule sur le lit.",
     "La maison, on ne sait plus laquelle c'était. Alors je m'arrête ici, dans cette cour. Il faut bien choisir."],
-  sx: ["Et les clefs de la ville ? Il les gardait sur lui, même pour dormir.", "Tiens, j'ai ramassé ce papier par terre. Il est tout écrabouillé. Tu y comprends quelque chose, toi ?"],
-  sp: ["Les clefs de la ville étaient attachées à son bras. Pour les prendre sans le réveiller, bon courage."],
+  sx: ["Et les clefs de la ville ? Il les a attachées à son bras. Même pour dormir."],
+  sp: ["Et les clefs de la ville ? Il les a attachées à son bras. Même pour dormir."],
+  jeu: 'bras', y: ["Quelqu'un les lui a prises, pourtant. Comment on fait ça, avec un homme qui dort ? Mets-toi à sa place, et essaie. Doucement, hein !"],
+  v: ["Cherche des trous dans un mur, faits pour y caler une poutre. Tu devines à quoi ça servait ?", "À presser les sardines dans les tonneaux. L'huile qui coulait, on s'éclairait avec. D'après le guide de la ville, ce sont les seuls trous de ce genre qu'on peut voir depuis la rue.", "Guide de la Ville-Close, office de tourisme"],
   f: "Le chef dormait chez le marchand, les clefs attachées au bras.",
   p: "Pour lui prendre les clefs, il fallait être dans la maison. Ça ne fait plus beaucoup de monde." },
 { w: ["Dépêche-toi ! Il est passé par ici, avec les clefs à la main. On retourne à la porte !", "Tu fais le même chemin que lui, tu te rends compte ?"],
@@ -82,6 +101,8 @@ export const LIEUX = [
     "Trop tard ! Le pont-levis descend, et tout le pays entre en criant. C'était fini. On était libres.",
     "Bon, à toi. Tu as neuf clefs. Laquelle ouvre cette porte ?"],
   g: "Et lui, c'est le soldat qui a sauté du mur. Ça fait 450 ans, et il n'a toujours pas digéré.",
+  y: ["Tu as les trois marques dans ton carnet. Trouve la bonne clef, et ouvre. Lui, il l'a fait dans le noir, avec un soldat aux trousses."],
+  v: ["Regarde de chaque côté de la porte : une longue fente dans la pierre. Et cherche aussi les gros gonds.", "Les fentes, c'était pour les bras du pont-levis. Les gonds portaient une porte de 8 cm d'épaisseur. Tout ça a failli disparaître : en 1898, l'armée voulait vendre les remparts. Des habitants et des peintres ont signé une pétition, et les murs ont été classés en 1899.", "Guide de la Ville-Close ; Becedia"],
   f: "Le soldat a couru après le fuyard. La Vigne s'est caché dans le foin. Son domestique a été exécuté des mois plus tard.",
   p: "Voilà, on a fait le tour, et tu les as tous vus. Moi, j'ai promis de me taire. À toi de dire qui c'est." },
 { w: ["Tu l'as dit, le nom. Les autres sont partis. Enfin tranquilles.", "Moi, je n'ai pas envie de rentrer tout de suite. Je n'ai jamais passé cette porte, tu sais. On y va ?"],
@@ -113,23 +134,23 @@ export const LIEUX = [
 
 // Énigmes du mode Enquête : la consigne d'abord, le style ensuite.
 const ENQUETE = {
-0: { doc: `<p class="pierre acro"><b>R</b>etiens cette date : 17 janvier 1576.<br><b>U</b>n cavalier fait tomber ses lettres.<br><b>S</b>ans se méfier, le portier se baisse.<br><b>E</b>t l'autre le poignarde.</p>`,
-  q: "Comment ont-ils pris la ville ? C'est un mot de quatre lettres. Regarde bien, il est écrit devant toi.",
-  h: ["Regarde les lettres jaunes.", "Lis-les de haut en bas.", "Ça commence par R et ça finit par E."] },
-1: { doc: `<p class="pierre">TEMPUS FUGIT<br>VELUT UMBRA</p><p class="g">Du latin : « Le temps file comme l'ombre. » Attention, un U n'est pas un V.</p>`,
-  q: "Dans ces mots, cinq lettres sont aussi des chiffres romains. Trouve-les, additionne-les, et règle les roues." },
-2: { doc: `<div class="cof"><p><b>Coffre 1</b>L'anneau est rond.</p><p><b>Coffre 2</b>L'anneau n'est pas carré.</p><p><b>Coffre 3</b>L'anneau n'est pas rond.</p></div>`,
-  q: "Un seul coffre dit vrai, les deux autres mentent. Alors, il a quelle forme, l'anneau de la vraie clef ? L'anneau, c'est la partie qu'on tient." },
-3: { q: "Allume la lanterne et promène-la sur le mur. Chaque marque y est une seule fois, sauf une, gravée deux fois. Laquelle ?" },
+0: { doc: `<p class="lettre"><b>R</b>endez-vous le 17, devant la porte.<br><b>U</b>n seul homme la garde.<br><b>S</b>'il se baisse, frappez.<br><b>E</b>nsuite, entrez tous.</p><p class="g">La lettre est inventée pour le jeu.</p>`,
+  q: "Leur plan tient en un mot de quatre lettres, caché dans la lettre. Lequel ?",
+  h: ["Regarde les lettres rouges.", "Lis-les de haut en bas.", "Ça commence par R et ça finit par E."] },
+1: { t: 'code', a: 31, doc: `<p class="pierre">XIV<br>IX<br>VIII</p><p class="g">X vaut 10, V vaut 5, I vaut 1. Un I placé devant s'enlève : IV, c'est 5 moins 1. Le compte exact est inventé pour le jeu.</p>`,
+  q: "Une trentaine, d'accord. Mais combien exactement ? Règle les deux dernières roues, et laisse les deux premières sur 0.",
+  h: ["XIV, c'est 10, plus 4.", "IX, c'est 10 moins 1. VIII, c'est 5 plus 3.", "14 + 9 + 8."] },
+2: { doc: `<p>Sur chaque coffre, il a écrit quelque chose sur l'anneau de la clef. L'anneau, c'est la partie qu'on tient.</p><div class="cof"><p><b>Coffre 1</b>L'anneau est rond.</p><p><b>Coffre 2</b>L'anneau n'est pas carré.</p><p><b>Coffre 3</b>L'anneau n'est pas rond.</p></div>`,
+  q: "Un seul coffre dit vrai, les deux autres mentent. Alors, il a quelle forme, cet anneau ?" },
+3: { c: ["Le poisson", "La botte", "L'ancre", "Le tonneau", "Le soleil"], a: 3,
+  doc: `<button class="loup" data-a="rue"><span>Allumer la lanterne</span></button><p class="g">Rue et enseignes inventées pour le jeu.</p>`,
+  q: "Une seule porte n'est pas barrée par des planches. Quelle enseigne il y a à côté ?",
+  h: ["Va jusqu'au bout de la rue, dans les deux sens.", "Une porte barrée a deux planches en travers.", "Il y a de la lumière derrière la bonne porte. Son enseigne sert à garder le vin."] },
 4: { q: "Chaque nombre cache une lettre. Compte les animaux de la fontaine, et enlève ce total à chaque nombre. Ensuite, A = 1, B = 2, C = 3… Comment s'appelle cette sonnerie d'alarme ?" },
-5: { doc: `<div class="cof deux"><p>Le beffroi</p><p>Les remparts</p><p>La fontaine au crocodile</p><p>La chapelle de la Trinité</p><p>Les pointes en pierre sur le mur</p><p>L'église Saint-Guénolé</p><p>L'étage à pans de bois</p><p>Le nom « rue Vauban »</p></div>`,
-  q: "Dans cette liste, il y a combien de choses qui existaient déjà en 1576 ? La vraie clef a le même nombre de dents." },
 6: { doc: `<p class="g">Aujourd'hui, le mur fait 7 mètres de haut. Mais depuis 1576, on a remonté le sol de 50 cm. Les mesures du mur et de l'échelle sont inventées pour l'énigme.</p>`,
   q: "Leur échelle a 20 barreaux, un tous les 30 cm. Il leur en manquait combien pour arriver en haut du mur, en 1576 ?" },
 7: { q: "À toi de tenir la barre ! Pars du E, en bas à gauche. À chaque étape, tu avances, puis le vent te pousse d'une case à droite. Touche chaque case où tu arrives : les lettres forment un mot. C'est la dernière marque de la vraie clef.",
   h: ["N'oublie pas le vent : une case à droite après chaque étape.", "Deuxième étape : depuis N, monte de 2 cases, puis 1 à droite. Tu arrives sur T.", "E, N, T, A… C'est une marque faite au couteau."] },
-8: { q: "Il manque toutes les voyelles, et les mots sont collés. Elles sont attachées où, ces clefs ? Un seul mot suffit.",
-  h: ["Il manque les A, les E, les I, les O et les U.", "Ça commence par : LES CLEFS…", "LES CLEFS SONT ATTACHÉES À SON…"] },
 9: { q: "Neuf clefs, une seule bonne. Tu as noté trois marques dans ton carnet : relis-les, et choisis." },
 10: { q: "Cet hôtel avait deux ans quand on a pris la Bastille. Il date de quelle année ?", h: ["C'est une date qu'on apprend à l'école.", "La Bastille, c'est le 14 juillet 1789.", "1789 moins 2."] },
 11: { q: "Cette maison est de quel siècle ? Compte les lettres de KORRIGANS, puis celles de SARDINES, et additionne." },
@@ -140,10 +161,20 @@ const ENQUETE = {
 };
 const PROMENADE = {
 0: { q: "Ils sont entrés le 17 janvier, et la porte s'est rouverte le 22. Ça fait combien de jours ?" },
-3: { q: "La ville a été prise en 1576. La Grand-Rue est devenue la rue Vauban 292 ans après. C'était en quelle année ?" },
-6: { q: "Regarde bien la tour. Il y a combien de boulets plantés dans le mur ?" },
+1: { q: "J'ai noté X, puis encore X, et encore X. X, ça veut dire 10. Alors, ils étaient combien ?", c: ["13", "30", "300"], a: 1, h: ["X, c'est 10 en chiffres romains.", "Il y a trois X.", "10 + 10 + 10."] },
+2: { q: "J'ai caché un dessin de la clef dans la partie en bois de la façade. C'est où ?" },
+3: { q: "Les cavaliers enferment tout le monde, sauf ceux qui logent leurs chefs. Lequel de ces trois-là peut sortir ?", t: 'choix', c: ["Le boulanger, qui vit seul", "Le marchand, qui loge un chef", "Le pêcheur et ses enfants"], a: 1, h: ["Relis la question tranquillement.", "Qui a un chef chez lui ?", "Ce n'est ni le boulanger, ni le pêcheur."] },
+4: { q: "Il y a combien d'animaux sur la fontaine ? Fais bien le tour, il y en a un dans la gueule d'un autre." },
+6: { q: "Pour passer le mur, il fallait une échelle de 25 barreaux. La leur en avait 20. Il en manquait combien ?", a: 5, h: ["C'est une soustraction.", "25 moins 20.", "Autant que les doigts d'une main."] },
+7: { q: "Leurs bateaux arrivent du large, et le vent souffle contre eux. Il se passe quoi ?", c: ["Ils arrivent plus vite", "Ils sont repoussés", "Ils entrent quand même"], a: 1, h: ["Souffle sur un bateau en papier.", "À l'époque, pas de moteur.", "Personne n'est jamais arrivé."] },
 9: { q: "Neuf clefs, une seule bonne. Laquelle ?" },
 };
+// Les trois questions de l'enquête, et les lieux qui y répondent.
+export const QUESTIONS = [
+  ["Qui pouvait aller jusqu'à la porte ?", [0, 2, 3, 6]],
+  ["Qui pouvait prendre les clefs ?", [1, 5, 8]],
+  ["Qui avait envie d'ouvrir ?", [4, 7, 9]],
+];
 const SUSPECTS = { portier: "Il gardait la porte.", capitaine: "Il devait défendre la ville.", marchand: "Il héberge des cavaliers chez lui.", vigne: "Un des chefs des cavaliers.", domestique: "Il travaille pour La Vigne.", soldat: "Il monte la garde pour les cavaliers." };
 // Interrogatoires : l'ordre des réponses compte, la fausse reste à la même place que dans le jeu.
 const PAROLES = {
@@ -171,7 +202,35 @@ export function recit(J) {
   for (const i in ENQUETE) Object.assign(X[i], ENQUETE[i]);
   for (const i in PROMENADE) Object.assign(L[i], PROMENADE[i]);
   L[0].tri = ["Les pointes en pierre, en haut du mur, qui empêchent de passer", 0, "On les appelle des « dames ». Elles ont été ajoutées en 1844, pour empêcher de marcher sur le mur."];
-  L[2].k = "Son anneau, la partie qu'on tient, est carré."; L[7].k = "Sa tige porte une entaille.";
+  L[5].k = "Elle a trois dents : un garde l'avait dessinée sur le mur."; L[2].k = "Son anneau, la partie qu'on tient, est carré."; L[7].k = "Sa tige porte une entaille.";
+  // Un seul jeu compte pour l'enquête à chaque lieu. Les autres font gagner un indice gratuit.
+  JEU[1] = ['mots1', "Ce que tu sais des cavaliers", "Retrouve 4 mots de l'histoire. Glisse d'une lettre à sa voisine, même en diagonale."];
+  JEU[4] = ['puz', "Le plan de ceux du dehors", "Ils avaient dessiné la ville pour savoir où attaquer. Le plan est déchiré : recolle-le."];
+  JEU[5] = ['garde', "La garde de nuit", "Des feux s'allument sur les tours. Touche-les dans le même ordre."];
+  JEU[6] = ['mots2', "Pourquoi l'attaque a raté", "Retrouve 4 mots de l'histoire. Glisse d'une lettre à sa voisine, même en diagonale."];
+  JEU[7] = ['mots3', "Ce que les cavaliers attendaient", "Retrouve 4 mots de l'histoire. Glisse d'une lettre à sa voisine, même en diagonale."];
+  JEU[8] = ['bras', "Les clefs au bras du chef", "Garde le doigt appuyé pendant qu'il ronfle. Lâche dès qu'il bouge."];
+  const PHRASE = { mots1: "Trente hommes, un chef qui garde les clefs, et pas assez de monde pour la garde.", mots2: "Le bois n'a pas brûlé la porte, et l'échelle était trop courte pour le mur.", mots3: "Les secours étaient en mer, mais le vent repoussait les bateaux.", puz: "La ville était entourée de tous les côtés. Il ne manquait que la porte." };
+  const principal = i => LIEUX[i]?.jeu || (i === 9 && U().cle ? 'serrure' : 0);
+  // Appelé par le jeu quand un défi est réussi. Renvoie le message à afficher.
+  window.jeuGagne = (k, nouveau) => {
+    if (S().v === 'lieu' && !S().ok[S().i] && principal(S().i) === k) {
+      U().jg = 1;
+      document.querySelector('#z .jeu').insertAdjacentHTML('beforeend', K('Continuer', 'jf'));
+      return { garde: "Une nuit de garde, et tu es déjà fatigué ? Eux, ils en ont fait cinq.", bras: "Tu les as ! Celui qui a fait ça était dans la maison.", serrure: "La porte s'ouvre !" }[k];
+    }
+    if (nouveau && PHRASE[k]) { S().bo = (S().bo || 0) + 1; J.save(); return PHRASE[k] + ' Bravo : ton prochain indice est gratuit.'; }
+    return PHRASE[k] || 'Bravo !';
+  };
+  A.jf = () => { const i = S().i; if (document.getElementById('z').open) document.getElementById('z').close(); J.gagne(i); };
+  A.passe = () => { const s = S(); s.ai[s.i] = Math.max(1, s.ai[s.i] || 0); J.gagne(s.i, "Le guetteur l'a fait pour toi."); };
+  const sol = A.sol; A.sol = () => LIEUX[S().i].jeu ? A.passe() : sol();
+  // Indice gratuit gagné avec un défi : il sert dès qu'on demande de l'aide.
+  const grat = A.grat; A.grat = () => { const s = S(); if (s.c <= 4 && s.bo) s.bo--; grat(); };
+  A.rue = () => J.rue(document.getElementById('z'), J.ret);
+  // La bonne clef choisie, il reste à la tourner dans la serrure.
+  const ok = A.ok;
+  A.ok = () => { const s = S(), u = U(); if (s.v !== 'lieu' || s.i !== 9 || s.ok[9] || u.c !== L[9].a) return ok(); u.cle = 1; u.no = 0; J.draw(); scrollTo(0, 0); };
   Object.assign(SUS, { vigne: "La Vigne", domestique: "Le domestique de La Vigne" });
   DEP.portier.v = '';
   DEP.vigne.v = "On sait qu'il était dans la ville. Le croiser sur cette place est un choix du jeu."; DEP.domestique.v = "Le croiser ici est un choix du jeu.";
@@ -179,6 +238,12 @@ export function recit(J) {
   DEP.capitaine.l = "À la maison du Gouverneur";
   for (const k in PAROLES) { DEP[k].q = PAROLES[k]; if (PREUVES[k]) DEP[k].w = PREUVES[k]; }
   FAUX.splice(0, 3, "Ah non, raté. Essaie encore.", "Toujours pas. Tu as essayé le bouton Aide ? Je ne le dirai à personne.", "Bon. Même le capitaine aurait trouvé, tu sais.");
+  Object.assign(PLUS, { 0: "Derrière la porte, il y avait aussi une herse : une grille qu'on laissait tomber d'en haut.|Guide de la Ville-Close",
+    1: "Combien étaient-ils vraiment ? Jean Moreau parle d'une trentaine de cavaliers. Le guide de la ville dit une cinquantaine. Et un historien, en 1936, compte 36 gentilshommes et 45 soldats à pied.|Moreau ; guide de la Ville-Close ; Société d'histoire et d'archéologie de Bretagne, 1936",
+    2: "On raconte que la maison a été louée un temps à un menuisier. À confirmer.|Wikipédia, d'après Flohic, 1998",
+    3: PLUS[3].replace('|', " Et beaucoup de Concarnois sont nés dans cette rue : il y avait une maternité ici, jusqu'au début des années 1970.|Ouest-France, 2022 ; "),
+    7: "Au Moyen Âge, pour prendre le bac, on descendait par des marches taillées dans le roc. Depuis 2015, il est électrique.|Guide de la Ville-Close",
+    8: "On ignore où se trouvait la maison du marchand. Et une autre version de l'histoire, celle d'Agrippa d'Aubigné, raconte qu'il avait d'abord fait boire les soldats.|Société d'histoire et d'archéologie de Bretagne, 1936" });
   // Photos livrées avec l'appli (dossier photos/). Celles prises sur le téléphone passent devant.
   for (const n of J.photos) P[n] ??= 'photos/' + n;
 
@@ -205,12 +270,13 @@ export function recit(J) {
     return `<div class="p${a} suite"><div class="veille"><img src="${IMG.garde}" alt=""><div><b class="j">Le guetteur</b>
       <p>« Hé, n'aie pas peur ! Moi, c'est le guetteur. Cette nuit-là, j'étais de garde.</p></div></div>
       <div class="voix"><p>On est restés coincés ici, moi et tous ceux qu'on a soupçonnés. Tant que personne ne dit qui a ouvert, on ne peut pas partir.</p><p>Moi, j'ai promis de ne rien dire. Mais toi, tu peux trouver. Allez, viens marcher avec moi. Je te raconte, et tu vas les croiser en chemin.&nbsp;»</p></div>
+      <div class="carte"><b class="j">Ton enquête</b><p>Celui que tu cherches, c'est celui qui répond aux trois questions. Chaque lieu te donne un morceau de réponse.</p><ul class="q3">${QUESTIONS.map(([q]) => `<li><b>${q}</b></li>`).join('')}</ul></div>
       <h2>Comment veux-tu jouer ?</h2>
       <button class="mode" data-a="debut:1"><b>Enquête</b><span>Des codes à trouver. C'est toi qui élimines les suspects.</span></button>
       <button class="mode" data-a="debut:0"><b>Promenade</b><span>Des questions simples, et le jeu élimine les suspects pour toi. Parfait avec des enfants.</span></button>
       <details><summary>Jouer à plusieurs</summary><p>Écris les prénoms. À chaque lieu, le jeu dit qui mène.</p><div style="display:grid;gap:8px;margin-top:10px">${[0, 1, 2, 3, 4, 5].map(k => `<input type="text" data-eq="${k}" id="j${k}" maxlength="14" placeholder="Joueur ${k + 1}" aria-label="Prénom du joueur ${k + 1}" value="${J.esc((S().eqp || [])[k] || '')}">`).join('')}</div></details>
       <details><summary>Le vrai et l'inventé</summary><p class="g">L'histoire vient de récits anciens, surtout celui de Jean Moreau, un prêtre catholique de l'époque. Il détestait les protestants : son récit n'est pas neutre. Le guetteur, les rencontres, les énigmes et les interrogatoires sont inventés. Quand on ne sait pas, on te le dit.</p></details>
-      <p class="g">Récit violent par moments, conseillé dès 12 ans. L'été, pars avant 10 h ou après 19 h. Attention aux quais et aux pavés mouillés.</p></div>`;
+      <p class="g">Récit violent par moments, conseillé dès 12 ans. L'été, pars avant 10 h ou après 19 h. Attention aux quais et aux pavés mouillés. Une partie des remparts n'ouvre que des vacances de printemps à la Toussaint, de 9 h 30 à 18 h 30.</p></div>`;
   };
   A.sl = n => { U().s = +n; J.draw(); scrollTo(0, 0); };
 
@@ -222,11 +288,17 @@ export function recit(J) {
     return `${J.photo(i)}<div class="p${a} recit">${titre(i)}${J.tour(i)}<div class="gd voix${i === 13 ? ' seul' : ''}">${i === 13 ? '' : `<img src="${IMG.face}" alt="Le guetteur">`}<div>${lignes(l, 0.15)}</div></div>
       <div class="bas" style="--d:${(0.3 + l.length * 0.55).toFixed(2)}s">${bouton}${K(i === 13 ? 'Écouter' : 'Écouter le guetteur', 'dire', 's w')}</div></div>`;
   }
+  const pourquoi = i => (!S().m && LIEUX[i].yp) || LIEUX[i].y;
   function enigme(i) {
+    const no = U().no, y = pourquoi(i), jeu = principal(i), J2 = Object.values(JEU).find(x => x[0] === jeu);
+    const tete = `<div class="court">${J.photo(i)}</div><div class="p${anime('enigme' + i + jeu)} enigme">${titre(i)}`, pied = '<button class="g lien" data-a="relire">Réécouter la scène</button></div>';
+    const dit = t => `<div class="gd voix"><img src="${IMG.face}" alt="Le guetteur"><div>${t.map(x => `<p>${x}</p>`).join('')}</div></div>`;
+    if (jeu) return `${tete}${dit(jeu === 'serrure' ? ["C'est elle ! Anneau carré, trois dents, une entaille. Maintenant, tourne-la. Vite, le soldat arrive !"] : y)}
+      <div class="carte"><h3>${J2[1]}</h3><p>${J2[2]}</p></div>${U().jg ? K('Continuer', 'jf') : K(jeu === 'serrure' ? 'Tourner la clef' : 'Commencer', 'jeu:' + jeu)}${K('Trop dur ? Le guetteur le fait pour toi', 'passe', 's w')}${pied}`;
     const h = ancien.lieu(), c = h.indexOf('<p></p>', h.indexOf('</h2>'));
     if (c < 0) return h; // le jeu a changé de forme : on garde son écran
     const e = S().er[i] || 0;
-    return `<div class="court">${J.photo(i)}</div><div class="p${anime('enigme' + i)} enigme">${titre(i)}${U().no ? J.bul(J.FAUX[Math.min(2, Math.max(0, e - 1))]) : ''}${h.slice(c + 7).replace(/<\/div>$/, '')}<button class="g lien" data-a="relire">Réécouter la scène</button></div>`;
+    return `${tete}${no ? J.bul(J.FAUX[Math.min(2, Math.max(0, e - 1))]) : y ? dit(y) : ''}${h.slice(c + 7).replace(/<\/div>$/, '')}${pied}`;
   }
   // La marche : on va d'un lieu à l'autre avec le guetteur, avant toute énigme.
   function marche(i) {
@@ -246,7 +318,7 @@ export function recit(J) {
   const dire = A.dire;
   A.dire = x => {
     const s = S(), i = s.i, n = String(i + 1).padStart(2, '0');
-    const p = s.v !== 'lieu' ? [] : i && !s.ok[i] && !U().la ? ['marche']
+    const p = s.v !== 'lieu' ? [] : U().enigme && !s.ok[i] ? [!s.m && LIEUX[i].yp ? 'question-promenade' : 'question'] : i && !s.ok[i] && !U().la ? ['marche']
       : !s.ok[i] || U().relire ? ['scene', ...(s.m ? (LIEUX[i].sx ? ['enquete'] : []) : LIEUX[i].sp ? ['promenade'] : [])] : [];
     if (!J.voix.lire(p.map(k => n + '-' + k))) dire(x);
   };
@@ -270,19 +342,33 @@ export function recit(J) {
     const s = S(), l = J.G(i), e = [], su = Object.keys(DEP).find(k => DEP[k].i === i);
     e.push(() => i < 10
       ? `<div class="gain">${J.clef(...(i < 9 ? J.CL[i] : J.CL[6]))}<h1>${i === 9 ? "La porte s'ouvre" : 'Clef gagnée'}</h1><p class="g">${J.sceau(i)} sceau${J.sceau(i) > 1 ? 'x' : ''} sur 3. Une erreur ou une aide coûte un sceau.</p></div>${U().rep ? `<p>${U().rep}</p>` : ''}
-        <div class="carte"><b class="j">Noté dans ton carnet</b><p>${l.f}</p>${l.k ? `<p><b>Une marque de la vraie clef.</b> ${l.k}</p>` : ''}</div><p class="pense">${LIEUX[i].p}</p>`
+        <div class="carte"><b class="j">Ce qu'on vient d'apprendre</b><p>${l.f}</p>${l.k ? `<p><b>Une marque de la vraie clef.</b> ${l.k}</p>` : ''}</div><p class="g">Ça aide à répondre à : <b class="j">${QUESTIONS.find(q => q[1].includes(i))[0]}</b></p><p class="pense">${LIEUX[i].p}</p>`
       : `<div class="gain"><b class="j">${l.dl}</b><h1 class="date">${l.d}</h1></div>${U().rep ? `<p>${U().rep}</p>` : ''}<p style="text-align:center">Cette date rejoint ton carnet.</p>`);
     if (su) e.push(() => `<div class="gain">${PORTRAITS[su]()}<b class="j">Tu croises quelqu'un</b><h1>${SUS[su]}</h1></div>
       <div class="gd voix"><img src="${IMG.face}" alt="Le guetteur"><div><p>${LIEUX[i].g}</p></div></div>${s.me[su] ? `<p class="j">Tu l'as eu : il mentait.</p>` : ''}${K(s.vu[su] ? 'Revoir ses réponses' : 'Lui parler', 'dep:' + su, 's w')}${DEP[su].v ? `<p class="g">${DEP[su].v}</p>` : ''}`);
+    if (i === 5) e.push(meurtriere);
+    if (LIEUX[i].v) e.push(() => { const [q, r, src] = LIEUX[i].v, vu = (s.oe || {})[i];
+      return `<div class="gain"><b class="j">Ouvre l'œil</b></div><p class="pense">${q}</p>${vu ? `<div class="gd voix"><img src="${IMG.face}" alt="Le guetteur"><div><p>${r}</p></div></div><p class="g">Source : ${src}</p>` : K("J'ai regardé. Alors ?", 'oeil', 's w')}`; });
     if (i < 10) e.push(() => { const t = s.tri[i]; return `<div class="gain"><b class="j">Déjà là en 1576 ?</b><h1>${l.tri[0]}</h1></div>${t == null ? `<div class="r">${K('Déjà là', 'tri:1', 's')}${K('Venu après', 'tri:0', 's')}</div>` : `<p><b>${t == l.tri[1] ? 'Bien vu !' : 'Eh non.'}</b> ${l.tri[2]}</p>`}`; });
     const x = plus(i);
     // « Pour les curieux » seul ne mérite pas un écran : il rejoint le dernier.
     if (x.startsWith('<details')) { const der = e.pop(); e.push(() => der() + plus(i)); }
-    else if (x) e.push(() => `<h1>Envie de rester un peu ?</h1><p>Tu n'es pas obligé. Le guetteur a tout son temps.</p>${x}`);
+    else if (x) e.push(() => `<h1>Envie de rester un peu ?</h1><p>Tu n'es pas obligé. Le guetteur a tout son temps.${JEU[i] && !LIEUX[i].jeu && i !== 9 ? " Si tu réussis le défi, ton prochain indice est gratuit." : ''}</p>${x}`);
     return e;
   }
+  A.oeil = () => { const s = S(); (s.oe ??= {})[s.i] = 1; J.save(); J.draw(); };
+  // Le détour par les remparts : ce qu'on voit par deux meurtrières du Fer à Cheval.
+  function meurtriere() {
+    const r = S().mr;
+    return `<div class="gain"><b class="j">Le détour du guetteur</b><h1>Par la meurtrière</h1></div>
+      <div class="gd voix"><img src="${IMG.face}" alt="Le guetteur"><div><p>Si les remparts sont ouverts, monte jusqu'au Fer à Cheval, la grosse tour qui regarde la mer. Et colle ton œil aux meurtrières.</p><p>Une montre le large. Une autre montre la tour du Gouverneur, juste à côté de l'entrée. Le soir du 22, laquelle il fallait surveiller ?</p></div></div>
+      <div class="fentes">${[1, 0].map(l => K(fente(l) + (l ? 'Le large' : "L'entrée"), 'mr:' + (l ? 1 : 2), r === (l ? 1 : 2) ? 'on' : '')).join('')}</div>
+      ${r ? `<p class="pense">${r === 2 ? 'Eh oui, l\'entrée !' : 'Eux aussi, ils regardaient par là.'} Ils attendaient leurs bateaux. Pendant ce temps, personne ne pensait à la porte.</p>` : ''}
+      <p class="g">Fermé, ou trop de marches ? Réponds avec les dessins. Le chemin est gratuit, mais une partie n'ouvre qu'à la belle saison, et des travaux peuvent bloquer le passage. Les deux vues sont vraies. La scène est imaginée.</p>`;
+  }
+  A.mr = n => { S().mr = +n; J.save(); J.draw(); };
   function plus(i) {
-    const s = S(), j = JEU[i], pn = 'pose-' + (i + 1); let c = '';
+    const s = S(), j = LIEUX[i].jeu || i === 9 ? 0 : JEU[i], pn = 'pose-' + (i + 1); let c = '';
     const po = { 0: "Rejouez la scène : l'un fait tomber une lettre, l'autre se baisse.", 6: "Monte la garde devant la porte, l'air méfiant.", 16: "Toute l'équipe, dos au rempart, face à la mer." }[i];
     if (j) c += `<div class="carte"><b class="j">Défi${s.jx[j[0]] ? ' réussi' : ''}</b><h3>${j[1]}</h3><p>${j[2]}</p>${K(s.jx[j[0]] ? 'Rejouer' : 'Jouer', 'jeu:' + j[0], 's w')}</div>`;
     if (po) c += `<div class="carte"><b class="j">Mission photo</b><p>${po}</p>${P[pn] ? `<img src="${P[pn]}" alt="Ta photo">` : ''}${K(P[pn] ? 'Refaire la photo' : 'Prendre la photo', 'pose:' + pn, 's w')}</div>`;
@@ -308,5 +394,9 @@ export function recit(J) {
   V.carte = () => connus(carte());
   const photos = V.photos;
   V.photos = () => photos().replace('</h1>', `</h1>${J.gps.reperage(L.map(l => l.n))}`);
-  V.carnet = () => connus(carnet()).replace('</h1>', `</h1>${Object.keys(SUS).some(croise) ? `<details><summary>Qui est qui ?</summary>${quiEstQui()}</details>` : ''}`);
+  // Le carnet range les indices sous les trois questions de l'enquête.
+  const avancee = () => { const s = S(); return `<div><b class="j">Où en est l'enquête</b><ul class="q3" style="margin-top:12px">${QUESTIONS.map(([q, l]) => { const f = l.filter(i => s.ok[i]);
+    return `<li class="${f.length === l.length ? 'su' : ''}"><b>${q}</b>${f.map(i => `<p>${J.G(i).f}</p>`).join('') || '<p class="g">On ne sait pas encore.</p>'}</li>`; }).join('')}</ul></div>`; };
+  const rangee = h => { for (let i = 0; i < 10; i++) h = h.replace(`<div style="border-top:1px solid var(--l);padding-top:12px"><b>${L[i].n}</b><p>${J.G(i).f}</p></div>`, ''); return h.replace("<p>Il est vide. Gagne ta première clef pour y écrire un indice.</p>", ''); };
+  V.carnet = () => rangee(connus(carnet())).replace('</h1>', `</h1>${avancee()}${Object.keys(SUS).some(croise) ? `<details><summary>Qui est qui ?</summary>${quiEstQui()}</details>` : ''}`);
 }

@@ -16,6 +16,14 @@ Le 17 janvier, un cavalier arrive. Il s'arrête là, juste où tu es, et il fait
 
 Eh ben l'autre l'a poignardé. Comme ça. J'étais là-haut, j'ai tout vu, et j'ai rien pu faire.
 
+### 01-question
+
+Une de leurs lettres est restée par terre. Lis-la. Je veux savoir comment ils ont préparé leur coup.
+
+### 01-question-promenade
+
+Avant de chercher qui a ouvert, il faut savoir combien de temps on est restés enfermés. Tu comptes avec moi ?
+
 ## Lieu 2
 
 ### 02-marche
@@ -31,6 +39,10 @@ Tu vois le beffroi ? Avant, à cet endroit, il y avait un poste de guet. C'étai
 Je les ai comptés, les cavaliers : une trentaine, pas plus. Des protestants, et armés. Le temps que je descende, c'était fini. Ils avaient la ville.
 
 Leur chef s'appelait Kermassonnet. La première chose qu'il a demandée, c'est les clefs. Et il ne les a plus lâchées, même pas pour manger.
+
+### 02-question
+
+Je les ai notés au fur et à mesure, en chiffres romains, comme sur le cadran. Additionne tout ça. S'ils ne sont pas nombreux, ils vont vite fatiguer.
 
 ## Lieu 3
 
@@ -49,6 +61,10 @@ Sauf que le 17, il n'était pas là. Et le pire, c'est que les cavaliers étaien
 ### 03-enquete
 
 Bon, entre. Il a laissé trois coffres. Vas-y, fouille. Moi, je n'ai rien vu.
+
+### 03-question
+
+Il connaissait la clef de la ville mieux que personne. Trouve à quoi elle ressemble : tu en auras besoin à la fin, pour rouvrir la porte.
 
 ## Lieu 4
 
@@ -70,6 +86,14 @@ De mon temps, on disait la Grand-Rue. Le nom de Vauban, c'est venu en 1868.
 
 On n'y voit rien, par ici. Tiens, prends ma lanterne. Mais tu me la rends, hein ?
 
+### 04-question
+
+Ils ont barré toutes les portes de la rue. Toutes, sauf une. Trouve-la : c'est quelqu'un qui pouvait sortir, la nuit du 22.
+
+### 04-question-promenade
+
+Pour ouvrir la porte de la ville, il fallait d'abord pouvoir sortir de chez soi. Réfléchis un peu : qui pouvait ?
+
 ## Lieu 5
 
 ### 05-marche
@@ -85,6 +109,14 @@ Toi, tu entends les gens qui discutent. Moi, à cet endroit, j'entends toujours 
 Et ils sont venus. Des centaines. Des paysans, des voisins, tout le pays. En quelques jours, ils faisaient le tour de la ville.
 
 Les cavaliers, eux, étaient coincés dedans. Ils s'étaient installés dans l'église, là, sur la place. Ils rigolaient déjà moins.
+
+### 05-question
+
+Les cloches nous disaient quelque chose. Trouve le mot, et tu sauras ce que les gens du dehors étaient en train de préparer.
+
+### 05-question-promenade
+
+Ils arrivaient de partout, par groupes. J'en ai compté autant qu'il y a d'animaux sur la fontaine. Combien ?
 
 ## Lieu 6
 
@@ -102,6 +134,10 @@ Et à chaque fois, mes trente bonshommes se levaient et couraient partout. Pour 
 
 Le chef, Kermassonnet, c'était pareil. Il rentrait se poser chez celui qui l'hébergeait. Un marchand.
 
+### 06-question
+
+Tiens, prends mon poste pour une nuit. Les feux s'allument sur les tours, et toi, tu dois suivre. Tu vas comprendre pourquoi leur chef est allé se coucher.
+
 ## Lieu 7
 
 ### 07-marche
@@ -117,6 +153,10 @@ Ils ont mis du bois contre la porte pour la brûler. Et ils ont sorti les échel
 Sauf que les échelles étaient trop courtes ! Je te jure. J'ai rigolé tout seul dans mon coin.
 
 Résultat : personne n'est entré. Ni par la porte, ni par-dessus.
+
+### 07-question
+
+Est-ce que quelqu'un a pu passer par-dessus le mur ? C'est ça qu'on doit savoir. Fais le calcul avec moi.
 
 ## Lieu 8
 
@@ -134,6 +174,14 @@ Tous les matins, ils venaient regarder la mer. Et tous les matins, le vent souff
 
 Ils n'ont jamais vu arriver personne.
 
+### 08-question
+
+Si leurs bateaux arrivent, ils sont sauvés, et ils gardent la porte fermée. Est-ce qu'ils pouvaient arriver, avec ce vent ? Prends la barre, tu vas voir.
+
+### 08-question-promenade
+
+Si leurs bateaux arrivent, ils sont sauvés. Mais regarde le vent. Tu crois qu'ils pouvaient arriver, toi ?
+
 ## Lieu 9
 
 ### 09-marche
@@ -150,13 +198,15 @@ La maison, on ne sait plus laquelle c'était. Alors je m'arrête ici, dans cette
 
 ### 09-enquete
 
-Et les clefs de la ville ? Il les gardait sur lui, même pour dormir.
-
-Tiens, j'ai ramassé ce papier par terre. Il est tout écrabouillé. Tu y comprends quelque chose, toi ?
+Et les clefs de la ville ? Il les a attachées à son bras. Même pour dormir.
 
 ### 09-promenade
 
-Les clefs de la ville étaient attachées à son bras. Pour les prendre sans le réveiller, bon courage.
+Et les clefs de la ville ? Il les a attachées à son bras. Même pour dormir.
+
+### 09-question
+
+Quelqu'un les lui a prises, pourtant. Comment on fait ça, avec un homme qui dort ? Mets-toi à sa place, et essaie. Doucement, hein !
 
 ## Lieu 10
 
@@ -175,6 +225,10 @@ Un soldat des cavaliers l'a vu aussi. Il saute du mur, carrément, et il lui cou
 Trop tard ! Le pont-levis descend, et tout le pays entre en criant. C'était fini. On était libres.
 
 Bon, à toi. Tu as neuf clefs. Laquelle ouvre cette porte ?
+
+### 10-question
+
+Tu as les trois marques dans ton carnet. Trouve la bonne clef, et ouvre. Lui, il l'a fait dans le noir, avec un soldat aux trousses.
 
 ## Lieu 11
 

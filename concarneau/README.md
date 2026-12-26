@@ -34,6 +34,10 @@ dans le chat, la préparation affiche la correction à revoir.
 - Défis « lettres mêlées » (`src/mots.js`) : cadran solaire, porte au Vin, cale du Passage.
   Serrure à crocheter (`src/serrure.js`) : retour à la porte.
   Listes de mots à changer en haut du fichier, 20 lettres au total par liste, sans accents.
+- Jeux de l'enquête : rue à la lanterne (`src/rue.js`), garde de nuit, clefs au bras du chef (`src/bras.js`).
+- Règle : dans `src/recit.js`, `y` dit pourquoi on joue, `f` ce qu'on apprend, et `QUESTIONS` range l'indice sous une des trois questions de l'enquête.
+  Un jeu en plus (lieux 2, 5, 7, 8) offre un indice gratuit.
+- Réserve d'histoire sourcée, accès et travaux à vérifier : `docs/histoire.md`. À regarder sur place : champ `v` de `src/recit.js`.
 - « Prendre la photo » ouvre l'appareil, « Mettre ma photo » la galerie. Aucune permission photo.
 
 `npm test` : 10 contrôles dans Chromium (Playwright requis), pont natif simulé.

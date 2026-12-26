@@ -77,3 +77,15 @@
 .dessin img{object-fit:cover;object-position:50% 70%}.dehors{background-position:50% 65%}
 .rep{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--l);padding:10px 0}.rep .s{flex:none}#rept{width:100%;background:#0b0e10;color:inherit;border:1px solid #56636a;border-radius:4px;padding:8px;font:13px monospace;margin:8px 0}#gps:empty{display:none}
 .ch .face{padding:0 0 10px;text-align:center;display:flex;flex-direction:column;justify-content:flex-start}.ch .face .portrait{flex:none}.ch .face span{padding:8px 4px 0}
+
+/* Les clefs au bras du chef, la rue à la lanterne, la meurtrière */
+.br svg{display:block;width:100%;max-height:36dvh;border-radius:4px}.br .o{display:none}.br[data-e=oeil] .o{display:inline}.br[data-e=oeil] .f{display:none}.br[data-e=bouge] .br-z,.br[data-e=oeil] .br-z{visibility:hidden}.br[data-e=bouge] .br-t{transform:rotate(-4deg);transform-origin:80px 150px}
+.br[data-e=ronfle]~.se-t{color:#8fd694}.br[data-e=oeil]~.se-t{color:#ff8a6b}
+.br-p{height:14px;border-radius:7px;background:#1c2428;overflow:hidden}.br-p i{display:block;height:100%;width:0;background:var(--j)}
+.br-m{min-height:84px;touch-action:none;user-select:none;-webkit-user-select:none}.br-m.on{filter:brightness(.8)}
+.rue{position:absolute;inset:0;overflow:hidden;touch-action:none;background:#0a0e12}.rue svg{height:100%;display:block;max-width:none}.rue i{position:absolute;inset:0;pointer-events:none}
+.rue-t{position:absolute;bottom:18px;left:20px;right:20px;margin:0;text-align:center;pointer-events:none;text-shadow:0 1px 6px #000,0 0 14px #000}
+.fentes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fentes button{padding:0 0 10px;background:#151b1e;border:2px solid #56636a;border-radius:4px;overflow:hidden}.fentes svg{display:block;width:100%;margin-bottom:8px}.fentes .on{border-color:var(--j)}
+.lettre{background:#e4d8b8;color:#241a10;padding:18px 20px;border-radius:2px;transform:rotate(-1deg);font-size:19px;line-height:1.6}.lettre b{color:#9b2c14;font-size:1.4em}
+.q3{list-style:none;margin:0;padding:0;display:grid;gap:14px}.q3 li{border-left:3px solid #56636a;padding-left:12px}.q3 .su{border-color:var(--j)}.q3 b{display:block}.q3 p{margin:6px 0 0}
+.mo-l:not(:has(div:not(.ok)))~.mo-g,.mo-l:not(:has(div:not(.ok)))~.mo-c{display:none}

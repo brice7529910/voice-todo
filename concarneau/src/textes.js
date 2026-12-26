@@ -4,17 +4,24 @@
 module.exports = [
 // Passe la main à src/recit.js juste avant que le jeu démarre
 [`const act=e=>{const b=e.target.closest("[data-a]")`,
- `window.recit&&window.recit({V,A,L,X,SUS,DEP,JEU,PLUS,FAUX,IMG,PIN,suiv,gps:window.gps,voix:window.voixGuetteur,photos:window.photosLivrees||[],K,P,G,CL,clef,sceau,photo,tour,bul,esc,ret,draw,S:()=>S,U:()=>U});\nconst act=e=>{const b=e.target.closest("[data-a]")`],
+ `window.recit&&window.recit({V,A,L,X,SUS,DEP,JEU,PLUS,FAUX,IMG,PIN,suiv,gps:window.gps,rue:window.rue,gagne,save,voix:window.voixGuetteur,photos:window.photosLivrees||[],K,P,G,CL,clef,sceau,photo,tour,bul,esc,ret,draw,S:()=>S,U:()=>U});\nconst act=e=>{const b=e.target.closest("[data-a]")`],
 
 // Pas encore de photo : une vue dessinée (src/dessins.js) à la place de « Photo à venir »
 [`function photo(i){const k=`, `function photo(i){if(window.dessin&&!P[nom(i,0)]&&!P[nom(i,1)])return window.dessin(i,ret);const k=`],
 // Portraits dans les interrogatoires et l'accusation
 ['<div><b class="j">${d.l}</b><h2>${SUS[k]}</h2></div>${d.q', '<div class="tete">${window.portrait(k)}<div><b class="j">${d.l}</b><h2>${SUS[k]}</h2></div></div>${d.q'],
+[`</b>. Choisis trois preuves.</p>`, `</b>. Choisis trois preuves : une qui montre qu'il pouvait aller jusqu'à la porte, et deux qui montrent qu'il pouvait prendre les clefs.</p>`],
 ['Object.entries(SUS).map(([k,v])=>K(v,"sus:"+k))', 'Object.entries(SUS).map(([k,v])=>K(window.portrait(k)+"<span>"+v+"</span>","sus:"+k,"face"))'],
 
 // Défis ajoutés : lettres mêlées (src/mots.js) et serrure (src/serrure.js)
-[`const JEU={4:`, `const JEU={9:["serrure","Crocheter la serrure","Tourne la clef avec le doigt. Quand ça vibre et que ça brille, ne bouge plus. Trois ressorts à ouvrir."],1:["mots1","Les mots du cadran","Trouve 4 mots sur le thème du cadran solaire. Glisse d'une lettre à sa voisine, même en diagonale."],6:["mots2","Les mots de l'assaut","Trouve 4 mots sur le thème de l'attaque. Glisse d'une lettre à sa voisine, même en diagonale."],7:["mots3","Les mots de la mer","Trouve 4 mots sur le thème de la mer. Glisse d'une lettre à sa voisine, même en diagonale."],4:`],
-[` if(k=="puz"){let o=`, ` if(k.startsWith("mots"))window.mots(k,Z,app2,gagn,bip);\n if(k=="serrure")window.serrure(Z,app2,gagn,bip);\n if(k=="puz"){let o=`],
+[`const JEU={4:`, `const JEU={9:["serrure","Ouvrir la porte","Tourne la clef avec le doigt. Quand ça vibre et que ça brille, ne bouge plus. Trois ressorts à ouvrir."],4:`],
+[` if(k=="puz"){let o=`, ` if(k.startsWith("mots"))window.mots(k,Z,app2,gagn,bip);\n if(k=="serrure")window.serrure(Z,app2,gagn,bip);\n if(k=="bras")window.bras(Z,app2,gagn,bip);\n if(k=="puz"){let o=`],
+
+// Un défi réussi répond à une question de l'enquête, ou donne un indice gratuit (src/recit.js)
+[`const gagn=()=>{fini=1;if(!S.jx[k])`, `const gagn=()=>{fini=1;const neuve=!S.jx[k];if(!S.jx[k])`],
+[`document.getElementById("ji").innerHTML='<b class="j">Réussi. Le guetteur te regarde autrement.</b>'`, `document.getElementById("ji").innerHTML='<b class="j">'+window.jeuGagne(k,neuve)+'</b>'`],
+[`if(q.length==6)return gagn()`, `if(q.length==(S.m?5:4))return gagn()`],
+[`!hh&&S.c>4?K("Le guetteur te souffle un indice, gratuitement"`, `!hh&&(S.c>4||S.bo)?K("Le guetteur te souffle un indice, gratuitement"`],
 
 // Énigme du bateau
 [`Touche les cases pour tracer ta route. Nord en haut. Manœuvres : 1 nord, 2 nord, 1 sud, 3 nord, 2 sud, 3 sud, 4 ouest.`,

@@ -13,7 +13,7 @@ Un écran utilise ta voix dès que tous ses morceaux sont là. Sinon, c'est la v
 m.exports.LIEUX.forEach((l, i) => {
   const n = String(i + 1).padStart(2, '0');
   t += `\n## Lieu ${i + 1}\n`;
-  for (const [k, c] of [['w', 'marche'], ['s', 'scene'], ['sx', 'enquete'], ['sp', 'promenade']]) if (l[k]) t += `\n### ${n}-${c}\n\n${l[k].join('\n\n')}\n`;
+  for (const [k, c] of [['w', 'marche'], ['s', 'scene'], ['sx', 'enquete'], ['sp', 'promenade'], ['y', 'question'], ['yp', 'question-promenade']]) if (l[k]) t += `\n### ${n}-${c}\n\n${l[k].join('\n\n')}\n`;
 });
 fs.writeFileSync(path.join(R, 'voix/A-LIRE.md'), t);
 console.log('voix/A-LIRE.md :', (t.match(/^###/gm) || []).length, 'enregistrements,', t.split(/\s+/).length, 'mots');
