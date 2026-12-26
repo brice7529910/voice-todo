@@ -54,3 +54,11 @@ Puis une partie entière jouée avec les bonnes réponses, en Enquête et en Pro
 - Les photos des joueurs restent dans l'appli : désinstaller les efface.
 - Diplôme : l'appui long pour l'enregistrer ne marche pas dans l'appli, capture d'écran seulement.
 - Écran « Tes photos » : outil de construction, à retirer.
+
+## Le grand dessin de la nuit
+
+`src/nuit.js` dessine la ville le 22 janvier 1576 (SVG, aucune image à charger). Chaque lieu réussi en éclaire un coin. On y touche 19 personnages et détails. Une ombre s'y promène six fois ; son nom n'apparaît qu'après la bonne accusation, et le joueur refait alors son chemin de la chambre à la porte.
+
+- Ajouter un détail : une ligne dans `GENS`. Changer le chemin : `CHEMIN`. Zones éclairées : `ZONES`.
+- Ni le vrai plan, ni les vraies maisons. Les répliques de cet écran ne sont pas dans la liste des textes à enregistrer.
+- Test : `node tests/nuit.js [dossier de captures]`.

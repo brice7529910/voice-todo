@@ -4,7 +4,7 @@
 module.exports = [
 // Passe la main à src/recit.js juste avant que le jeu démarre
 [`const act=e=>{const b=e.target.closest("[data-a]")`,
- `window.recit&&window.recit({V,A,L,X,SUS,DEP,JEU,PLUS,FAUX,IMG,PIN,suiv,out,gps:window.gps,rue:window.rue,gagne,save,voix:window.voixGuetteur,photos:window.photosLivrees||[],K,P,G,CL,clef,sceau,photo,tour,bul,esc,ret,draw,S:()=>S,U:()=>U});\nconst act=e=>{const b=e.target.closest("[data-a]")`],
+ `window.recit&&window.recit({V,A,L,X,SUS,DEP,JEU,PLUS,FAUX,IMG,PIN,suiv,out,gps:window.gps,rue:window.rue,nuit:window.nuit,gagne,save,voix:window.voixGuetteur,photos:window.photosLivrees||[],K,P,G,CL,clef,sceau,photo,tour,bul,esc,ret,draw,S:()=>S,U:()=>U});\nconst act=e=>{const b=e.target.closest("[data-a]")`],
 
 // Pas encore de photo : une vue dessinée (src/dessins.js) à la place de « Photo à venir »
 [`function photo(i){const k=`, `function photo(i){if(window.dessin&&!P[nom(i,0)]&&!P[nom(i,1)])return window.dessin(i,ret);const k=`],

@@ -424,7 +424,11 @@ export function recit(J) {
       <p class="g">${!n ? "Tu n'as encore rencontré personne. Suis le guetteur." : s.m ? "Tu penses que ce n'est pas lui ? Touche sa carte pour éteindre sa lanterne. Si tu te trompes, je ne dirai rien." : "Une lanterne éteinte, c'est quelqu'un qu'on a écarté."}</p>`; };
   const connus = (h, role) => h.replace(/<div class="sus">.*?<\/div>(<p class="g">[^<]*<\/p>)?/s, () => jeuDeCartes(role) + (role ? toutVoir() : ''));
   const carnet = V.carnet, carte = V.carte;
-  V.carte = () => connus(carte());
+  // Le grand dessin de la nuit du 22 janvier (src/nuit.js) : sur la carte pendant l'enquête, et à la fin pour refaire le chemin.
+  const trouve = () => S().fin === 'gagne';
+  A.nuit = () => { const s = S(); J.nuit(document.getElementById('z'), J.ret, IMG.face, { ok: s.ok, trouve: trouve(), vus: s.nv || {} }, (vus, fini) => { s.nv = vus; if (fini) s.nf = 1; J.save(); }); };
+  V.carte = () => connus(carte()).replace('<b class="j">Qui a rouvert', () => K(trouve() ? 'Refaire son chemin dans la nuit' : 'Voir la nuit du 22 janvier', 'nuit', 's w') + '<b class="j">Qui a rouvert');
+  const fin = V.fin; V.fin = () => fin().replace(/<button[^>]*data-a="go:carte"/, m => (trouve() && S().av ? K('Refaire son chemin', 'nuit') : '') + (trouve() ? m.replace('class="k"', 'class="s w"') : m));
   const photos = V.photos;
   V.photos = () => photos().replace('</h1>', `</h1>${J.gps.reperage(L.map(l => l.n))}`);
   // Tout voir : une ligne par curiosité, cochée en jouant ou à la main.

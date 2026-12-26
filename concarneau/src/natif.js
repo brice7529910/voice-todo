@@ -10,6 +10,7 @@ import { mots } from './mots.js';
 import { serrure } from './serrure.js';
 import { bras } from './bras.js';
 import { rue } from './rue.js';
+import { nuit } from './nuit.js';
 import { recit } from './recit.js';
 import { gps } from './gps.js';
 import { PORTRAITS, vue, carteSuspect } from './dessins.js';
@@ -101,7 +102,7 @@ function photo() {
   window.mots = mots; // défis appelés par le jeu, branchés dans src/textes.js
   const jouer = sons();
   window.serrure = (...a) => serrure(...a, jouer);
-  window.bras = bras; window.rue = rue;
+  window.bras = bras; window.rue = rue; window.nuit = nuit;
   effets(KEY, jouer);
   const s = document.createElement('script');
   s.src = 'jeu.js';
