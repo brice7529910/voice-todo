@@ -2,13 +2,13 @@
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert');
 const W = path.join(__dirname, '../www-v2'), cap = process.argv[2];
-const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.jpg': 'image/jpeg', '.wav': 'audio/wav' };
+const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg', '.json': 'application/json' };
 (async () => {
   const srv = http.createServer((q, r) => { const f = path.join(W, q.url === '/' ? 'index.html' : q.url); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.setHeader('Content-Type', T[path.extname(f)] || ''); r.end(fs.readFileSync(f)); }).listen(0);
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 360, height: 740 }, reducedMotion: 'reduce' }), err = [];
   p.setDefaultTimeout(5000); p.on('pageerror', e => err.push(e.message)); p.on('response', r => r.status() >= 400 && !/favicon/.test(r.url()) && err.push(r.url()));
   await p.clock.install(); await p.addInitScript(() => { if (!localStorage.length) localStorage.setItem('kertizi-concarneau-v2', JSON.stringify({ ecran: 'jeu', lieu: 9, pas: 0 })); }); await p.goto(`http://localhost:${srv.address().port}/`);
-  let n = 0; const vu = async () => { await p.waitForTimeout(80); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'déborde'); if (cap) await p.screenshot({ path: path.join(cap, 'fin-' + String(++n).padStart(2, '0') + '.png'), fullPage: true }); };
+  let n = 0; const vu = async () => { await p.waitForTimeout(80); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'déborde'); assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('#app button, summary')].map(b => [b.textContent.slice(0, 20) || b.getAttribute('aria-label'), b.getBoundingClientRect()]).filter(([, r]) => r.width && (r.height < 36 || r.width < 36)).map(([t, r]) => `${t} ${Math.round(r.width)}x${Math.round(r.height)}`)), [], 'bouton trop petit'); if (cap) await p.screenshot({ path: path.join(cap, 'fin-' + String(++n).padStart(2, '0') + '.png'), fullPage: true }); };
   const clic = async t => { await vu(); await p.getByRole('button', { name: t, exact: true }).click(); }, texte = () => p.locator('#app').innerText(), a = s => p.locator(`[data-a="${s}"]`);
   await clic('J’y suis'); await clic('J’ai une idée'); await a('choix:0').click(); assert.match(await texte(), /très étroit/); await vu(); await a('choix:2').click(); assert.match(await texte(), /pont-levis/); await clic('Continuer'); await clic('Prendre les clefs'); await vu();
   // La serrure : le soldat rattrape celui qui traîne, puis les trois ressorts cèdent.

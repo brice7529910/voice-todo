@@ -8,5 +8,9 @@ const polices = fs.readFileSync(path.join(R, 'jeu/index.html'), 'utf8').match(/@
 if (!polices) throw new Error('Polices introuvables dans jeu/index.html');
 fs.writeFileSync(path.join(W, 'polices.css'), polices.join('\n'));
 fs.mkdirSync(path.join(W, 'sons'), { recursive: true });
-for (const s of ['fuite', 'porte', 'vent', 'clef', 'erreur']) fs.copyFileSync(path.join(R, 'sons', s + '.wav'), path.join(W, 'sons', s + '.wav'));
+// Hors réseau : la liste à charger au démarrage, et le cache du téléphone, renommé dès qu'un fichier change.
+const liste = d => fs.readdirSync(path.join(W, d), { withFileTypes: true }).flatMap(f => f.isDirectory() ? liste(d + f.name + '/') : d + f.name).sort();
+fs.writeFileSync(path.join(W, 'fichiers.json'), JSON.stringify(liste('').filter(f => /\.(jpg|mp3)$/.test(f))));
+const tous = liste('').filter(f => f !== 'sw.js'), h = require('crypto').createHash('sha1'); tous.forEach(f => h.update(f).update(fs.readFileSync(path.join(W, f))));
+const sw = path.join(W, 'sw.js'); fs.writeFileSync(sw, fs.readFileSync(sw, 'utf8').replace("-VERSION'", '-' + h.digest('hex').slice(0, 10) + "'").replace('FICHIERS = []', 'FICHIERS = ' + JSON.stringify(['./', ...tous])));
 console.log('www-v2/ prêt');

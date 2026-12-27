@@ -16,7 +16,7 @@ const { chromium } = require('playwright'), http = require('http'), fs = require
     const p = await joue(5, ['Et la nuit du 22 ?', 'Pourquoi étais-tu ici ?', 'Tu étais fatigué ?', 'Après cinq nuits sans dormir ?', 'Qui passait devant toi, la nuit ?', 'Les miettes']), d = await p.locator('.itr-tais').boundingBox(), c = await p.context().newCDPSession(p);
     await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: d.x + 90, y: d.y + 50 }] }); await p.getByText('avec un panier').waitFor({ timeout: 20000 }); await p.waitForTimeout(300);
     await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(900); assert.ok(await p.getByText('avec un panier').isVisible(), 'lever le doigt ne doit pas faire sauter l’aveu'); await photo(p, 'silence');
-    await p.getByRole('button', { name: 'Continuer' }).tap(); await p.getByText('Ce que tu sais').waitFor();
+    await p.getByRole('button', { name: 'Continuer' }).tap(); await p.getByText('Et les échelles').waitFor();
   };
   await Promise.all([chaine(), silence()]); assert.deepEqual(err, []); await b.close(); srv.close(); console.log('v2 : interrogatoires au doigt OK');
 })().catch(e => { console.error(e); process.exit(1); });

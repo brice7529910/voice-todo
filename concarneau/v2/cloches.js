@@ -1,10 +1,12 @@
 // Jeu « Les cloches » : chaque lettre est sonnée. Gros coups = la ligne, petits coups = la case. La grille reste affichée, rien à calculer.
 // Les cloches s'allument en même temps que le son : on peut jouer sans le son.
+// Les deux sons sont pris dès le démarrage : le jeu doit sonner même sans réseau.
+const octets = Promise.all(['cloche', 'clochette'].map(n => fetch(`sons/${n}.mp3`).then(r => r.arrayBuffer()))); octets.catch(() => {});
 const GRILLE = ['ABCDE', 'FGHIJ', 'KLMNO', 'PQRST', 'UVXYZ'];
 const cloche = c => `<svg class="${c}" viewBox="0 0 60 64" aria-hidden="true"><path d="M30 4v6" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M12 48q6-6 6-20 0-18 12-18t12 18q0 14 6 20z" fill="currentColor"/><circle cx="30" cy="54" r="6" fill="currentColor"/></svg>`;
 let audio, tampons;
 export const charge = async () => {
-  try { audio ??= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); tampons ??= Promise.all(['cloche', 'clochette'].map(n => fetch(`sons/${n}.wav`).then(r => r.arrayBuffer()).then(b => audio.decodeAudioData(b)))); return await tampons; } catch (e) { return null; /* sans son */ }
+  try { audio ??= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); tampons ??= octets.then(l => Promise.all(l.map(b => audio.decodeAudioData(b.slice(0))))); return await tampons; } catch (e) { return null; /* sans son */ }
 };
 export const coup = (t, vitesse = 1) => { const s = audio.createBufferSource(); s.buffer = t; s.playbackRate.value = vitesse; s.connect(audio.destination); s.start(); };
 

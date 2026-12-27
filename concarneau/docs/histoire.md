@@ -87,3 +87,6 @@ Retour de Fabrice : « je comprends toujours pas l'histoire ». Règles gardées
 `v2/face.js` : un vrai dialogue, une phrase à l'écran, une jauge « Son calme » qui baisse jusqu'à l'aveu. Le contenu est dans `lieux.js` (`temps`). On n'est jamais bloqué : chaque mauvaise réplique a sa réponse, puis le guetteur aide.
 - Capitaine : on l'arrête quand il ment. Le Bris : duel de répliques. La Vigne : il se vante, ses phrases défilent.
 - Garde : le silence (doigt posé 14 s environ). Domestique : la chaîne au cou, à la lanterne. Servante : sa version contre celle de Le Bris.
+
+## Allègement (27 décembre 2026)
+Fin de lieu sur un seul écran (`carnet`), récit raccourci d'environ 40 %, sons en mp3, photos recompressées. Hors réseau : tout est chargé au départ (`fichiers.json`), et `sw.js` garde le jeu dans le téléphone sur un vrai site (le lien d'essai le refuse).
