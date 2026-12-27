@@ -57,5 +57,5 @@ export const LIEUX = [{
 export const SOURCES = {
   vrai: ['Le 17 janvier 1576, des cavaliers ont pris la ville par ruse. Le portier a été tué en ramassant des lettres. (Jean Moreau)',
     'La porte a été rouverte le 22 janvier. (Jean Moreau)', 'Le blason royal a été posé en 1819 et martelé en 1830. (Guide de la Ville-Close, office de tourisme)'],
-  invente: ['Le guetteur et ce qu’il dit.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Les six visages : personne ne sait à quoi ils ressemblaient. Images créées par IA.'],
+  invente: ['Le guetteur et ce qu’il dit.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
 };

@@ -10,7 +10,7 @@ const garde = () => { try { localStorage.setItem(CLE, JSON.stringify(E)); } catc
 // Attente avant chaque coup de pouce, en secondes : le premier après une minute, la solution après trois.
 const ATTENTE = [60, 120, 180];
 const p = l => l.map(t => `<p>${t}</p>`).join(''), k = (t, a, off = '') => `<button class="k" data-a="${a}" ${off}>${t}</button>`;
-const guetteur = l => `<div class="g"><img src="images/guetteur.jpg" alt="Le guetteur"><div>${p(l)}</div></div>`;
+const guetteur = l => `<div class="g"><img src="images/portraits/guetteur.jpg" alt="Le guetteur"><div>${p(l)}</div></div>`;
 const son = (n, v = .8) => { Object.values(joues).forEach(a => a.pause()); if (!n) return; const a = joues[n] ??= new Audio(`sons/${n}.wav`); a.volume = v; a.currentTime = 0; a.play().catch(() => {}); };
 const vibre = m => { try { navigator.vibrate?.(m); } catch (e) { /* refusé */ } };
 
@@ -52,7 +52,7 @@ function dessine(anime) {
   else if (E.ecran === 'film') {
     const f = OUVERTURE[E.pas];
     app.innerHTML = f ? `${f.image ? `<div class="plein" style="background-image:url(images/${f.image})"></div>` : ''}<div class="film${f.image ? '' : ' seul'}">${f.t.map(t => `<h1>${t}</h1>`).join('')}${k('Continuer', 'suite')}</div>`
-      : `<div class="corps joue"><div class="photo"><img src="images/guetteur.jpg" alt="Le guetteur, sous sa capuche" style="object-position:50% 30%"></div><h2>Je suis le guetteur.</h2><div class="txt"><p>En 1576, je gardais cette ville. Cette nuit-là, j’ai vu une ombre courir. Pas son visage.</p><p>Elle nous a tous sauvés. Je ne quitterai pas mon poste sans lui dire merci. Aide-moi à trouver son nom.</p></div><div class="bas">${k('Je t’aide', 'commence')}</div></div>`;
+      : `<div class="corps joue"><img class="heros" src="images/portraits/guetteur.jpg" alt="Le guetteur, sous sa capuche, une lanterne à la main"><h2>Je suis le guetteur.</h2><div class="txt"><p>En 1576, je gardais cette ville. Cette nuit-là, j’ai vu une ombre courir. Pas son visage.</p><p>Elle nous a tous sauvés. Je ne quitterai pas mon poste sans lui dire merci. Aide-moi à trouver son nom.</p></div><div class="bas">${k('Je t’aide', 'commence')}</div></div>`;
   } else {
     const e = LIEUX[E.lieu].etapes[E.pas], g = GESTE[e.type];
     app.innerHTML = `<div class="haut"><button data-a="retour" aria-label="Retour">‹</button>${[0, 1, 2, 3, 4].map(i => `<i class="${i <= g ? 'ok' : ''}"></i>`).join('')}<span>${NOMS[g]}</span></div>${e.type === 'fin' ? `<div class="plein" style="background-image:url(images/${e.image});opacity:.45"></div>` : ''}<div class="corps ${e.type}${anime ? ' joue' : ''}" style="position:relative;z-index:1${e.type === 'fin' ? ';justify-content:flex-end' : ''}">${VUES[e.type](e)}</div>`;
