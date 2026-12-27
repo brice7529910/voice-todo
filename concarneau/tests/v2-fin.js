@@ -1,0 +1,29 @@
+// Version 2, dixième lieu et fin, joué au clic à partir d'une sauvegarde. node tests/v2-fin.js [dossier de captures]
+const { chromium } = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert');
+const W = path.join(__dirname, '../www-v2'), cap = process.argv[2];
+const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.jpg': 'image/jpeg', '.wav': 'audio/wav' };
+(async () => {
+  const srv = http.createServer((q, r) => { const f = path.join(W, q.url === '/' ? 'index.html' : q.url); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.setHeader('Content-Type', T[path.extname(f)] || ''); r.end(fs.readFileSync(f)); }).listen(0);
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 360, height: 740 }, reducedMotion: 'reduce' }), err = [];
+  p.setDefaultTimeout(5000); p.on('pageerror', e => err.push(e.message)); p.on('response', r => r.status() >= 400 && !/favicon/.test(r.url()) && err.push(r.url()));
+  await p.clock.install(); await p.addInitScript(() => { if (!localStorage.length) localStorage.setItem('kertizi-concarneau-v2', JSON.stringify({ ecran: 'jeu', lieu: 9, pas: 0 })); }); await p.goto(`http://localhost:${srv.address().port}/`);
+  let n = 0; const vu = async () => { await p.waitForTimeout(80); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'déborde'); if (cap) await p.screenshot({ path: path.join(cap, 'fin-' + String(++n).padStart(2, '0') + '.png'), fullPage: true }); };
+  const clic = async t => { await vu(); await p.getByRole('button', { name: t, exact: true }).click(); }, texte = () => p.locator('#app').innerText(), a = s => p.locator(`[data-a="${s}"]`);
+  await clic('J’y suis'); await clic('J’ai une idée'); await a('choix:0').click(); assert.match(await texte(), /très étroit/); await vu(); await a('choix:2').click(); assert.match(await texte(), /pont-levis/); await clic('Continuer'); await clic('Prendre les clefs'); await vu();
+  // La serrure : le soldat rattrape celui qui traîne, puis les trois ressorts cèdent.
+  const ouvre = async () => { for (let i = 0; i < 100; i++) { if (/Ne bouge plus/.test(await texte())) { for (let j = 0; j < 16; j++) await p.clock.runFor(50); return; } await p.keyboard.press('ArrowRight'); await p.clock.runFor(50); } throw new Error('position introuvable'); };
+  await p.locator('.cadran').focus(); const ok = () => p.locator('#serrure .ok').count();
+  await ouvre(); assert.equal(await ok(), 1); assert.match(await texte(), /Encore deux/); await p.locator('.cadran').blur(); await vu();
+  await p.clock.runFor(46000); assert.match(await texte(), /rattrapé/); assert.equal(await ok(), 0); await vu();
+  await p.locator('.cadran').focus(); await ouvre(); await ouvre(); assert.equal(await ok(), 2); await ouvre(); assert.match(await texte(), /première clef/); await clic('Continuer');
+  assert.ok(await p.getByRole('button', { name: 'J’ai un nom' }).isDisabled());
+  for (const c of ['servante0', 'servante1', 'marchand0', 'marchand1', 'marchand2', 'soldat0']) await a('pointe:' + c).click(); assert.equal(await p.locator('.tamis [aria-pressed=true]').count(), 6); await clic('J’ai un nom');
+  for (const [c, r] of [['servante', /autre bout/], ['soldat', /pour l’arrêter/]]) { await a('vise:' + c).click(); await p.getByRole('button', { name: 'C’est mon héros' }).click(); assert.match(await texte(), r); await vu(); }
+  await a('vise:marchand').click(); await clic('C’est mon héros'); assert.match(await texte(), /C’était moi/); await clic('Continuer');
+  for (let i = 0; i < 6; i++) await clic('Continuer');
+  assert.match(await texte(), /Dis-lui merci/i); await clic('C’est fait');
+  await p.locator('#equipe').fill('Les <b>Crabes</b> malins'); assert.equal(await p.locator('#nom').innerText(), 'Les <b>Crabes</b> malins'); await p.reload(); assert.equal(await p.locator('#nom').innerText(), 'Les <b>Crabes</b> malins'); await vu();
+  await p.getByText('Ce qui est vrai').click(); await vu(); await p.getByRole('button', { name: 'Recommencer' }).click(); assert.match(await texte(), /Retrouve-le/i);
+  assert.deepEqual(err, []); await b.close(); srv.close(); console.log('v2 : la fin OK');
+})().catch(e => { console.error(e); process.exit(1); });

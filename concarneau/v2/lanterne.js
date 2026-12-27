@@ -13,7 +13,7 @@ const AUTRES = {
   veilleur: [346, 378, garde, ''],
   tonneau: [150, 158, '<path d="M-11 0q-5-13 0-26h22q5 13 0 26z" fill="#7d5530"/><path d="M-13-7h26M-13-19h26" stroke="#b9a06a" stroke-width="3"/>', 'Un tonneau.'],
 };
-const scene = () => `<path d="M0 0h${L}v${H}H0z" fill="#46525a"/><path d="M0 128h${L}v44H0zM0 238h${L}v44H0zM0 348h${L}v52H0z" fill="#8d7d62"/>
+export const scene = () => `<path d="M0 0h${L}v${H}H0z" fill="#46525a"/><path d="M0 128h${L}v44H0zM0 238h${L}v44H0zM0 348h${L}v52H0z" fill="#8d7d62"/>
   ${rang(130, [[8, 62, 40], [82, 58, 48], [152, 66, 38], [232, 56, 50], [302, 70, 42]], ['#a89a7e', '#94876f', '#b3a689'])}${rang(240, [[-14, 66, 40], [64, 60, 46], [140, 64, 38], [216, 62, 48], [296, 74, 40]], ['#9b8e74', '#b0a285', '#8f8269'])}${rang(350, [[20, 64, 42], [98, 66, 38], [176, 58, 48], [248, 66, 40], [326, 60, 46]], ['#b0a285', '#94876f', '#a89a7e'])}
   <path d="M0 412h${L}v88H0z" fill="#7b7565"/>${[...Array(5)].map((_, j) => `<path d="M0 ${428 + j * 16}h${L}" stroke="#565144" stroke-width="2"/>`).join('')}${[...Array(13)].map((_, i) => `<path d="M${i * 31 + 2} 412v-12h18v12z" fill="#7b7565"/>`).join('')}<path d="M158 500v-54q0-34 38-34t38 34v54z" fill="#1a130c"/><path d="M158 500v-54q0-34 38-34t38 34v54" fill="none" stroke="#b3a689" stroke-width="7"/>`;
 

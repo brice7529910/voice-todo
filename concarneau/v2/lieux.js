@@ -18,6 +18,9 @@ const quai = f => `<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M0 0h1
 
 const puits = c => `<svg viewBox="0 0 120 130" aria-hidden="true"><path d="M0 0h120v130H0z" fill="#b9cbd6"/><path d="M56 6h8v10h-8z" fill="#8b8d8a"/><path d="M26 44q2-32 34-32t34 32z" fill="#6f8a4a"/><path d="M20 42h80v9H20z" fill="#8b8d8a"/><path d="M34 51h52v36H34z" fill="#5d686d"/><g fill="${c}" stroke="#5f625f" stroke-width="1.5"><path d="M25 51h11v37H25zM54 51h12v37H54zM84 51h11v37H84z"/></g><path d="M18 87h84v9H18z" fill="#a5a7a3"/><path d="M25 96h70v26H25z" fill="#949692"/><path d="M20 120h80v10H20z" fill="#7c7e7a"/></svg>`;
 
+// Le haut de la porte, avec ses deux fentes.
+const entree = f => `<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M0 0h120v110H0z" fill="#a39a86"/><path d="M0 24h120M0 48h120M0 72h120M18 0v24M60 0v8M102 0v24M10 24v24M110 24v24M22 48v24M98 48v24" stroke="#7d7564" stroke-width="1.5"/><path d="M33 8h7v36h-7zM80 8h7v36h-7z" fill="#14181a"/><path d="M48 10h24v30H48z" fill="#cbbf9f"/><path d="M38 110V80q0-22 22-22t22 22v30z" fill="#1a1712"/>${f}</svg>`;
+
 export const CANDIDATS = { capitaine: 'Capitaine', servante: 'Servante', vigne: 'La Vigne', marchand: 'Marchand', domestique: 'Domestique', soldat: 'Soldat' };
 
 export const OUVERTURE = [
@@ -455,13 +458,68 @@ export const LIEUX = [{
       famille: 'Le puits a trois sortes de pierres. Le premier qui touche une grise, une rose et une noire a gagné.',
       parents: ['Pourquoi un château a-t-il donné son puits à la ville ?', 'Son propriétaire voulait lui vendre le château. Il espérait que le puits donnerait envie. Raté.'] },
 
-    { type: 'fin', image: 'nuit-puits.jpg', titre: 'Il ne reste que la porte',
-      guetteur: ['L’ombre a couru jusqu’à l’entrée, les clefs à la main. Le soldat arrivait derrière.', 'Retourne là où tout a commencé. Je t’y attends.'] },
+    { type: 'passage', image: 'nuit-puits.jpg', titre: 'Il ne reste que la porte',
+      guetteur: ['L’ombre a couru jusqu’à l’entrée, les clefs à la main. Le soldat arrivait derrière.', 'Retourne là où tout a commencé. Je t’y attends.'], bouton: 'J’y retourne' },
+  ],
+}, {
+  nom: 'Retour à la porte',
+  etapes: [
+    { type: 'va', image: '10-va.jpg', alt: 'L’arche de la porte, au bout du pont',
+      titre: 'Reviens à la porte', texte: 'Celle du début. Sors de la ville, puis retourne-toi. Reste sur le côté.', bouton: 'J’y suis' },
+
+    { type: 'cherche', texte: ['Retrouve le blason cassé.', 'De chaque côté, il y a un long trou, tout étroit.', 'Quelque chose en sortait. À ton avis, quoi ?'], bouton: 'J’ai une idée',
+      aides: ['Il y en a deux, de la même taille, juste au-dessus de l’arche.', 'C’était long, solide, et ça bougeait de haut en bas.'], photo: '10-fentes.jpg', entier: 1, legende: 'Les deux trous, de chaque côté du blason' },
+
+    { type: 'prouve', question: 'Qu’est-ce qui en sortait ?',
+      choix: [
+        [entree('<path d="M38 26l-8 16M82 26l8 16" stroke="#2b3236" stroke-width="9"/><circle cx="29" cy="44" r="6" fill="#2b3236"/><circle cx="91" cy="44" r="6" fill="#2b3236"/>'), 'Des canons'],
+        [entree('<path d="M36 14v44M84 14v44" stroke="#6d4a26" stroke-width="3"/><path d="M37 16h16v26l-8-6-8 6zM85 16h16v26l-8-6-8 6z" fill="#a52f20"/>'), 'Des drapeaux'],
+        [entree('<path d="M36 20l-14 32M84 20l14 32" stroke="#7a5230" stroke-width="7" stroke-linecap="round"/><path d="M22 52v44M98 52v44" stroke="#2b3236" stroke-width="2.5" stroke-dasharray="4 2"/><path d="M42 88h36l22 12H20z" fill="#8f6233"/><path d="M36 92h48M28 96h64" stroke="#5a3c1f" stroke-width="1.5"/>'), 'Deux grands bras'],
+      ], bon: 2, faux: 'Non. Le trou est haut et très étroit. Qu’est-ce qui peut monter et descendre dedans ?', photo: '10-fentes.jpg', entier: 1, legende: 'Les deux trous, de chaque côté du blason' },
+
+    { type: 'reponse', image: '10-fentes.jpg', entier: 1, alt: 'Deux fentes étroites, de chaque côté du blason', titre: 'Un pont qui se lève',
+      texte: ['Deux grands bras de bois sortaient par là. Ils tiraient le pont avec des chaînes : un pont-levis.', 'La porte a changé depuis. Mais en 1576, il y en avait déjà un.'],
+      guetteur: ['Pont levé, personne n’entrait. Pour le faire tomber, il fallait ouvrir la porte.', 'Et pour ouvrir la porte, il fallait la clef.'] },
+
+    { type: 'raconte', dessin: 'saut', son: 'fuite',
+      texte: ['L’ombre arrivait à la porte. Le soldat a sauté du mur, l’épée à la main.', '« Trahison ! »', 'Une serrure, un tas de clefs, et quelques secondes. Prends sa place.'], bouton: 'Prendre les clefs' },
+
+    { type: 'serrure', question: 'La serrure', consigne: 'Fais tourner la clef avec ton doigt. Quand elle brille, ne bouge plus. Trois fois, avant que le soldat arrive !',
+      dit: ['Un ressort ! Encore deux.', 'Encore un seul. Il arrive !'], rate: ['Il t’a rattrapé ! Recommence.', 'Il t’a rattrapé ! Un ressort s’est refermé.'], encore: 'Éloigne le soldat',
+      aides: ['Tourne lentement. Plus tu approches, plus la serrure brille.', 'Le soldat a trébuché. Et la serrure devient plus facile.'],
+      bravo: 'Elle tourne ! Le pont tombe d’un coup. En 1576, la toute première clef essayée était la bonne.' },
+
+    { type: 'tri', question: 'Avant de dire un nom', consigne: 'Ils ne sont plus que trois. Touche les cases quand c’est vrai.',
+      noms: ['servante', 'marchand', 'soldat'], cols: ['Pouvait sortir la nuit', 'Vivait près des clefs', 'Personne ne l’a vu, le 22'],
+      aides: ['Qui habitait dans la même maison que Kermassonnet ?', 'Le 22, le soldat a regardé passer quelqu’un. Ils se sont vus tous les deux.', 'Une seule personne remplit ses trois cases. Elle a dit : « J’étais dans mon lit. »'], bouton: 'J’ai un nom' },
+
+    { type: 'nomme', question: 'Qui a rouvert la porte ?', consigne: 'Mettez-vous d’accord. Puis touche son visage.', noms: ['servante', 'marchand', 'soldat'], bon: 'marchand', bouton: 'C’est mon héros',
+      non: { servante: 'Elle a eu beaucoup de courage. Mais le 22, le soldat l’a vue passer à l’autre bout de la ville.', soldat: 'Il courait, oui. Mais derrière l’ombre, pour l’arrêter. Il n’a jamais eu les clefs.' } },
+
+    { type: 'aveu', qui: 'marchand', nom: 'Charles Le Bris, marchand',
+      dit: ['Oui. C’était moi.', 'J’ai dit que je dormais, pour qu’on ne pose pas de questions. Ma servante sortait la nuit. Je ne voulais pas qu’on la cherche.', 'Je ne savais même pas quelle clef c’était. J’ai pris la première, et elle a tourné.'],
+      guetteur: ['Charles Le Bris. Alors, c’était toi.'] },
+
+    { type: 'course', question: 'La nuit du 22 janvier', pas: [
+      { t: 'Kermassonnet s’est endormi chez Le Bris. Le Bris a pris les clefs.', qui: { marchand: [262, 250] } },
+      { t: 'La Vigne et son domestique avaient peur. Ils se cachaient dans le foin.', qui: { vigne: [304, 368], domestique: [360, 368] } },
+      { t: 'La servante portait du pain. Le soldat l’a vue, et il n’a rien dit.', qui: { servante: [88, 140], soldat: [32, 140] } },
+      { t: 'Dehors, le capitaine et des centaines de gens attendaient.', qui: { capitaine: [90, 526] } },
+      { t: 'Le Bris a couru. Le soldat a sauté du mur, juste derrière lui.', qui: { marchand: [196, 440], soldat: [128, 386] }, trait: 1, son: 'fuite' },
+      { t: 'La première clef a tourné. Tout le pays est entré. La ville était libre.', qui: { marchand: [196, 526], soldat: [128, 440] }, trait: 1, jour: 1, son: 'porte' },
+    ] },
+
+    { type: 'passage', image: 'nuit-porte.jpg', titre: 'Dis-lui merci',
+      guetteur: ['Personne ne l’a jamais fait. Mettez-vous devant la porte.', 'Tous ensemble, à voix haute : « Merci, Charles Le Bris ! »'], bouton: 'C’est fait' },
+
+    { type: 'fin', image: 'nuit-porte.jpg', titre: 'Je peux quitter mon poste',
+      guetteur: ['J’attendais son nom depuis si longtemps. Vous me l’avez rendu.', 'Garde bien la ville. C’est ton tour.'] },
   ],
 }];
 
 export const SOURCES = {
-  vrai: ['Kermassonnet logeait chez Le Bris. Il dormait tout habillé, les clefs attachées au bras. (Jean Moreau)', 'D’après Jean Moreau, Le Bris n’a pas assommé Kermassonnet et l’homme qui dormait avec lui : il les a tués. Le jeu adoucit ce passage.', 'Le puits vient du château de Kériolet. Il a été installé dans les années 1960. (Guide de la Ville-Close)',
+  vrai: ['Le Bris ne savait pas quelle clef ouvrait la porte. La première essayée a été la bonne, et le pont-levis est tombé. Un soldat avait sauté du mur et le suivait, l’épée à la main. (Jean Moreau)', 'Charles Le Bris était un jeune marchand, né à Quimper. (Jean Moreau)', 'Les bras du pont-levis passaient dans les deux fentes. Il a disparu au début du 20e siècle. (Guide de la Ville-Close)', 'La porte a été refaite entre 1692 et 1699. (Réseau des sites Vauban)',
+    'Kermassonnet logeait chez Le Bris. Il dormait tout habillé, les clefs attachées au bras. (Jean Moreau)', 'D’après Jean Moreau, Le Bris n’a pas assommé Kermassonnet et l’homme qui dormait avec lui : il les a tués. Le jeu adoucit ce passage.', 'Le puits vient du château de Kériolet. Il a été installé dans les années 1960. (Guide de la Ville-Close)',
     'Un messager est parti en bateau pour La Rochelle, à 24 heures de mer. Le vent était contraire, et le secours n’est jamais venu. (Jean Moreau)', 'La Vigne portait une grosse chaîne d’or. On l’a trouvé caché dans le foin. (Jean Moreau)', 'Son domestique a voulu racheter sa vie avec cette chaîne. Il a été jugé à Rennes et exécuté. (Jean Moreau)', 'La porte du Passage a été détruite à la fin du 18e siècle. (Guide de la Ville-Close)',
     'La deuxième nuit, des échelles ont été posées entre la porte au Vin et une tour voisine. Elles étaient trop courtes. (Jean Moreau)', 'Du bois et de la paille avaient été apportés pour brûler la porte. (Jean Moreau)', 'Les murs font 8 à 10 mètres de haut. (Ville de Concarneau)', 'Au 15e siècle, on déchargeait du vin d’Aquitaine à la porte au Vin. (Guide de la Ville-Close)',
     'La poudrière date de 1835 et pouvait contenir 53 tonneaux. (Guide de la Ville-Close ; Ouest-France)', 'La nuit, les gens du dehors faisaient de fausses attaques, et un soldat a sauté du mur pour courir vers la porte. (Jean Moreau)',
@@ -470,5 +528,5 @@ export const SOURCES = {
     'Le capitaine était absent le jour de l’attaque. (Jean Moreau)', 'D’après le guide de la Ville-Close, aucun gouverneur n’a habité la maison du Gouverneur, et son étage en bois date du 17e siècle.',
     'Le 17 janvier 1576, des cavaliers ont pris la ville par ruse. Le portier a été tué en ramassant des lettres. (Jean Moreau)',
     'La porte a été rouverte le 22 janvier. (Jean Moreau)', 'Une trentaine de cavaliers, et un chef, Kermassonnet, qui gardait les clefs. (Jean Moreau)', 'Un poste de guet se trouvait à la place du beffroi. (Guide de la Ville-Close)', 'Le cadran solaire date de 1853. (Ouest-France)', 'Le blason royal a été posé en 1819 et martelé en 1830. (Guide de la Ville-Close, office de tourisme)'],
-  invente: ['L’endroit de la maison du marchand, et tout ce que raconte la servante.', 'La course en pleine nuit. D’après Jean Moreau, les cavaliers veillaient la nuit et dormaient le jour : la porte a sans doute été rouverte de jour.', 'L’endroit où le soldat montait la garde. Jean Moreau le place près de l’entrée.', 'Ce que raconte le domestique, et sa cachette dans le foin avec son maître.', 'La carte du bateau et ses rochers.', 'Le pain, les miettes et la femme au panier.', 'Ce que raconte le soldat.', 'Le code des cloches.', 'Ce que raconte La Vigne. Lui a vraiment existé.', 'Le guetteur et ce qu’il dit.', 'Tout ce que raconte le capitaine, et ses dix soldats.', 'Les trois voisins, et la porte qui s’ouvrait la nuit.', 'L’endroit où habitait le marchand, et ce qu’il raconte.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
+  invente: ['Les aveux de Le Bris, et la raison de son mensonge.', 'L’endroit de la maison du marchand, et tout ce que raconte la servante.', 'La course en pleine nuit. D’après Jean Moreau, les cavaliers veillaient la nuit et dormaient le jour : la porte a sans doute été rouverte de jour.', 'L’endroit où le soldat montait la garde. Jean Moreau le place près de l’entrée.', 'Ce que raconte le domestique, et sa cachette dans le foin avec son maître.', 'La carte du bateau et ses rochers.', 'Le pain, les miettes et la femme au panier.', 'Ce que raconte le soldat.', 'Le code des cloches.', 'Ce que raconte La Vigne. Lui a vraiment existé.', 'Le guetteur et ce qu’il dit.', 'Tout ce que raconte le capitaine, et ses dix soldats.', 'Les trois voisins, et la porte qui s’ouvrait la nuit.', 'L’endroit où habitait le marchand, et ce qu’il raconte.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
 };
