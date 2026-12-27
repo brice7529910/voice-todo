@@ -82,3 +82,8 @@ L'Inventaire du patrimoine (dossier IA29001871) a photographié deux vues depuis
 
 ## Réécriture du récit (27 décembre 2026)
 Retour de Fabrice : « je comprends toujours pas l'histoire ». Règles gardées depuis : le guetteur raconte tout dans l'ordre avant de jouer (`HISTOIRE`) ; on explique que les amis sont dehors, donc qu'ouvrir la porte sauve la ville ; chaque lieu affiche sa question (`but`) ; trois mots fixes : « les cavaliers » (ennemis), « nos amis » (dehors), « le garde » (payé par les ennemis). Le garde est de nouveau près de la porte le 22, comme chez Jean Moreau.
+
+## Interrogatoires (27 décembre 2026)
+`v2/face.js` : un vrai dialogue, une phrase à l'écran, une jauge « Son calme » qui baisse jusqu'à l'aveu. Le contenu est dans `lieux.js` (`temps`). On n'est jamais bloqué : chaque mauvaise réplique a sa réponse, puis le guetteur aide.
+- Capitaine : on l'arrête quand il ment. Le Bris : duel de répliques. La Vigne : il se vante, ses phrases défilent.
+- Garde : le silence (doigt posé 14 s environ). Domestique : la chaîne au cou, à la lanterne. Servante : sa version contre celle de Le Bris.

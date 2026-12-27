@@ -129,19 +129,19 @@ export const LIEUX = [{
       guetteur: ['Cette maison porte un faux nom. Les gens aussi racontent parfois des choses fausses.', 'Voilà le capitaine. Écoute-le, et trouve son mensonge.'] },
 
     { type: 'face', qui: 'capitaine', nom: 'Le capitaine', intro: 'Tu veux me parler ? Fais vite.',
-      questions: [
-        ['Où étais-tu le 17 ?', 'Loin d’ici, en voyage. Quand on m’a prévenu, c’était trop tard.'],
-        ['Qui gardait la porte ?', 'Dix de mes soldats, jour et nuit. J’avais tout prévu.'],
-        ['Et la nuit du 22 ?', 'Dehors, avec ceux qui venaient vous délivrer. Nous n’avons pas pu passer le mur.'],
+      temps: [
+        { type: 'demande', questions: [
+          ['Où étais-tu, le 17 ?', 'Loin d’ici, en voyage. Quand on m’a prévenu, c’était trop tard.'],
+          ['Et la nuit du 22 ?', 'Dehors, avec nos amis. Nous n’avons pas pu passer le mur.']] },
+        { type: 'accuse', q: 'Qui gardait la porte ?', regle: 'Écoute-le bien. Arrête-le dès qu’il ment.', faux: 2,
+          phrases: ['Cette ville, c’est moi qui devais la défendre.', 'Le portier est mort devant sa porte. Un homme courageux.', 'Dix soldats la gardaient avec lui, jour et nuit.', 'Les cavaliers sont entrés par ruse. Moi, je n’étais pas là.'],
+          non: 'Mais non, c’est la vérité ! Je continue.', pris: 'Menteur, moi ? Prouve-le !', aide: 'Souviens-toi de la lettre que tu as ramassée. Combien d’hommes gardaient la porte ?' },
+        { type: 'montre', bon: 'lettre', aide: 'Les cavaliers avaient tout écrit avant de venir.', objets: [
+          ['clefs', 'Les clefs ? Leur chef les a prises. Ça ne prouve rien.'], ['lettre', '« Un seul homme la garde »… Où as-tu trouvé ça ?'], ['cloche', 'Une cloche ? Tu te moques de moi ?']] },
+        { type: 'parle', aide: 'Il baisse les yeux. Il n’a pas peur de toi, il a honte.', choix: [
+          ['Tu étais avec les ennemis ?', 'Jamais ! Plutôt mourir !'], ['Tu savais qu’il était seul ?', '', 1], ['Tu ne sais pas compter ?', 'Très drôle. J’ai compté bien assez de morts.']] },
       ],
-      preuves: [
-        ['Les clefs', 'Leur chef les gardait sur lui, jour et nuit.'],
-        ['La lettre des cavaliers', '« Rendez-vous à la porte le 17. Un seul homme la garde. S’il se baisse, frappez. Ensuite, entrez tous. »'],
-        ['L’ombre', 'Elle venait des maisons. Elle n’est pas descendue du mur.'],
-      ],
-      bon: [1, 1], faux: 'Il hausse les épaules. Ta preuve ne contredit pas cette phrase. Essaie encore.',
-      aides: ['Il ne ment pas sur son voyage. Moi aussi, je sais qu’il n’était pas là.', 'Relis chaque indice. L’un d’eux parle de la porte.', 'Il parle de dix soldats. La lettre dit : un seul homme.'],
-      aveu: ['Un seul homme. Oui.', 'Je le savais, et je suis parti quand même. Le portier est mort à cause de moi.'],
+      aveu: ['Oui. Il était seul.', 'Je le savais, et je suis parti quand même. Il est mort à cause de moi.'],
       guetteur: ['Voilà ce qu’il cachait : il a honte.'] },
 
     { type: 'carnet', titre: 'Ce que tu sais', garde: 1,
@@ -185,19 +185,18 @@ export const LIEUX = [{
       guetteur: ['Le voilà. Lui, il pouvait sortir. Demande-lui ce qu’il faisait.'] },
 
     { type: 'face', qui: 'marchand', nom: 'Le Bris, le marchand', intro: 'Je n’ai rien à cacher. Demande.',
-      questions: [
-        ['Pourquoi n’étais-tu pas enfermé ?', 'Des cavaliers logeaient chez moi. Je ne les avais pas invités.'],
-        ['Ta porte s’ouvrait la nuit ?', 'Jamais. Le soir, je fermais tout, et plus personne ne bougeait.'],
-        ['Et la nuit du 22 ?', 'J’étais dans mon lit. Ce sont les cris qui m’ont réveillé.'],
+      temps: [
+        { type: 'demande', questions: [
+          ['Pourquoi n’étais-tu pas enfermé ?', 'Des cavaliers logeaient chez moi. Je ne les avais pas invités.'],
+          ['Et la nuit du 22 ?', 'J’étais dans mon lit, bougie soufflée. Ce sont les cris qui m’ont réveillé.']] },
+        { type: 'parle', q: 'Ta porte s’ouvrait, la nuit ?', dit: 'Jamais. Le soir, je fermais tout.', aide: 'Qui habite dans cette rue ? Tu viens de leur parler.', choix: [
+          ['Tu ronflais trop fort pour entendre ?', 'Je ne ronfle pas. Autre chose ?'], ['Trois voisins l’ont entendue.', 'Les voisins rêvent. C’était le vent.', 1], ['Les cavaliers l’avaient clouée ?', 'Clouée ? Non. Ils dormaient chez moi.']] },
+        { type: 'parle', aide: 'Les voisins ne l’ont pas entendue une seule fois.', choix: [
+          ['C’est vrai qu’il soufflait fort.', 'Tu vois. On a fini ?'], ['Alors, les voisins mentent ?', 'Je n’ai pas dit ça. Ce sont de braves gens.'], ['Le vent, deux nuits de suite ?', 'Bon. Elle s’ouvrait. Mais ça ne te regarde pas.', 1]] },
+        { type: 'parle', aide: 'Il n’a pas l’air d’avoir peur pour lui.', choix: [
+          ['Tu aidais les cavaliers ?', 'Moi, un traître ? Qui t’a dit ça ? Qui ?'], ['Tu protèges quelqu’un ?', '', 1], ['C’est toi qui as sauvé la ville !', 'Moi ? Je suis marchand. Pas héros.']] },
       ],
-      preuves: [
-        ['L’ombre', 'Le 22, elle courait entre les maisons, des clefs à la main.'],
-        ['Les clefs', 'Leur chef les gardait sur lui, jour et nuit.'],
-        ['Les trois voisins', 'Deux nuits de suite, ils ont entendu une porte s’ouvrir. C’était celle du marchand.'],
-      ],
-      bon: [1, 2], faux: 'Il te regarde sans bouger. Ta preuve ne contredit pas cette phrase. Essaie encore.',
-      aides: ['Des cavaliers dormaient vraiment chez lui. Là-dessus, il dit vrai.', 'Rappelle-toi les trois voisins. Qu’est-ce qu’ils ont entendu ?', 'Il dit que sa porte ne s’ouvrait jamais. Les trois voisins l’ont entendue.'],
-      aveu: ['D’accord. Elle s’ouvrait.', 'Mais ce n’était pas moi. C’était quelqu’un de chez moi, et je ne te dirai pas qui.'],
+      aveu: ['Ce n’était pas moi qui sortais. C’était quelqu’un de chez moi.', 'Et je ne te dirai pas qui.'],
       guetteur: ['Il protège quelqu’un. On trouvera qui.'] },
 
     { type: 'carnet', titre: 'Ce que tu sais', garde: 1,
@@ -242,22 +241,20 @@ export const LIEUX = [{
       aides: ['Pas de son ? Regarde les cloches : elles s’allument à chaque coup.', 'Je t’éclaire la lettre dans la grille.'],
       bravo: 'ÉCHELLE ! Nos amis fabriquaient des échelles pour passer par-dessus le mur.' },
 
-    { type: 'face', qui: 'vigne', nom: 'La Vigne, un ennemi', intro: 'Je commande les cavaliers, avec Kermassonnet. Que veux-tu ?', mensonges: 'Attention, cette fois il ment deux fois.',
-      questions: [
-        ['Vous étiez combien ?', 'Une trentaine. Trente cavaliers valent bien une armée.'],
-        ['Et dehors, il y avait qui ?', 'Personne. Deux ou trois paysans, peut-être.'],
-        ['Tu avais les clefs ?', 'Bien sûr. Entre chefs, on se les passait.'],
-        ['Et la nuit du 22 ?', 'J’étais à mon poste, l’épée à la main.'],
+    { type: 'face', qui: 'vigne', nom: 'La Vigne, un ennemi', intro: 'Je commande les cavaliers, avec Kermassonnet. Que veux-tu ?',
+      temps: [
+        { type: 'demande', questions: [
+          ['Vous étiez combien ?', 'Trente. Et trente cavaliers valent bien une armée.'],
+          ['Et la nuit du 22 ?', 'J’étais à mon poste, l’épée à la main.']] },
+        { type: 'accuse', q: 'Raconte ta victoire.', vite: 5000, regle: 'Il se vante, et il ne s’arrête plus. Coupe-le quand il ment.', faux: 2,
+          phrases: ['Notre ruse à la porte ? Parfaite !', 'Et les habitants, enfermés chez eux. Pas un bruit.', 'Dehors ? Personne. Deux ou trois paysans, peut-être.', 'Avec Kermassonnet, nous étions les maîtres de la ville !'],
+          non: 'Ne me coupe pas. Tout ça est vrai !', pris: 'On ne me parle pas comme ça ! Tu as une preuve ?', aide: 'Pense à ce que tu viens d’entendre sur la place. Qui était de l’autre côté de l’eau ?' },
+        { type: 'montre', bon: 'cloche', aide: 'Qu’est-ce qui a appelé les gens de tous les villages ?', objets: [
+          ['cloche', 'Bon, d’accord. Ils étaient des centaines. Et alors ? Moi, j’avais les clefs !'], ['lettre', 'Notre lettre ! Belle ruse. Mais quel rapport ?'], ['panier', 'Un panier ? Tu m’apportes à manger ?']] },
+        { type: 'parle', aide: 'Les clefs, un seul homme les gardait sur lui. Tu te rappelles qui ?', choix: [
+          ['Alors, tu as ouvert la porte ?', 'Moi ? Ouvrir à des centaines d’ennemis ? Jamais !'], ['Garde-les bien.', 'Merci du conseil.'], ['Kermassonnet les gardait sur lui.', '', 1]] },
       ],
-      preuves: [
-        ['L’ombre', 'Le 22, elle courait entre les maisons, des clefs à la main.'],
-        ['Les clefs', 'Leur chef les gardait sur lui, jour et nuit.'],
-        ['La porte du marchand', 'Deux nuits de suite, quelqu’un l’a ouverte.'],
-        ['Les cloches', 'Des centaines de gens sont venus, de l’autre côté de l’eau.'],
-      ],
-      bon: [[1, 3], [2, 1]], touche: 'Touché ! Il a pâli. Mais il ment encore une fois.', faux: 'Il ricane. Ta preuve ne contredit pas cette phrase. Essaie encore.',
-      aides: ['Il se vante beaucoup. Cherche ce qui le fait paraître plus fort.', 'Qui a répondu aux cloches ? Et qui gardait vraiment les clefs ?', 'Il y avait des centaines de gens dehors : les cloches le prouvent. Et il n’a jamais eu les clefs : Kermassonnet les gardait.'],
-      aveu: ['Des centaines, oui. Je les voyais depuis le mur. J’avais peur.', 'Et les clefs, Kermassonnet ne les donnait à personne. Même pas à moi.'],
+      aveu: ['Oui, bon. Il ne les donnait à personne. Même pas à moi.', 'Et tous ces gens, dehors… Je les voyais depuis le mur. J’avais peur.'],
       guetteur: ['Il avait une bonne raison d’ouvrir : se rendre, et rester en vie. Mais il n’avait pas les clefs.'] },
 
     { type: 'carnet', titre: 'Ce que tu sais', garde: 1,
@@ -297,21 +294,18 @@ export const LIEUX = [{
       aides: ['Dis le nom des tours à voix haute. À deux, c’est plus facile.', 'Je ralentis les feux pour toi.'],
       bravo: 'Le jour se lève. Au pied de ton mur, tu trouves des miettes de pain. Quelqu’un est passé.' },
 
-    { type: 'face', qui: 'soldat', nom: 'Le garde, payé par les ennemis', intro: 'Tu ne vas rien répéter à mes chefs ?', mensonges: 'Attention, il ment deux fois.',
-      questions: [
-        ['Pourquoi étais-tu ici ?', 'On me payait. Moi, je n’avais rien contre cette ville.'],
-        ['Tu étais fatigué ?', 'Moi ? J’étais en pleine forme, comme au premier jour.'],
-        ['Qui passait devant toi, la nuit ?', 'Personne. Pas un chat.'],
-        ['Et la nuit du 22 ?', 'J’étais sur le mur, près de la porte. J’ai sauté en bas, et j’ai couru.'],
+    { type: 'face', qui: 'soldat', nom: 'Le garde, payé par les ennemis', intro: 'Tu ne vas rien répéter à mes chefs ?',
+      temps: [
+        { type: 'demande', questions: [
+          ['Pourquoi étais-tu ici ?', 'On me payait. Moi, je n’avais rien contre cette ville.'],
+          ['Et la nuit du 22 ?', 'J’étais sur le mur, près de la porte. J’ai sauté en bas, et j’ai couru.']] },
+        { type: 'parle', q: 'Tu étais fatigué ?', dit: 'Moi ? J’étais en pleine forme !', aide: 'Tu as pris sa place, tout à l’heure. Combien de nuits a-t-il couru ?', choix: [
+          ['C’est vrai, tu as bonne mine.', 'Merci. Enfin… tu trouves ?'], ['Après cinq nuits sans dormir ?', 'Bon. Je tenais debout. À peine.', 1], ['Alors, fais dix pompes.', 'Avec l’armure ? Non merci.']] },
+        { type: 'montre', q: 'Qui passait devant toi, la nuit ?', dit: 'Personne. Pas un chat.', bon: 'miettes', aide: 'Au lever du jour, tu as trouvé quelque chose au pied du mur.', objets: [
+          ['clefs', 'Je ne les ai jamais touchées. Je le jure.'], ['cloche', 'Ne me parle plus de cloches. J’en rêve encore.'], ['miettes', 'Des miettes ? C’est… un oiseau. Voilà. Un oiseau.']] },
+        { type: 'silence', regle: 'N’insiste pas. Pose ton doigt, fixe-le, et ne dis plus un mot. Toute la famille.', bouton: 'Pose ton doigt et tais-toi', lache: 'Ah. Tu vois ? Je n’ai rien à dire.',
+          lignes: ['Quoi ?', 'C’était un oiseau, je te dis.', 'Un gros oiseau.', 'Arrête de me regarder comme ça…', 'Bon ! D’accord ! D’ACCORD !'] },
       ],
-      preuves: [
-        ['Les clefs', 'Leur chef les gardait sur lui, jour et nuit.'],
-        ['Les fausses alertes', 'Pendant cinq nuits, les gardes ont couru sans dormir.'],
-        ['L’ombre', 'Le 22, elle courait vers la porte, des clefs à la main.'],
-        ['Les miettes de pain', 'Le garde n’avait plus rien à manger. Pourtant, il y en avait au pied de son mur.'],
-      ],
-      bon: [[1, 1], [2, 3]], touche: 'Touché ! Il se frotte les yeux. Mais il ment encore une fois.', faux: 'Il secoue la tête. Ta preuve ne contredit pas cette phrase. Essaie encore.',
-      aides: ['Ce qu’il raconte sur le 22 est vrai. On l’a vu sauter.', 'Tu as pris sa place cette nuit. Comment te sentais-tu ? Et qu’as-tu trouvé le matin ?', 'Il était épuisé : les fausses alertes le prouvent. Et quelqu’un passait : il a laissé des miettes de pain.'],
       aveu: ['Une femme passait, avec un panier. Elle me donnait du pain, et moi, je me taisais.', 'Le 22 aussi, je l’ai vue. Elle partait vers le bout de la ville. Juste après, j’ai entendu courir vers la porte.'],
       guetteur: ['La femme d’un côté, l’ombre de l’autre. Ce n’était donc pas la même personne.'] },
 
@@ -388,22 +382,20 @@ export const LIEUX = [{
       aides: ['Avance de deux cases quand tu peux. Avec une seule, tu fais du sur-place.', 'Je t’éclaire la prochaine case.'],
       bravo: 'Trop tard ! La porte est déjà ouverte. Personne n’a pu aider les cavaliers.' },
 
-    { type: 'face', qui: 'domestique', nom: 'Le domestique de La Vigne', intro: 'Je travaille pour La Vigne. Il m’envoie regarder la mer.', mensonges: 'Attention, il ment deux fois.',
-      questions: [
-        ['Les bateaux arrivent quand ?', 'Demain. Le vent est très bon.'],
-        ['Tu fais quoi ici ?', 'Je sers La Vigne. Je fais ce qu’on me dit.'],
-        ['D’où vient cette chaîne en or ?', 'C’est ma récompense. J’ai sauvé la ville, figure-toi.'],
-        ['Et la nuit du 22 ?', 'J’étais avec mon maître. On se cachait dans le foin.'],
+    { type: 'face', qui: 'domestique', nom: 'Le domestique de La Vigne', intro: 'Je travaille pour La Vigne. Il m’envoie regarder la mer.',
+      temps: [
+        { type: 'demande', questions: [
+          ['Et la nuit du 22 ?', 'J’étais avec mon maître. On se cachait dans le foin.'],
+          ['Il paraît que tu as sauvé la ville ?', 'Parfaitement ! Et on m’a bien récompensé.']] },
+        { type: 'parle', q: 'Les bateaux arrivent quand ?', dit: 'Demain. Le vent est très bon.', aide: 'Tu viens de tenir la barre. Il soufflait comment, ce vent ?', choix: [
+          ['Super, j’attends avec toi.', 'C’est ça. Assieds-toi. Ça peut être long.'], ['Tu vois déjà des voiles ?', 'Là-bas ! Ah non. C’est une mouette.'], ['Le vent les repousse.', 'Bon. Ils ne viendront pas. Mais j’ai quand même sauvé la ville !', 1]] },
+        { type: 'detail', q: 'Montre-moi ta récompense.', dit: 'Ma récompense ? Heu… je l’ai laissée chez moi.', regle: 'Il la cache sur lui. Promène ta lanterne, et touche ce qui brille.', ou: [.385, .62], moi: 'Et ça, à ton cou ?', aide: 'Il a remonté son col. Regarde de plus près.',
+          zones: [[0, .5, .16, 1, 'Ça, c’est ma lanterne.'], [.16, 0, .75, .24, 'Mes cheveux ? Il y a encore du foin dedans.'], [.35, .24, .72, .53, 'Quoi ? J’ai quelque chose sur le nez ?'], [.16, .56, 1, 1, 'Ma veste ? Elle est vieille. Rien à voir.'], [0, 0, 1, 1, 'C’est un mur. Tu interroges les murs ?']],
+          pris: 'Cette chaîne en or ? C’est… un cadeau.' },
+        { type: 'parle', aide: 'Je t’ai déjà parlé d’une grosse chaîne d’or. Qui la portait, sur le mur ?', choix: [
+          ['Un cadeau de qui ?', 'Heu… du roi. En personne.'], ['Elle est à La Vigne.', '', 1], ['Elle te va bien.', 'N’est-ce pas ?']] },
       ],
-      preuves: [
-        ['Le mur', 'Personne n’est passé par-dessus. On a ouvert de l’intérieur.'],
-        ['Le vent', 'Il repoussait les bateaux, loin de la ville.'],
-        ['La chaîne', 'Le guetteur l’a vue briller sur La Vigne.'],
-        ['Les miettes de pain', 'Une femme passait la nuit, avec un panier.'],
-      ],
-      bon: [[0, 1], [2, 2]], touche: 'Touché ! Il baisse les yeux. Mais il ment encore une fois.', faux: 'Il hausse les épaules. Ta preuve ne contredit pas cette phrase. Essaie encore.',
-      aides: ['Ce qu’il dit du 22 n’est pas glorieux. C’est rare d’inventer ça.', 'Tu viens de tenir la barre. Et cette chaîne, qui la portait ?', 'Le vent était contraire : aucun bateau ne pouvait arriver. Et la chaîne est à La Vigne : le guetteur l’a vue sur lui.'],
-      aveu: ['La chaîne est à mon maître. Je la gardais pour racheter ma vie, si on m’attrapait.', 'Et on m’a attrapé. On m’a jugé, puis condamné. On ne fait pas ça à un héros.'],
+      aveu: ['Oui, elle est à mon maître. Je la gardais pour racheter ma vie, si on m’attrapait.', 'Et on m’a attrapé. On m’a jugé, puis condamné. On ne fait pas ça à un héros.'],
       guetteur: ['Le foin, par contre, c’est vrai. On y a trouvé La Vigne.'] },
 
     { type: 'coche', geste: 3, trois: 1, question: 'Qui peux-tu écarter ?', consigne: 'Le 22, deux d’entre eux se cachaient. Touche-les, puis valide.',
@@ -443,21 +435,19 @@ export const LIEUX = [{
       aides: ['Dès qu’il bouge, lève le doigt. N’attends pas qu’il ouvre l’œil.', 'Tes doigts vont plus vite, maintenant.'],
       bravo: 'Tu as les clefs… et il ouvre les yeux ! Le héros l’a assommé d’un coup. Puis il a couru vers la porte.' },
 
-    { type: 'face', qui: 'servante', nom: 'La servante de Le Bris', intro: 'Attends, je pose mon panier. Voilà. Demande.', mensonges: 'Attention, elle ment deux fois. Une même preuve peut servir deux fois.', ment: 'Elle ment !',
-      questions: [
-        ['Tu habitais où ?', 'Ici, chez Le Bris. Le chef des cavaliers dormait dans la chambre du haut.'],
-        ['Tu sortais la nuit ?', 'Jamais. J’avais bien trop peur.'],
-        ['Que faisait ton maître, le 22 ?', 'Il dormait. Je l’ai vu dans son lit.'],
-        ['Qui a pris les clefs ?', 'Je ne sais pas. On a retrouvé leur chef par terre, assommé.'],
+    { type: 'face', qui: 'servante', nom: 'La servante de Le Bris', intro: 'Attends, je pose mon panier. Voilà. Demande.',
+      temps: [
+        { type: 'demande', questions: [
+          ['Tu habitais où ?', 'Ici, chez Le Bris. Le chef des cavaliers dormait dans la chambre du haut.'],
+          ['Qui a pris les clefs ?', 'Je ne sais pas. On a retrouvé leur chef par terre, assommé.']] },
+        { type: 'versions', q: 'Que faisait ton maître, le 22 ?', dit: 'Il dormait. Demande-lui, il te dira pareil.', regle: 'Il te l’a déjà raconté. Compare. Touche la ligne qui ne colle pas.', qui: [['marchand', 'Le Bris'], ['servante', 'La servante']], bon: 2,
+          lignes: [['J’étais dans mon lit.', 'Il était couché.', 'Couché, dans son lit. C’est bien ce qu’il t’a dit, non ?'], ['J’avais soufflé ma bougie.', 'Sa chambre était toute noire.', 'Sans bougie, il fait noir. Où est le problème ?'], ['Les cris m’ont réveillé.', 'Je l’ai secoué pour le réveiller.']],
+          moi: 'Lui, il dit que ce sont les cris !', pris: 'Ah… Je me suis trompée. En tout cas, je n’ai pas quitté la maison.', aide: 'Regarde comment il s’est réveillé.' },
+        { type: 'montre', bon: 'panier', aide: 'Le garde t’a parlé d’une femme. Que portait-elle ?', objets: [
+          ['foin', 'Du foin ? Ce n’est pas moi qui me cachais là-dedans.'], ['panier', 'Mon panier ? Je… je l’emporte partout.'], ['clefs', 'Je ne les ai jamais eues. C’est vrai, ça.']] },
+        { type: 'parle', aide: 'Elle a peur qu’on la punisse. Pourtant, elle n’a rien fait de mal.', choix: [
+          ['Tu volais les cavaliers ?', 'Moi, une voleuse ? Va-t’en !'], ['Le garde m’a parlé du pain. Bravo.', '', 1], ['Dis la vérité, ou j’appelle le garde !', 'Appelle-le. Je n’ai pas peur de lui.']] },
       ],
-      preuves: [
-        ['Le garde', 'La nuit du 22, il a vu une femme au panier. Elle partait vers le bout de la ville.'],
-        ['Le foin', 'La Vigne et son domestique s’y cachaient.'],
-        ['Les trois nœuds', 'Les clefs étaient attachées au bras du chef.'],
-        ['Le mur', 'Personne n’est passé par-dessus. On a ouvert de l’intérieur.'],
-      ],
-      bon: [[1, 0], [2, 0]], touche: 'Touché ! Elle regarde son panier. Mais elle ment encore une fois.', faux: 'Elle te regarde droit dans les yeux. Ta preuve ne contredit pas cette phrase. Essaie encore.',
-      aides: ['On t’a déjà parlé d’elle, sans dire son nom. Relis sa première phrase.', 'Son panier. Qui t’a parlé d’un panier ? Et où était-elle, le 22 ?', 'Le garde l’a vue passer, la nuit : elle sortait. Et le 22, elle était loin de la maison : elle n’a pas pu voir son maître dormir.'],
       aveu: ['C’est moi qui sortais, la nuit. Je portais du pain aux gens enfermés. Mon maître se taisait pour me protéger.', 'Le 22, j’étais dehors. Alors non, je ne l’ai pas vu dormir.'],
       guetteur: ['Voilà donc qui il protégeait.'] },
 
@@ -537,5 +527,5 @@ export const SOURCES = {
     'Le capitaine était absent le jour de l’attaque. (Jean Moreau)', 'D’après le guide de la Ville-Close, aucun gouverneur n’a habité la maison du Gouverneur, et son étage en bois date du 17e siècle.',
     'Le 17 janvier 1576, des cavaliers ont pris la ville par ruse. Le portier a été tué en ramassant des lettres. (Jean Moreau)',
     'La porte a été rouverte le 22 janvier. (Jean Moreau)', 'Une trentaine de cavaliers, et un chef, Kermassonnet, qui gardait les clefs. (Jean Moreau)', 'Un poste de guet se trouvait à la place du beffroi. (Guide de la Ville-Close)', 'Le cadran solaire date de 1853. (Ouest-France)', 'Le blason royal a été posé en 1819 et martelé en 1830. (Guide de la Ville-Close, office de tourisme)'],
-  invente: ['Les aveux de Le Bris, et la raison de son mensonge.', 'L’endroit de la maison du marchand, et tout ce que raconte la servante.', 'La course en pleine nuit. D’après Jean Moreau, les cavaliers veillaient la nuit et dormaient le jour : la porte a sans doute été rouverte de jour.', 'Ce que raconte le domestique, et sa cachette dans le foin avec son maître.', 'La carte du bateau et ses rochers.', 'Le pain, les miettes et la femme au panier.', 'Ce que raconte le soldat.', 'Le code des cloches.', 'Ce que raconte La Vigne. Lui a vraiment existé.', 'Le guetteur et ce qu’il dit.', 'Tout ce que raconte le capitaine, et ses dix soldats.', 'Les trois voisins, et la porte qui s’ouvrait la nuit.', 'L’endroit où habitait le marchand, et ce qu’il raconte.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
+  invente: ['Tous les interrogatoires. Personne n’a écrit ce que ces gens ont répondu.', 'Les aveux de Le Bris, et la raison de son mensonge.', 'L’endroit de la maison du marchand, et tout ce que raconte la servante.', 'La course en pleine nuit. D’après Jean Moreau, les cavaliers veillaient la nuit et dormaient le jour : la porte a sans doute été rouverte de jour.', 'Ce que raconte le domestique, et sa cachette dans le foin avec son maître.', 'La carte du bateau et ses rochers.', 'Le pain, les miettes et la femme au panier.', 'Ce que raconte le soldat.', 'Le code des cloches.', 'Ce que raconte La Vigne. Lui a vraiment existé.', 'Le guetteur et ce qu’il dit.', 'Tout ce que raconte le capitaine, et ses dix soldats.', 'Les trois voisins, et la porte qui s’ouvrait la nuit.', 'L’endroit où habitait le marchand, et ce qu’il raconte.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
 };
