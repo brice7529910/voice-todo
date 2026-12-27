@@ -1,4 +1,4 @@
-// Version 2, huit premiers lieux, joué au clic. node tests/v2.js [dossier de captures]
+// Version 2, neuf premiers lieux, joué au clic. node tests/v2.js [dossier de captures]
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert');
 const W = path.join(__dirname, '../www-v2'), cap = process.argv[2];
@@ -100,7 +100,15 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   assert.match(await texte(), /trop tard/); assert.match(await p.locator('.journal b').innerText(), /2[34] janvier/); await vu(); await clic('Continuer');
   for (const i of [0, 1, 2, 3]) await p.locator(`[data-a="demande:${i}"]`).click(); await clic('Il ment !'); await paire(3, 0); assert.match(await texte(), /ne contredit pas/); await paire(0, 1); await paire(2, 2); assert.match(await texte(), /racheter ma vie/); await clic('Continuer');
   await coche([1]); await clic('Valider'); assert.match(await texte(), /dans le foin/); await coche([3]); await vu(); await clic('Valider'); assert.match(await texte(), /Il en reste trois/i); assert.equal(await p.locator('.ecarte').count(), 3);
-  await clic('Continuer'); assert.match(await texte(), /Personne n’est venu/i); await p.getByText('Ce qui est vrai').click(); await vu();
+  await clic('Continuer'); assert.match(await texte(), /Personne n’est venu/i); await clic('J’y vais');
+  // Neuvième lieu : le puits, les trois nœuds, puis la servante, confondue deux fois par la même preuve.
+  await clic('J’y suis'); await clic('J’ai trouvé'); await p.locator('[data-a="choix:2"]').click(); assert.match(await texte(), /de près/); await vu(); await p.locator('[data-a="choix:1"]').click(); assert.match(await texte(), /Kériolet/); await clic('Continuer'); await clic('Entrer sans bruit'); await vu();
+  const M = await p.locator('#noeuds .k').boundingBox(), lit = p.locator('.br'), etat = () => lit.getAttribute('data-e'); await p.mouse.move(M.x + 60, M.y + 30);
+  await p.mouse.down(); for (let i = 0; i < 160 && !/ouvert un œil/.test(await texte()); i++) await p.clock.runFor(80); assert.match(await texte(), /ouvert un œil/); assert.equal(await p.locator('#noeuds .ok').count(), 0); await vu(); await p.mouse.up();
+  let bas = 0; for (let i = 0; i < 900 && !(await p.getByRole('button', { name: 'Continuer' }).count()); i++) { const r = (await etat()) === 'ronfle'; if (r && !bas) { await p.mouse.down(); bas = 1; } else if (!r && bas) { await p.mouse.up(); bas = 0; } await p.clock.runFor(120); }
+  await p.mouse.up(); assert.equal(await p.locator('#noeuds .ok').count(), 3); assert.match(await texte(), /assommé/); await vu(); await clic('Continuer');
+  for (const i of [0, 1, 2, 3]) await p.locator(`[data-a="demande:${i}"]`).click(); await clic('Elle ment !'); await paire(3, 2); assert.match(await texte(), /ne contredit pas/); await paire(1, 0); assert.match(await texte(), /encore une fois/); await paire(2, 0); assert.match(await texte(), /portais du pain/); await clic('Continuer');
+  await clic('Continuer'); assert.match(await texte(), /que la porte/i); await p.getByText('Ce qui est vrai').click(); await vu();
   await p.getByRole('button', { name: 'Recommencer' }).click(); assert.match(await texte(), /Retrouve-le/i);
-  assert.deepEqual(err, []); await b.close(); srv.close(); console.log('v2 : huit lieux OK');
+  assert.deepEqual(err, []); await b.close(); srv.close(); console.log('v2 : neuf lieux OK');
 })().catch(e => { console.error(e); process.exit(1); });

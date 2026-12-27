@@ -16,6 +16,8 @@ const tuyau = f => `<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M0 0h
 
 const quai = f => `<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M0 0h120v110H0z" fill="#b9cbd6"/><path d="M0 62h120v48H0z" fill="#4f7f94"/>${f}<path d="M76 90q6-5 11 0t11 0 11 0 11 0v20H76z" fill="#4f7f94"/></svg>`;
 
+const puits = c => `<svg viewBox="0 0 120 130" aria-hidden="true"><path d="M0 0h120v130H0z" fill="#b9cbd6"/><path d="M56 6h8v10h-8z" fill="#8b8d8a"/><path d="M26 44q2-32 34-32t34 32z" fill="#6f8a4a"/><path d="M20 42h80v9H20z" fill="#8b8d8a"/><path d="M34 51h52v36H34z" fill="#5d686d"/><g fill="${c}" stroke="#5f625f" stroke-width="1.5"><path d="M25 51h11v37H25zM54 51h12v37H54zM84 51h11v37H84z"/></g><path d="M18 87h84v9H18z" fill="#a5a7a3"/><path d="M25 96h70v26H25z" fill="#949692"/><path d="M20 120h80v10H20z" fill="#7c7e7a"/></svg>`;
+
 export const CANDIDATS = { capitaine: 'Capitaine', servante: 'Servante', vigne: 'La Vigne', marchand: 'Marchand', domestique: 'Domestique', soldat: 'Soldat' };
 
 export const OUVERTURE = [
@@ -401,13 +403,66 @@ export const LIEUX = [{
       famille: 'Tout près, cherchez une petite porte dans le mur : la porte des Larrons. Seuls les voleurs condamnés passaient dessous. On disait que ça portait malheur. Qui ose ?',
       parents: ['Avec un bon vent, il fallait 24 heures entre Concarneau et La Rochelle. Un messager part le 17 au soir. Quand les secours peuvent-ils arriver, au plus tôt ?', 'Le 19 au soir : un jour pour aller, un jour pour revenir. C’est trois jours avant la fin. Le vent aussi a sauvé la ville.'] },
 
-    { type: 'fin', image: 'nuit-chenal.jpg', titre: 'Personne n’est venu',
-      guetteur: ['Le 22, Kermassonnet ne tenait plus debout. Il s’est jeté sur un lit, les clefs attachées au bras.', 'Viens dans la cour au puits. Quelqu’un vivait sous le même toit que lui.'] },
+    { type: 'passage', image: 'nuit-chenal.jpg', titre: 'Personne n’est venu',
+      guetteur: ['Le 22, Kermassonnet ne tenait plus debout. Il s’est jeté sur un lit, les clefs attachées au bras.', 'Viens dans la cour au puits. Quelqu’un vivait sous le même toit que lui.'], bouton: 'J’y vais' },
+  ],
+}, {
+  nom: 'La cour au puits',
+  etapes: [
+    { type: 'va', image: '09-va.jpg', alt: 'Un vieux puits en pierre, avec un toit rond couvert de mousse',
+      titre: 'Trouve ce puits', texte: 'Reviens vers les maisons. Il se cache dans une cour, avec de la mousse sur la tête.', bouton: 'J’y suis' },
+
+    { type: 'cherche', texte: ['Fais le tour du puits, sans grimper dessus.', 'Il est gris. Mais une partie n’a pas la même couleur.', 'Laquelle ? Et de quelle couleur ?'], bouton: 'J’ai trouvé',
+      aides: ['Regarde entre le bas et le toit.', 'Regarde les colonnes. Compare-les au reste.'], photo: '09-puits.jpg', entier: 1, legende: 'Le puits, vu de près' },
+
+    { type: 'prouve', question: 'De quelle couleur sont les colonnes ?',
+      choix: [[puits('#2f3335'), 'Noires'], [puits('#c98d76'), 'Roses'], [puits('#eceae2'), 'Blanches']],
+      bon: 1, faux: 'Non. Mets la main sur une colonne, et regarde la pierre de près.', photo: '09-puits.jpg', entier: 1, legende: 'Le puits, vu de près' },
+
+    { type: 'reponse', image: '09-puits.jpg', entier: 1, alt: 'Les colonnes roses du puits', titre: 'Un puits voyageur',
+      texte: ['Des pierres grises, roses et noires. Trois pierres pour un seul puits.', 'Il n’était pas ici en 1576. Il vient du château de Kériolet. On l’a posé là dans les années 1960.'],
+      guetteur: ['La maison du marchand, personne ne sait plus où elle était. Alors on va dire ici.', 'Trois pierres. Et il te reste trois ombres.'] },
+
+    { type: 'raconte', dessin: 'chambre', son: 'vent',
+      texte: ['Kermassonnet logeait chez Le Bris. Le 22, il est tombé sur le lit, tout habillé.', 'Il avait attaché les clefs à son bras. Impossible de les prendre sans le réveiller.', 'Impossible ? Essaie.'], bouton: 'Entrer sans bruit' },
+
+    { type: 'noeuds', question: 'Les trois nœuds', consigne: 'Maintiens le bouton quand il ronfle. Lâche dès qu’il bouge.',
+      rate: 'Il a ouvert un œil ! Lâche, et recommence ce nœud.', dit: ['Un nœud ! Il dort moins bien.', 'Encore un seul. Doucement…'], encore: 'Reste calme',
+      aides: ['Dès qu’il bouge, lève le doigt. N’attends pas qu’il ouvre l’œil.', 'Tes doigts vont plus vite, maintenant.'],
+      bravo: 'Tu as les clefs… et il ouvre les yeux ! Le héros l’a assommé d’un coup. Puis il a couru.' },
+
+    { type: 'face', qui: 'servante', nom: 'La servante de Le Bris', intro: 'Attends, je pose mon panier. Voilà. Demande.', mensonges: 'Attention, elle ment deux fois. Une même preuve peut servir deux fois.', ment: 'Elle ment !',
+      questions: [
+        ['Tu habitais où ?', 'Ici, chez Le Bris. Kermassonnet dormait dans la chambre du haut.'],
+        ['Tu sortais la nuit ?', 'Jamais. J’avais bien trop peur.'],
+        ['Que faisait ton maître, le 22 ?', 'Il dormait. Je l’ai vu dans son lit.'],
+        ['Qui a pris les clefs ?', 'Je ne sais pas. On a retrouvé Kermassonnet par terre, assommé.'],
+      ],
+      preuves: [
+        ['Le soldat', 'Une femme au panier passait la nuit. Le 22 aussi, à l’autre bout de la ville.'],
+        ['Le foin', 'La Vigne et son domestique s’y cachaient.'],
+        ['Les trois nœuds', 'Les clefs étaient attachées au bras de Kermassonnet.'],
+        ['Le mur', 'Personne n’est passé par-dessus. On a ouvert de l’intérieur.'],
+      ],
+      bon: [[1, 0], [2, 0]], touche: 'Touché ! Elle regarde son panier. Mais elle ment encore une fois.', faux: 'Elle te regarde droit dans les yeux. Ta preuve ne contredit pas cette phrase. Essaie encore.',
+      aides: ['On t’a déjà parlé d’elle, sans dire son nom. Relis sa première phrase.', 'Son panier. Qui t’a parlé d’un panier ? Et où était-elle, le 22 ?', 'Le soldat l’a vue passer, la nuit : elle sortait. Et le 22, elle était loin de la maison : elle n’a pas pu voir son maître dormir.'],
+      aveu: ['Je portais du pain aux gens enfermés. Mon maître le savait. Il me laissait la porte ouverte.', 'Le 22, j’étais dehors. Alors non, je ne l’ai pas vu dormir.'],
+      guetteur: ['Du pain. Et moi qui croyais que personne ne les aidait.'] },
+
+    { type: 'carnet', titre: 'Ce que tu sais', garde: 1, ecartes: ['capitaine', 'vigne', 'domestique'],
+      faits: [['La servante', 'Elle portait du pain, la nuit. Le 22 aussi.'], ['Le marchand', 'Il dit qu’il dormait. Personne ne l’a vu.'], ['Le soldat', 'Il a couru vers la porte.']],
+      question: 'Qui est ton héros ?', legende: 'À la porte, tu devras donner un nom. Mettez-vous d’accord.',
+      famille: 'Le puits a trois sortes de pierres. Le premier qui touche une grise, une rose et une noire a gagné.',
+      parents: ['Pourquoi un château a-t-il donné son puits à la ville ?', 'Son propriétaire voulait lui vendre le château. Il espérait que le puits donnerait envie. Raté.'] },
+
+    { type: 'fin', image: 'nuit-puits.jpg', titre: 'Il ne reste que la porte',
+      guetteur: ['L’ombre a couru jusqu’à l’entrée, les clefs à la main. Le soldat arrivait derrière.', 'Retourne là où tout a commencé. Je t’y attends.'] },
   ],
 }];
 
 export const SOURCES = {
-  vrai: ['Un messager est parti en bateau pour La Rochelle, à 24 heures de mer. Le vent était contraire, et le secours n’est jamais venu. (Jean Moreau)', 'La Vigne portait une grosse chaîne d’or. On l’a trouvé caché dans le foin. (Jean Moreau)', 'Son domestique a voulu racheter sa vie avec cette chaîne. Il a été jugé à Rennes et exécuté. (Jean Moreau)', 'La porte du Passage a été détruite à la fin du 18e siècle. (Guide de la Ville-Close)',
+  vrai: ['Kermassonnet logeait chez Le Bris. Il dormait tout habillé, les clefs attachées au bras. (Jean Moreau)', 'D’après Jean Moreau, Le Bris n’a pas assommé Kermassonnet et l’homme qui dormait avec lui : il les a tués. Le jeu adoucit ce passage.', 'Le puits vient du château de Kériolet. Il a été installé dans les années 1960. (Guide de la Ville-Close)',
+    'Un messager est parti en bateau pour La Rochelle, à 24 heures de mer. Le vent était contraire, et le secours n’est jamais venu. (Jean Moreau)', 'La Vigne portait une grosse chaîne d’or. On l’a trouvé caché dans le foin. (Jean Moreau)', 'Son domestique a voulu racheter sa vie avec cette chaîne. Il a été jugé à Rennes et exécuté. (Jean Moreau)', 'La porte du Passage a été détruite à la fin du 18e siècle. (Guide de la Ville-Close)',
     'La deuxième nuit, des échelles ont été posées entre la porte au Vin et une tour voisine. Elles étaient trop courtes. (Jean Moreau)', 'Du bois et de la paille avaient été apportés pour brûler la porte. (Jean Moreau)', 'Les murs font 8 à 10 mètres de haut. (Ville de Concarneau)', 'Au 15e siècle, on déchargeait du vin d’Aquitaine à la porte au Vin. (Guide de la Ville-Close)',
     'La poudrière date de 1835 et pouvait contenir 53 tonneaux. (Guide de la Ville-Close ; Ouest-France)', 'La nuit, les gens du dehors faisaient de fausses attaques, et un soldat a sauté du mur pour courir vers la porte. (Jean Moreau)',
     'La fontaine date de 1856. Elle était d’abord sur le quai Pénéroff. (Ville de Concarneau)', 'Son crocodile est un gavial du Gange. (Le Télégramme)', 'Des centaines de gens sont venus au secours de la ville. (Jean Moreau)',
@@ -415,5 +470,5 @@ export const SOURCES = {
     'Le capitaine était absent le jour de l’attaque. (Jean Moreau)', 'D’après le guide de la Ville-Close, aucun gouverneur n’a habité la maison du Gouverneur, et son étage en bois date du 17e siècle.',
     'Le 17 janvier 1576, des cavaliers ont pris la ville par ruse. Le portier a été tué en ramassant des lettres. (Jean Moreau)',
     'La porte a été rouverte le 22 janvier. (Jean Moreau)', 'Une trentaine de cavaliers, et un chef, Kermassonnet, qui gardait les clefs. (Jean Moreau)', 'Un poste de guet se trouvait à la place du beffroi. (Guide de la Ville-Close)', 'Le cadran solaire date de 1853. (Ouest-France)', 'Le blason royal a été posé en 1819 et martelé en 1830. (Guide de la Ville-Close, office de tourisme)'],
-  invente: ['La course en pleine nuit. D’après Jean Moreau, les cavaliers veillaient la nuit et dormaient le jour : la porte a sans doute été rouverte de jour.', 'L’endroit où le soldat montait la garde. Jean Moreau le place près de l’entrée.', 'Ce que raconte le domestique, et sa cachette dans le foin avec son maître.', 'La carte du bateau et ses rochers.', 'Le pain, les miettes et la femme au panier.', 'Ce que raconte le soldat.', 'Le code des cloches.', 'Ce que raconte La Vigne. Lui a vraiment existé.', 'Le guetteur et ce qu’il dit.', 'Tout ce que raconte le capitaine, et ses dix soldats.', 'Les trois voisins, et la porte qui s’ouvrait la nuit.', 'L’endroit où habitait le marchand, et ce qu’il raconte.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
+  invente: ['L’endroit de la maison du marchand, et tout ce que raconte la servante.', 'La course en pleine nuit. D’après Jean Moreau, les cavaliers veillaient la nuit et dormaient le jour : la porte a sans doute été rouverte de jour.', 'L’endroit où le soldat montait la garde. Jean Moreau le place près de l’entrée.', 'Ce que raconte le domestique, et sa cachette dans le foin avec son maître.', 'La carte du bateau et ses rochers.', 'Le pain, les miettes et la femme au panier.', 'Ce que raconte le soldat.', 'Le code des cloches.', 'Ce que raconte La Vigne. Lui a vraiment existé.', 'Le guetteur et ce qu’il dit.', 'Tout ce que raconte le capitaine, et ses dix soldats.', 'Les trois voisins, et la porte qui s’ouvrait la nuit.', 'L’endroit où habitait le marchand, et ce qu’il raconte.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
 };

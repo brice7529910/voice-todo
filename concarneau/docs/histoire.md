@@ -68,3 +68,9 @@ L'Inventaire du patrimoine (dossier IA29001871) a photographié deux vues depuis
 - **Heure** : « les assiégés ne pouvant reposer la nuit y employèrent le jour ». La course du 22 a donc très probablement eu lieu de jour. Le jeu l'annonce.
 - **Le soldat** était « vers la tour de la Munition », près de l'entrée, pas à la poudrière. Le jeu l'annonce aussi.
 - Porte du Passage : détruite à la fin du 18e siècle, cale du bac aménagée (guide de la Ville-Close). Porte des Larrons : murée puis rouverte vers 1990-1991.
+
+## La cour au puits (27 décembre 2026)
+- Le puits vient du château de Kériolet (guide de la Ville-Close). Il n'était pas là en 1576 : le jeu le dit.
+- Kermassonnet logeait chez Le Bris et dormait tout habillé, les clefs attachées au bras (Jean Moreau). L'endroit de la maison est inconnu : le guetteur le dit (« on va dire ici »).
+- Adouci : Le Bris a tué Kermassonnet et l'homme couché près de lui. Dans le jeu, il l'assomme.
+- Inventé : la servante, son panier et son pain.
