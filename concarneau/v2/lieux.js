@@ -14,6 +14,8 @@ const bete = f => `<svg viewBox="0 0 100 80" aria-hidden="true"><g fill="#8fb0a0
 
 const tuyau = f => `<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M0 0h120v110H0z" fill="#8fa9bd"/><path d="M58 0h62v110H58z" fill="#a99b80"/><path d="M58 30h62M58 62h62M58 94h62M88 0v30M78 30v32M100 62v32" stroke="#857962" stroke-width="2.5"/><path d="M50 0h70v12H50z" fill="#39434a"/>${f}</svg>`;
 
+const quai = f => `<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M0 0h120v110H0z" fill="#b9cbd6"/><path d="M0 62h120v48H0z" fill="#4f7f94"/>${f}<path d="M76 90q6-5 11 0t11 0 11 0 11 0v20H76z" fill="#4f7f94"/></svg>`;
+
 export const CANDIDATS = { capitaine: 'Capitaine', servante: 'Servante', vigne: 'La Vigne', marchand: 'Marchand', domestique: 'Domestique', soldat: 'Soldat' };
 
 export const OUVERTURE = [
@@ -341,18 +343,77 @@ export const LIEUX = [{
       famille: 'Avec la même astuce du pouce, combien de fois le plus grand de la famille tient-il dans la hauteur de la porte ?',
       parents: ['Une échelle a 20 barreaux, un tous les 30 centimètres. Le mur fait 9 mètres. Combien de barreaux manque-t-il ?', 'Dix. L’échelle monte à 6 mètres. Il manque 3 mètres, donc 10 barreaux. Les mesures de l’échelle sont inventées.'] },
 
-    { type: 'fin', image: 'nuit-mur.jpg', titre: 'Les cavaliers attendaient aussi',
-      guetteur: ['Ils n’étaient que trente. Alors ils guettaient la mer : du secours devait leur arriver en bateau.', 'L’un d’eux répétait : « Demain, demain. » Il savait bien que c’était faux.'] },
+    { type: 'passage', image: 'nuit-mur.jpg', titre: 'Les cavaliers attendaient aussi',
+      guetteur: ['Ils n’étaient que trente. Alors ils guettaient la mer : du secours devait leur arriver en bateau.', 'L’un d’eux répétait : « Demain, demain. » Il savait bien que c’était faux.'], bouton: 'Je vais le voir' },
+  ],
+}, {
+  nom: 'La cale',
+  etapes: [
+    { type: 'va', image: '08-va.jpg', alt: 'Un sol en pavés qui descend vers l’eau, entre deux murs',
+      titre: 'Va au bout de la ville', texte: 'Suis la rue jusqu’à l’eau. Arrête-toi en haut de la pente : les pavés glissent.', bouton: 'J’y suis' },
+
+    { type: 'cherche', texte: ['Ici, une porte fermait la ville. Elle a disparu.', 'Reste en haut. Regarde ce qu’il y a à sa place.', 'Comment descend-on jusqu’à l’eau ?'], bouton: 'J’ai trouvé',
+      aides: ['Regarde sous tes pieds, puis suis le sol des yeux jusqu’à l’eau.', 'Une charrette pourrait descendre par là. Dans un escalier, non.'], photo: '08-cale.jpg', entier: 1, legende: 'Le sol, au bout de la rue' },
+
+    { type: 'prouve', question: 'Comment descend-on ?',
+      choix: [
+        [quai('<path d="M0 30h30v14h16v14h16v14h16v14h42v24H0z" fill="#8b8272"/><path d="M0 30h30v14h16v14h16v14h16v14" fill="none" stroke="#d8cbb0" stroke-width="3"/>'), 'Un escalier'],
+        [quai('<path d="M0 30h26v80H0z" fill="#8b8272"/><path d="M26 34l62 26" stroke="#7a5a36" stroke-width="8"/><path d="M26 6l58 50" stroke="#39434a" stroke-width="3"/><path d="M20 0h10v34H20z" fill="#6f675a"/>'), 'Un pont-levis'],
+        [quai('<path d="M0 30l120 56v24H0z" fill="#8b8272"/><path d="M0 30l120 56" stroke="#d8cbb0" stroke-width="3"/><path d="M14 46l8-6M34 56l8-6M54 65l8-6M74 74l8-6M10 66l8-6M30 76l8-6M50 85l8-6M12 88l8-6M32 96l8-6" stroke="#6b6354" stroke-width="3"/>'), 'Une pente en pavés'],
+      ], bon: 2, faux: 'Non. Regarde encore le sol, jusqu’au bord de l’eau. Sans descendre.', photo: '08-cale.jpg', entier: 1, legende: 'Le sol, au bout de la rue' },
+
+    { type: 'reponse', image: '08-cale.jpg', entier: 1, alt: 'La pente en pavés, avec des algues en bas', titre: 'La porte du Passage',
+      texte: ['La porte a été détruite vers la fin du 18e siècle. On a fait cette pente pour le bac, le bateau qui traverse.', 'En 1576, c’était la sortie des cavaliers vers la mer. La seule encore possible, et seulement la nuit.'],
+      guetteur: ['La Vigne marchait souvent sur les murs. Je voyais briller sa grosse chaîne d’or.', 'Il guettait un bateau.'] },
+
+    { type: 'raconte', dessin: 'large', son: 'vent',
+      texte: ['Les cavaliers avaient envoyé un messager à La Rochelle, pour demander du secours.', 'Avec un bon vent, c’est un jour de mer.', 'Mais cette semaine-là, le vent soufflait contre eux.'], bouton: 'Prendre la barre' },
+
+    { type: 'bateau', question: 'Contre le vent', consigne: 'Mène le secours jusqu’à la ville. Touche un point pour avancer. Après chaque coup, le vent te repousse d’une case vers le bas.',
+      choc: 'Le vent t’a jeté sur un rocher ! Tu repars d’où tu étais.', dit: ['Tu vois ? Tu avances, il te repousse.', 'Regarde où tu vas finir, pas où tu vas.'], encore: 'Montre-moi le chemin',
+      aides: ['Avance de deux cases quand tu peux. Avec une seule, tu fais du sur-place.', 'Je t’éclaire la prochaine case.'],
+      bravo: 'Tu y es, mais trop tard ! Le 22 janvier, la porte était déjà ouverte.' },
+
+    { type: 'face', qui: 'domestique', nom: 'Le domestique de La Vigne', intro: 'Mon maître m’envoie regarder la mer. Il n’y a rien à voir.', mensonges: 'Attention, il ment deux fois.',
+      questions: [
+        ['Les bateaux arrivent quand ?', 'Demain. Le vent est très bon.'],
+        ['Tu fais quoi ici ?', 'Je sers La Vigne. Je fais ce qu’on me dit.'],
+        ['D’où vient cette chaîne en or ?', 'C’est ma récompense. J’ai sauvé la ville, figure-toi.'],
+        ['Et la nuit du 22 ?', 'J’étais avec mon maître. Dans le foin. On s’y cachait.'],
+      ],
+      preuves: [
+        ['Le mur', 'Personne n’est passé par-dessus. On a ouvert de l’intérieur.'],
+        ['Le vent', 'Il repoussait les bateaux, loin de la ville.'],
+        ['La chaîne', 'Le guetteur l’a vue briller sur La Vigne.'],
+        ['Les miettes de pain', 'Une femme passait la nuit, avec un panier.'],
+      ],
+      bon: [[0, 1], [2, 2]], touche: 'Touché ! Il baisse les yeux. Mais il ment encore une fois.', faux: 'Il hausse les épaules. Ta preuve ne contredit pas cette phrase. Essaie encore.',
+      aides: ['Ce qu’il dit du 22 n’est pas glorieux. C’est rare d’inventer ça.', 'Tu viens de tenir la barre. Et cette chaîne, qui la portait ?', 'Le vent était contraire : aucun bateau ne pouvait arriver. Et la chaîne est à La Vigne : le guetteur l’a vue sur lui.'],
+      aveu: ['La chaîne est à mon maître. Je la gardais pour racheter ma vie, si on m’attrapait.', 'On m’a attrapé. On m’a jugé, puis condamné. Un sauveur, on ne le juge pas.'],
+      guetteur: ['Le foin, c’est vrai. On a trouvé La Vigne caché dedans.'] },
+
+    { type: 'coche', geste: 3, trois: 1, question: 'Qui peux-tu écarter ?', consigne: 'Le 22, deux d’entre eux se cachaient. Touche-les, puis valide.',
+      choix: Object.entries(CANDIDATS).filter(([c]) => c !== 'capitaine').map(([c, n]) => [`<img src="images/portraits/${c}.jpg" alt="">`, n]), bon: [1, 3], faux: 'Pas encore. Qui était dans le foin, cette nuit-là ?' },
+
+    { type: 'carnet', titre: 'Ce que tu sais', garde: 1, ecartes: ['capitaine', 'vigne', 'domestique'],
+      faits: [['La Vigne', 'Il se disait à son poste. Il se cachait dans le foin.'], ['Le domestique', 'Il se cachait avec lui. Sa chaîne n’était pas une récompense.']],
+      question: 'Il en reste trois', legende: 'La servante, le marchand, le soldat. Une seule ombre courait avec les clefs.',
+      famille: 'Tout près, cherchez une petite porte dans le mur : la porte des Larrons. Seuls les voleurs condamnés passaient dessous. On disait que ça portait malheur. Qui ose ?',
+      parents: ['Avec un bon vent, il fallait 24 heures entre Concarneau et La Rochelle. Un messager part le 17 au soir. Quand les secours peuvent-ils arriver, au plus tôt ?', 'Le 19 au soir : un jour pour aller, un jour pour revenir. C’est trois jours avant la fin. Le vent aussi a sauvé la ville.'] },
+
+    { type: 'fin', image: 'nuit-chenal.jpg', titre: 'Personne n’est venu',
+      guetteur: ['Le 22, Kermassonnet ne tenait plus debout. Il s’est jeté sur un lit, les clefs attachées au bras.', 'Viens dans la cour au puits. Quelqu’un vivait sous le même toit que lui.'] },
   ],
 }];
 
 export const SOURCES = {
-  vrai: ['La deuxième nuit, des échelles ont été posées entre la porte au Vin et une tour voisine. Elles étaient trop courtes. (Jean Moreau)', 'Du bois et de la paille avaient été apportés pour brûler la porte. (Jean Moreau)', 'Les murs font 8 à 10 mètres de haut. (Ville de Concarneau)', 'Au 15e siècle, on déchargeait du vin d’Aquitaine à la porte au Vin. (Guide de la Ville-Close)',
+  vrai: ['Un messager est parti en bateau pour La Rochelle, à 24 heures de mer. Le vent était contraire, et le secours n’est jamais venu. (Jean Moreau)', 'La Vigne portait une grosse chaîne d’or. On l’a trouvé caché dans le foin. (Jean Moreau)', 'Son domestique a voulu racheter sa vie avec cette chaîne. Il a été jugé à Rennes et exécuté. (Jean Moreau)', 'La porte du Passage a été détruite à la fin du 18e siècle. (Guide de la Ville-Close)',
+    'La deuxième nuit, des échelles ont été posées entre la porte au Vin et une tour voisine. Elles étaient trop courtes. (Jean Moreau)', 'Du bois et de la paille avaient été apportés pour brûler la porte. (Jean Moreau)', 'Les murs font 8 à 10 mètres de haut. (Ville de Concarneau)', 'Au 15e siècle, on déchargeait du vin d’Aquitaine à la porte au Vin. (Guide de la Ville-Close)',
     'La poudrière date de 1835 et pouvait contenir 53 tonneaux. (Guide de la Ville-Close ; Ouest-France)', 'La nuit, les gens du dehors faisaient de fausses attaques, et un soldat a sauté du mur pour courir vers la porte. (Jean Moreau)',
     'La fontaine date de 1856. Elle était d’abord sur le quai Pénéroff. (Ville de Concarneau)', 'Son crocodile est un gavial du Gange. (Le Télégramme)', 'Des centaines de gens sont venus au secours de la ville. (Jean Moreau)',
     'La façade de la chapelle de l’hôpital date du 16e siècle, et sa statue de saint Guénolé de 1954. (Diocèse de Quimper)', 'Les habitants étaient enfermés, sauf ceux qui logeaient des cavaliers. Le marchand Le Bris en logeait. (Jean Moreau)', 'Les marins séchaient leurs filets dans les greniers. (Guide de la Ville-Close)',
     'Le capitaine était absent le jour de l’attaque. (Jean Moreau)', 'D’après le guide de la Ville-Close, aucun gouverneur n’a habité la maison du Gouverneur, et son étage en bois date du 17e siècle.',
     'Le 17 janvier 1576, des cavaliers ont pris la ville par ruse. Le portier a été tué en ramassant des lettres. (Jean Moreau)',
     'La porte a été rouverte le 22 janvier. (Jean Moreau)', 'Une trentaine de cavaliers, et un chef, Kermassonnet, qui gardait les clefs. (Jean Moreau)', 'Un poste de guet se trouvait à la place du beffroi. (Guide de la Ville-Close)', 'Le cadran solaire date de 1853. (Ouest-France)', 'Le blason royal a été posé en 1819 et martelé en 1830. (Guide de la Ville-Close, office de tourisme)'],
-  invente: ['L’heure de la course. Jean Moreau dit seulement que les chefs dormaient, après une nuit sans sommeil. C’était peut-être en plein jour.', 'Le pain, les miettes et la femme au panier.', 'Ce que raconte le soldat.', 'Le code des cloches.', 'Ce que raconte La Vigne. Lui a vraiment existé.', 'Le guetteur et ce qu’il dit.', 'Tout ce que raconte le capitaine, et ses dix soldats.', 'Les trois voisins, et la porte qui s’ouvrait la nuit.', 'L’endroit où habitait le marchand, et ce qu’il raconte.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
+  invente: ['La course en pleine nuit. D’après Jean Moreau, les cavaliers veillaient la nuit et dormaient le jour : la porte a sans doute été rouverte de jour.', 'L’endroit où le soldat montait la garde. Jean Moreau le place près de l’entrée.', 'Ce que raconte le domestique, et sa cachette dans le foin avec son maître.', 'La carte du bateau et ses rochers.', 'Le pain, les miettes et la femme au panier.', 'Ce que raconte le soldat.', 'Le code des cloches.', 'Ce que raconte La Vigne. Lui a vraiment existé.', 'Le guetteur et ce qu’il dit.', 'Tout ce que raconte le capitaine, et ses dix soldats.', 'Les trois voisins, et la porte qui s’ouvrait la nuit.', 'L’endroit où habitait le marchand, et ce qu’il raconte.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
 };

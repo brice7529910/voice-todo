@@ -61,3 +61,10 @@ L'Inventaire du patrimoine (dossier IA29001871) a photographié deux vues depuis
 - Deuxième nuit après la prise : échelles posées « entre la Porte au Vin et la tour de la Munition », trop courtes. Bois et paille apportés contre la porte pour y mettre le feu. Source : Jean Moreau, texte sur infobretagne.com/ligue-concarneau.htm.
 - Murs : 8 à 10 m de haut, 2,50 à 3 m d'épaisseur (rapport AVAP de la Ville de Concarneau). Vin d'Aquitaine débarqué ici au 15e siècle (guide de la Ville-Close).
 - **Heure du 22 janvier** : Moreau dit que Kermassonnet et un autre dormaient « parce qu'ils avaient veillé toute la nuit », et que Le Bris rentrait chez lui. La course a donc pu avoir lieu de jour. Le jeu la place la nuit et l'annonce dans « inventé ».
+
+## La cale et les bateaux (vérifié le 27 décembre 2026, récit complet de Jean Moreau)
+- Un bateau est parti pour La Rochelle (24 h de mer). Vent contraire ; il est arrivé, mais le secours a été annulé à la nouvelle de la reprise.
+- La Vigne portait une grosse chaîne d'or, trois tours. Trouvé caché dans le foin et tué. Son domestique a voulu racheter sa vie avec la chaîne ; jugé à Rennes, exécuté six ou sept mois après.
+- **Heure** : « les assiégés ne pouvant reposer la nuit y employèrent le jour ». La course du 22 a donc très probablement eu lieu de jour. Le jeu l'annonce.
+- **Le soldat** était « vers la tour de la Munition », près de l'entrée, pas à la poudrière. Le jeu l'annonce aussi.
+- Porte du Passage : détruite à la fin du 18e siècle, cale du bac aménagée (guide de la Ville-Close). Porte des Larrons : murée puis rouverte vers 1990-1991.

@@ -1,4 +1,4 @@
-// Version 2, sept premiers lieux, joué au clic. node tests/v2.js [dossier de captures]
+// Version 2, huit premiers lieux, joué au clic. node tests/v2.js [dossier de captures]
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert');
 const W = path.join(__dirname, '../www-v2'), cap = process.argv[2];
@@ -14,7 +14,7 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   // Le nom d'une étape est aussi une classe CSS : aucun autre élément ne doit la reprendre (sauf « cherche », voulue).
   const types = [...fs.readFileSync(path.join(W, 'jeu.js'), 'utf8').match(/const GESTE = \{([^}]*)\}/)[1].matchAll(/(\w+):/g)].map(m => m[1]); assert.ok(types.length > 12);
   const css = fs.readFileSync(path.join(W, 'style.css'), 'utf8'); assert.deepEqual(types.filter(t => t !== 'cherche' && new RegExp('\\.' + t + '(?![\\w-])').test(css)), []);
-  let n = 0; const vu = async () => { await p.waitForTimeout(80); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'déborde'); if (cap) await p.screenshot({ path: path.join(cap, String(++n).padStart(2, '0') + '.png'), fullPage: true }); };
+  let n = 0; const vu = async () => { await p.waitForTimeout(80); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'déborde'); if (cap) await p.screenshot({ path: path.join(cap, String(++n).padStart(3, '0') + '.png'), fullPage: true }); };
   const clic = async t => { await vu(); await p.getByRole('button', { name: t, exact: true }).click(); }, texte = () => p.locator('#app').innerText();
   await clic('Retrouve-le'); for (let i = 0; i < 3; i++) await clic('Continuer');
   await clic('Je t’aide'); await clic('J’y suis');
@@ -87,7 +87,20 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   for (const [n, l] of jl.l.entries()) { if (n % 2) { await TL(l[0]).click(); await TL(l.at(-1)).click(); } else { const x = await TL(l[0]).boundingBox(), y = await TL(l.at(-1)).boundingBox(); await p.mouse.move(x.x + 20, x.y + 20); await p.mouse.down(); await p.mouse.move(y.x + 20, y.y + 20, { steps: 4 }); await p.mouse.up(); } assert.equal(await p.locator('.mots .ok').count(), n + 1); if (n === 2) { await p.clock.runFor(61000); await p.locator('[data-a=aide]').click(); await p.clock.runFor(61000); await p.locator('[data-a=aide]').click(); assert.equal(await p.locator('.montre').count(), 2); await vu(); } }
   assert.equal((await p.locator('.tableau .reste').allInnerTexts()).join(''), 'DEDANS'); assert.match(await texte(), /ouverte de l’intérieur/); await vu(); await clic('Continuer');
   await p.getByRole('button', { name: 'Soldat' }).click(); assert.match(await texte(), /Un seul t’a dit/); await vu(); await p.getByRole('button', { name: 'Capitaine' }).click(); assert.match(await texte(), /Il en reste cinq/i); assert.equal(await p.locator('.ecarte').count(), 1);
-  await clic('Continuer'); assert.match(await texte(), /attendaient aussi/i); await p.getByText('Ce qui est vrai').click(); await vu();
+  await clic('Continuer'); assert.match(await texte(), /attendaient aussi/i); await clic('Je vais le voir');
+  // Huitième lieu : la pente, le bateau contre le vent, le domestique, puis deux candidats écartés.
+  await clic('J’y suis'); await clic('J’ai trouvé'); await p.locator('[data-a="choix:0"]').click(); assert.match(await texte(), /Sans descendre/); await vu(); await p.locator('[data-a="choix:2"]').click(); assert.match(await texte(), /porte du Passage/i); await clic('Continuer'); await clic('Prendre la barre');
+  // Les trois cartes : neuf coups au plus court, donc après le 22 janvier, et jamais d'impasse.
+  const mer = await p.evaluate(async () => { const m = await import('./bateau.js'); const ok = m.CARTES.length === 3 && m.CARTES.every(c => { const d = c.indexOf('D'), P = c.indexOf('P'), vu = new Set([d]), f = [d]; while (f.length) for (const x of m.coups(c, f.shift())) if (!x.choc && !vu.has(x.j)) { vu.add(x.j); if (x.j !== P) f.push(x.j); } return m.chemin(c, d).length === 9 && [...vu].every(a => a === P || m.chemin(c, a)); });
+    const r = [...document.querySelectorAll('.mer [data-i]')].map((b, i) => (/rocher/.test(b.getAttribute('aria-label')) ? 'r' : /la ville/.test(b.getAttribute('aria-label')) ? 'P' : '.')).join(''), c = m.CARTES.find(x => [...x].every((l, i) => (l === '#') === (r[i] === 'r') && (l === 'P') === (r[i] === 'P')));
+    // Parcours de test : on va jusqu'à un point d'où le vent jette sur un rocher.
+    let a = c.indexOf('D'); const route = [a]; for (const i of m.chemin(c, a)) { const s = m.coups(c, a).find(x => x.i === i); a = s.j; route.push(a); } const k = route.findIndex(x => m.coups(c, x).some(y => y.choc)); return { ok, chemin: m.chemin(c, c.indexOf('D')), k, choc: k < 0 ? -1 : m.coups(c, route[k]).find(y => y.choc).i }; });
+  assert.ok(mer.ok); assert.ok(mer.k >= 0); const vogue = async i => { await p.locator(`.mer [data-i="${i}"]`).click(); await p.clock.runFor(900); await p.waitForTimeout(20); };
+  for (const [n, i] of mer.chemin.entries()) { if (n === mer.k) { await vogue(mer.choc); assert.match(await texte(), /jeté sur un rocher/); await vu(); } if (n === 5) { await p.clock.runFor(61000); await p.locator('[data-a=aide]').click(); await p.clock.runFor(61000); await p.locator('[data-a=aide]').click(); assert.equal(await p.locator('.mer .montre').getAttribute('data-i'), String(i)); await vu(); } await vogue(i); }
+  assert.match(await texte(), /trop tard/); assert.match(await p.locator('.journal b').innerText(), /2[34] janvier/); await vu(); await clic('Continuer');
+  for (const i of [0, 1, 2, 3]) await p.locator(`[data-a="demande:${i}"]`).click(); await clic('Il ment !'); await paire(3, 0); assert.match(await texte(), /ne contredit pas/); await paire(0, 1); await paire(2, 2); assert.match(await texte(), /racheter ma vie/); await clic('Continuer');
+  await coche([1]); await clic('Valider'); assert.match(await texte(), /dans le foin/); await coche([3]); await vu(); await clic('Valider'); assert.match(await texte(), /Il en reste trois/i); assert.equal(await p.locator('.ecarte').count(), 3);
+  await clic('Continuer'); assert.match(await texte(), /Personne n’est venu/i); await p.getByText('Ce qui est vrai').click(); await vu();
   await p.getByRole('button', { name: 'Recommencer' }).click(); assert.match(await texte(), /Retrouve-le/i);
-  assert.deepEqual(err, []); await b.close(); srv.close(); console.log('v2 : sept lieux OK');
+  assert.deepEqual(err, []); await b.close(); srv.close(); console.log('v2 : huit lieux OK');
 })().catch(e => { console.error(e); process.exit(1); });
