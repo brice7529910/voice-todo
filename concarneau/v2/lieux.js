@@ -70,9 +70,9 @@ export const LIEUX = [{
     { type: 'raconte', dessin: 'clefs', son: 'vent',
       texte: ['Une trentaine de cavaliers tenaient la ville. Personne ne pouvait plus sortir.', 'Leur chef s’appelait Kermassonnet. Il gardait les clefs sur lui, jour et nuit.', 'Et pourtant, la nuit du 22 janvier, quelqu’un les a prises.'], bouton: 'Prendre la lanterne' },
 
-    { type: 'lanterne', question: 'Retrouve l’ombre', consigne: 'Glisse ton doigt pour éclairer la ville. Touche l’ombre quand tu la vois.',
+    { type: 'lanterne', question: 'Retrouve l’ombre', consigne: 'Éclaire la ville avec ton doigt. Touche l’ombre. Mais ne réveille pas les gardes !', reveil: 'Le garde s’est réveillé ! L’ombre s’est cachée. Éloigne vite la lumière.',
       dit: ['Là ! Entre les maisons.', 'Il est passé sans bruit. Le garde dormait.', 'Des clefs ! Il avait des clefs à la main.', 'La porte. Il l’a ouverte.'],
-      aides: ['Cherche dans les rues, pas sur les toits.', 'Je dirige la lanterne pour toi. Regarde.'] },
+      aides: ['Elle va et vient dans une rue. Attends-la. Si la lumière devient rouge, un garde est tout près.', 'Je dirige la lanterne pour toi. Regarde.'] },
 
     { type: 'carnet', titre: 'Ce que tu sais', garde: 1,
       faits: [['Les clefs', 'Kermassonnet les gardait sur lui, jour et nuit.'], ['L’ombre', 'Elle venait des maisons. Elle n’est pas descendue du mur.']],

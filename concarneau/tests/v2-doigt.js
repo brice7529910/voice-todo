@@ -1,0 +1,9 @@
+// Avec le vrai mouvement : l'ombre bouge et se touche quand même, au doigt.
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+(async () => { const W = path.join(__dirname, '../www-v2'), T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html' };
+ const srv = http.createServer((q, r) => { const f = path.join(W, q.url === '/' ? 'index.html' : q.url); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.setHeader('Content-Type', T[path.extname(f)] || ''); r.end(fs.readFileSync(f)); }).listen(0);
+ const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true }), err = []; p.on('pageerror', e => err.push(e.message));
+ await p.addInitScript(() => localStorage.setItem('kertizi-concarneau-v2', JSON.stringify({ ecran: 'jeu', lieu: 1, pas: 4 }))); await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForSelector('.lant'); await p.waitForTimeout(700);
+ const xs = []; for (let i = 0; i < 6; i++) { xs.push(await p.evaluate(() => document.querySelector('.lombre g').getAttribute('transform').match(/\((\S+)/)[1])); await p.waitForTimeout(300); }
+ for (let i = 0; i < 4; i++) { const [x, y] = await p.evaluate(() => { const m = document.querySelector('.lombre g').getAttribute('transform').match(/\((\S+) (\S+)\)/), r = document.querySelector('.lant').getBoundingClientRect(); return [r.left + m[1] / 390 * r.width, r.top + (m[2] - 22) / 500 * r.height]; }); await p.touchscreen.tap(x, y); await p.waitForTimeout(250); }
+ await p.waitForTimeout(1600); if (process.argv[2]) await p.screenshot({ path: process.argv[2] }); const fin = await p.locator('#dit').innerText(); if (err.length || !/ouverte/.test(fin) || new Set(xs).size < 3) { console.error(err, fin, xs); process.exit(1); } console.log('v2 : ombre mobile attrapée au doigt'); await b.close(); srv.close(); })();
