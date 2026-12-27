@@ -5,7 +5,7 @@ const feuilles = [...Array(16)].map((_, i) => { const a = i * Math.PI / 8; retur
 const blason = milieu => `<svg viewBox="0 0 120 124" aria-hidden="true"><path d="M4 4h112v116H4z" fill="#8d8674"/><path d="M4 4h112v116H4z" fill="none" stroke="#5d5849" stroke-width="4"/><g fill="#c9c0a6" stroke="#6f6856" stroke-width="1.5">${feuilles}</g><ellipse cx="60" cy="62" rx="30" ry="36" fill="#a69e88" stroke="#6f6856" stroke-width="2"/>${milieu}</svg>`;
 const lys = (x, y) => `<path d="M${x} ${y - 11}q7 8 0 17-7-9 0-17zM${x - 2} ${y + 5}q-10 2-9-7 7-1 9 7zM${x + 2} ${y + 5}q10 2 9-7-7-1-9 7zM${x - 6} ${y + 5}h12v3h-12z" fill="#3b372c"/>`;
 
-export const CANDIDATS = ['capitaine', 'servante', 'vigne', 'marchand', 'domestique', 'soldat'];
+export const CANDIDATS = { capitaine: 'Capitaine', servante: 'Servante', vigne: 'La Vigne', marchand: 'Marchand', domestique: 'Domestique', soldat: 'Soldat' };
 
 export const OUVERTURE = [
   { t: ['22 janvier 1576.', 'La nuit.'] },
@@ -45,7 +45,7 @@ export const LIEUX = [{
 
     { type: 'carnet', titre: 'Ce que tu sais',
       faits: [['17 janvier', 'La ville est tombée. Le portier est mort.'], ['22 janvier', 'Quelqu’un a rouvert la porte.']],
-      question: 'Ce n’était pas le portier. Alors, qui ?', legende: 'L’un de ces six a ouvert la porte.',
+      question: 'Ce n’était pas le portier. Alors, qui ?', legende: 'L’un de ces six a ouvert la porte. Touche une ombre pour l’éclairer.',
       famille: 'Traversez la porte sans faire un seul bruit. Le premier qu’on entend a perdu.',
       parents: ['Un nouveau roi est arrivé en 1830. Lequel venait d’être chassé ?', 'Charles X, chassé en juillet 1830. C’est pour ça qu’on a cassé les blasons de sa famille.'] },
 
@@ -57,5 +57,5 @@ export const LIEUX = [{
 export const SOURCES = {
   vrai: ['Le 17 janvier 1576, des cavaliers ont pris la ville par ruse. Le portier a été tué en ramassant des lettres. (Jean Moreau)',
     'La porte a été rouverte le 22 janvier. (Jean Moreau)', 'Le blason royal a été posé en 1819 et martelé en 1830. (Guide de la Ville-Close, office de tourisme)'],
-  invente: ['Le guetteur et ce qu’il dit.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.'],
+  invente: ['Le guetteur et ce qu’il dit.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Les six visages : personne ne sait à quoi ils ressemblaient. Images créées par IA.'],
 };

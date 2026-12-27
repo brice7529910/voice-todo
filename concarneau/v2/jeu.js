@@ -1,5 +1,4 @@
 import { OUVERTURE, LIEUX, CANDIDATS, SOURCES } from './lieux.js';
-import { PORTRAITS } from './dessins.js';
 
 const app = document.getElementById('app'), CLE = 'kertizi-concarneau-v2';
 const neuf = () => ({ ecran: 'accueil', lieu: 0, pas: 0 });
@@ -40,7 +39,7 @@ const VUES = {
     ? `<h2>${e.mot} !</h2><div class="txt">${p(e.bravo)}</div><div class="bas">${k('Continuer', 'suite')}</div>`
     : `<h2>${e.question}</h2><div class="cases${faux ? ' secoue' : ''}" role="status" aria-label="${saisie.map(i => e.cases[i]).join(' ') || 'Aucune lettre'}">${[...e.mot].map((_, i) => `<b>${e.cases[saisie[i]] || ''}</b>`).join('')}</div>${faux ? `<p class="faux">${faux}</p>` : ''}
       <div class="lettres">${[...e.cases].map((l, i) => `<button data-a="lettre:${i}" ${saisie.includes(i) ? 'disabled' : ''}>${l}</button>`).join('')}</div>${aides(e)}<div class="bas"><button class="s" data-a="efface" ${saisie.length ? '' : 'disabled'}>Effacer</button>${boutonAide(e)}</div>`}`,
-  carnet: e => `<h1>${e.titre}</h1><div class="faits">${e.faits.map(([d, t]) => `<div><b>${d}</b>${t}</div>`).join('')}</div><h2>${e.question}</h2><div class="ombres" role="img" aria-label="Six silhouettes">${CANDIDATS.map(c => PORTRAITS[c]()).join('')}</div><p>${e.legende}</p>
+  carnet: e => `<h1>${e.titre}</h1><div class="faits">${e.faits.map(([d, t]) => `<div><b>${d}</b>${t}</div>`).join('')}</div><h2>${e.question}</h2><p>${e.legende}</p><div class="ombres">${Object.entries(CANDIDATS).map(([c, n]) => `<button data-a="ombre" aria-pressed="false" aria-label="Une ombre"><img src="images/portraits/${c}.jpg" alt=""><span>${n}</span></button>`).join('')}</div>
     <details><summary>Défi en famille</summary><p>${e.famille}</p></details><details><summary>Défi pour les parents</summary><div><p>${e.parents[0]}</p><details><summary>Réponse</summary><p>${e.parents[1]}</p></details></div></details><div class="bas">${k('Lieu suivant', 'suite')}</div>`,
   fin: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}<p class="petit">Fin de l’essai. Le deuxième lieu commence ici.</p><details><summary>Ce qui est vrai, ce qui est inventé</summary><div><h3>Vrai</h3><ul>${SOURCES.vrai.map(t => `<li>${t}</li>`).join('')}</ul><h3>Inventé pour le jeu</h3><ul>${SOURCES.invente.map(t => `<li>${t}</li>`).join('')}</ul></div></details><button class="s" data-a="recommence">Recommencer</button>`,
 };
@@ -72,6 +71,7 @@ const FAIT = {
   recommence: () => { maison = 0; aller(neuf()); }, maison: () => { maison = 1; dessine(); },
   aide: e => { if (!reste(aide)) { aide++; dessine(); } },
   choix: (e, i) => { if (+i === e.bon) { vibre(60); return aller({ pas: E.pas + 1 }); } faux = e.faux; vibre([40, 60, 40]); son('erreur', .5); dessine(); },
+  ombre: (e, v, b) => { b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', b.textContent); vibre(30); },
   efface: () => { saisie.pop(); faux = ''; dessine(); },
   lettre: (e, i) => {
     saisie.push(+i); faux = '';
@@ -79,5 +79,5 @@ const FAIT = {
     dessine(); if (trouve) scrollTo(0, document.body.scrollHeight);
   },
 };
-app.addEventListener('click', ev => { const b = ev.target.closest('[data-a]'); if (!b || b.disabled) return; const [a, v] = b.dataset.a.split(':'); FAIT[a](E.ecran === 'jeu' ? LIEUX[E.lieu].etapes[E.pas] : 0, v); });
+app.addEventListener('click', ev => { const b = ev.target.closest('[data-a]'); if (!b || b.disabled) return; const [a, v] = b.dataset.a.split(':'); FAIT[a](E.ecran === 'jeu' ? LIEUX[E.lieu].etapes[E.pas] : 0, v, b); });
 debut = Date.now(); dessine(1);

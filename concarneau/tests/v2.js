@@ -22,7 +22,7 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   const tape = async m => { for (const l of m) await p.locator('.lettres button:not(:disabled)', { hasText: l }).first().click(); };
   await tape('MOTS'); assert.match(await texte(), /Relis la dernière phrase/); await vu(); await tape('RUSE'); assert.match(await texte(), /piège/);
   await p.reload(); assert.match(await texte(), /mot de passe/); await tape('RUSE'); await clic('Continuer');
-  assert.equal(await p.locator('.ombres svg').count(), 6); await clic('Lieu suivant'); await p.getByText('Ce qui est vrai').click(); await vu();
+  const o = p.locator('.ombres button'); assert.equal(await o.count(), 6); await vu(); for (let i = 0; i < 6; i++) await o.nth(i).click(); assert.equal(await p.locator('.ombres [aria-pressed=true]').count(), 6); await p.waitForTimeout(50); await p.clock.runFor(1500); await p.waitForTimeout(900); await clic('Lieu suivant'); await p.getByText('Ce qui est vrai').click(); await vu();
   await p.getByRole('button', { name: 'Recommencer' }).click(); assert.match(await texte(), /Retrouve-le/i);
   assert.deepEqual(err, []); await b.close(); srv.close(); console.log('v2 : premier lieu OK');
 })().catch(e => { console.error(e); process.exit(1); });
