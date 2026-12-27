@@ -1,9 +1,10 @@
 import { OUVERTURE, LIEUX, CANDIDATS, SOURCES } from './lieux.js';
 import { lanterne } from './lanterne.js';
+import { maison as facade } from './voisins.js';
 
 const app = document.getElementById('app'), CLE = 'kertizi-concarneau-v2';
 const neuf = () => ({ ecran: 'accueil', lieu: 0, pas: 0 });
-let E = neuf(), aide = 0, faux = '', saisie = [], trouve = 0, debut = 0, minuteur, joues = {}, maison = 0, jeu = null, vus = 0, face = {};
+let E = neuf(), aide = 0, faux = '', saisie = [], trouve = 0, debut = 0, minuteur, joues = {}, maison = 0, jeu = null, vus = 0, face = {}, clous = [];
 try { E = { ...neuf(), ...JSON.parse(localStorage.getItem(CLE)) }; } catch (e) { /* pas de sauvegarde */ }
 if (E.ecran === 'jeu' && !LIEUX[E.lieu]?.etapes[E.pas]) E = neuf();
 const garde = () => { try { localStorage.setItem(CLE, JSON.stringify(E)); } catch (e) { /* navigation privée */ } };
@@ -17,6 +18,9 @@ const vibre = m => { try { navigator.vibrate?.(m); } catch (e) { /* refusé */ }
 
 const papier = (x, y, r, c) => `<g class="vol" style="--x:${c}px"><g transform="translate(${x} ${y}) rotate(${r})"><path d="M-22-14h44v28h-44z" fill="#e9dfc3"/><path d="M-22-14L0 4l22-18" fill="none" stroke="#8b7748" stroke-width="2"/><circle cy="4" r="5" fill="#a52f20"/></g></g>`;
 const DESSINS = {
+  rue: () => `<svg viewBox="0 0 390 230" role="img" aria-label="Une rue vide, la nuit. Une porte clouée, et l’ombre d’un garde"><path d="M0 0h390v230H0z" fill="#101a22"/><path d="M0 176h390v54H0z" fill="#1d2529"/><path d="M0 196h390M0 214h390M40 176l-20 54M130 176l-10 54M220 176v54M310 176l12 54" stroke="#10171b" stroke-width="2"/>
+    <path d="M0 0h176v176H0z" fill="#4c4a42"/><path d="M0 40h176M0 84h176M0 128h176M50 0v40M120 40v44M30 84v44M140 128v48" stroke="#37362f" stroke-width="3"/><path d="M60 176V84q0-30 32-30t32 30v92z" fill="#2c1c0e"/><path d="M60 176V84q0-30 32-30t32 30v92" fill="none" stroke="#77705f" stroke-width="8"/><g stroke="#20140a" stroke-width="2"><path d="M46 88l96 20-4 17-96-20z" fill="#a5743f"/><path d="M140 128l6 15-94 26-6-16z" fill="#8f6233"/></g><g fill="#d5d9da"><circle cx="54" cy="98" r="3"/><circle cx="131" cy="115" r="3"/><circle cx="56" cy="158" r="3"/><circle cx="134" cy="139" r="3"/></g>
+    <path d="M176 0h214v176H176z" fill="#2b2f2e"/><path d="M300 176q-60-90 4-176h86v176z" fill="#f2b90f" opacity=".16"/><g fill="#0a0f12"><path d="M296 176l8-84q22-20 44 0l8 84z"/><circle cx="326" cy="68" r="15"/><path d="M306 64q0-24 20-24t20 24l8 5h-56z"/><path d="M276 176V22l5-14 5 14v154z"/></g></svg>`,
   clefs: () => `<svg viewBox="0 0 390 230" role="img" aria-label="Un poing fermé sur un trousseau de clefs"><defs><radialGradient id="lc" cx=".5" cy=".62" r=".6"><stop stop-color="#96681f"/><stop offset=".55" stop-color="#33280f"/><stop offset="1" stop-color="#0d151b"/></radialGradient></defs><path d="M0 0h390v230H0z" fill="url(#lc)"/>
     <g fill="none" stroke="#e2b23c" stroke-width="7" stroke-linecap="round"><circle cx="196" cy="112" r="30"/><g transform="rotate(24 196 142)"><circle cx="196" cy="152" r="9"/><path d="M196 161v50M196 211h14M196 198h11"/></g><g transform="rotate(-3 196 142)"><circle cx="196" cy="154" r="9"/><path d="M196 163v52M196 215h15v-8M196 200h12"/></g><g transform="rotate(-30 196 142)"><circle cx="196" cy="152" r="9"/><path d="M196 161v46M196 207h-13M196 195h-10"/></g></g>
     <path d="M390 14q-80 0-146 26l12 56q64-20 134-18z" fill="#4a1f1b"/><path d="M244 40l12 56-14 4-13-56z" fill="#cfc6b2"/><path d="M232 46q-28-8-50 4-14 10-14 28 0 16 14 24 10 7 24 5 22-2 34-10z" fill="#c4956f"/><path d="M170 70q14-4 26 2M168 84q14-4 28 1M176 97q12-4 22 0M184 50q-4 14 14 16 16 0 26-6" fill="none" stroke="#6b4a2c" stroke-width="2.5" stroke-linecap="round"/></svg>`,
@@ -54,13 +58,18 @@ const VUES = {
       : `<h2>Prouve-le-lui</h2><p class="cite">« ${e.questions[phrase][1]} »</p><div class="cartes">${e.preuves.map(([t, d], i) => `<button data-a="preuve:${i}"><b>${t}</b>${d}</button>`).join('')}</div>`;
     return `${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}${cartes}${aides(e)}<div class="bas">${phrase === undefined ? '' : '<button class="s" data-a="autre">Choisir une autre phrase</button>'}${boutonAide(e)}</div>`;
   },
+  voisins: e => {
+    const m = i => `<button data-a="cloue:${i}" ${e.maisons[i] || trouve ? 'disabled' : ''} aria-pressed="${clous.includes(i)}" aria-label="${e.maisons[i] || `Porte ${i % 4 + 1}, côté du ${i < 4 ? 'haut' : 'bas'}`}">${facade(i, e.maisons[i], e.maisons[i] || clous.includes(i), trouve && i === e.bon)}<span>${e.maisons[i] || ''}</span></button>`;
+    return `<h2>${trouve ? e.titre : e.question}</h2>${trouve ? '' : `<p>${e.consigne}</p>`}<div class="rue"><div>${[0, 1, 2, 3].map(m).join('')}</div><i></i><div>${[4, 5, 6, 7].map(m).join('')}</div></div>${trouve ? `<div class="txt">${p(e.bravo)}</div>${guetteur(e.guetteur)}<div class="bas">${k('Continuer', 'suite')}</div>`
+      : `${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}<div class="faits">${e.dit.map(([q, t]) => `<div><b>${q}</b>« ${t} »</div>`).join('')}</div>${aides(e)}<div class="bas">${boutonAide(e)}</div>`}`;
+  },
   carnet: e => `<h1>${e.titre}</h1><div class="faits">${e.faits.map(([d, t]) => `<div><b>${d}</b>${t}</div>`).join('')}</div><h2>${e.question}</h2><p>${e.legende}</p><div class="ombres">${Object.entries(CANDIDATS).map(([c, n]) => `<button data-a="ombre" aria-pressed="${!!e.garde}" aria-label="${e.garde ? n : 'Une ombre'}"><img src="images/portraits/${c}.jpg" alt=""><span>${n}</span></button>`).join('')}</div>
     <details><summary>Défi en famille</summary><p>${e.famille}</p></details><details><summary>Défi pour les parents</summary><div><p>${e.parents[0]}</p><details><summary>Réponse</summary><p>${e.parents[1]}</p></details></div></details><div class="bas">${k('Continuer', 'suite')}</div>`,
-  passage: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}${k(e.bouton, 'suite')}`,
-  fin: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}<p class="petit">Fin de l’essai. Dans le jeu, la partie gratuite s’arrête ici.</p><details><summary>Ce qui est vrai, ce qui est inventé</summary><div><h3>Vrai</h3><ul>${SOURCES.vrai.map(t => `<li>${t}</li>`).join('')}</ul><h3>Inventé pour le jeu</h3><ul>${SOURCES.invente.map(t => `<li>${t}</li>`).join('')}</ul></div></details><button class="s" data-a="recommence">Recommencer</button>`,
+  passage: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}${e.note ? `<p class="petit">${e.note}</p>` : ''}${k(e.bouton, 'suite')}`,
+  fin: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}<p class="petit">Fin de l’essai. Le lieu suivant n’est pas encore construit.</p><details><summary>Ce qui est vrai, ce qui est inventé</summary><div><h3>Vrai</h3><ul>${SOURCES.vrai.map(t => `<li>${t}</li>`).join('')}</ul><h3>Inventé pour le jeu</h3><ul>${SOURCES.invente.map(t => `<li>${t}</li>`).join('')}</ul></div></details><button class="s" data-a="recommence">Recommencer</button>`,
 };
 // Les cinq gestes affichés en haut : va, cherche, prouve, écoute, avance.
-const GESTE = { va: 0, cherche: 1, prouve: 2, reponse: 2, raconte: 3, mot: 3, lanterne: 3, face: 3, carnet: 4, passage: 5, fin: 5 }, NOMS = ['Va', 'Cherche', 'Prouve', 'Écoute', 'Avance', 'Gagné'];
+const GESTE = { va: 0, cherche: 1, prouve: 2, reponse: 2, raconte: 3, mot: 3, lanterne: 3, face: 3, voisins: 3, carnet: 4, passage: 5, fin: 5 }, NOMS = ['Va', 'Cherche', 'Prouve', 'Écoute', 'Avance', 'Gagné'];
 
 function dessine(anime) {
   clearInterval(minuteur);
@@ -80,7 +89,7 @@ function dessine(anime) {
   if (anime) scrollTo(0, 0);
 }
 function aller(x) {
-  Object.assign(E, x); aide = 0; faux = ''; saisie = []; trouve = 0; vus = 0; face = {}; maison = 0; debut = Date.now(); garde();
+  Object.assign(E, x); aide = 0; faux = ''; saisie = []; trouve = 0; vus = 0; face = {}; clous = []; maison = 0; debut = Date.now(); garde();
   const e = E.ecran === 'film' ? OUVERTURE[E.pas] : E.ecran === 'jeu' ? LIEUX[E.lieu].etapes[E.pas] : 0;
   son(e?.son, e?.son === 'vent' ? .35 : .8); dessine(1);
 }
@@ -95,6 +104,12 @@ const FAIT = {
   eclaire: () => jeu.eclaire(),
   choix: (e, i) => { if (+i === e.bon) { vibre(60); return aller({ pas: E.pas + 1 }); } faux = e.faux; vibre([40, 60, 40]); son('erreur', .5); dessine(); },
   ombre: (e, v, b) => { b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', b.textContent); vibre(30); },
+  cloue: (e, i) => {
+    i = +i; faux = ''; clous = clous.includes(i) ? clous.filter(j => j !== i) : [...clous, i]; vibre(25);
+    const reste = e.maisons.map((n, j) => j).filter(j => !e.maisons[j] && !clous.includes(j));
+    if (reste.length === 1) { if (reste[0] === e.bon) { trouve = 1; vibre([60, 40, 120]); son('porte'); } else { clous = []; faux = e.faux; vibre([40, 60, 40]); son('erreur', .5); } }
+    dessine(); if (trouve) scrollTo(0, 0); else if (!faux) app.querySelector(`[data-a="cloue:${i}"]`).focus({ preventScroll: true });
+  },
   demande: (e, i) => { face.dernier = +i; face.lu = [...new Set([...(face.lu || []), +i])]; vibre(20); dessine(); scrollTo(0, 0); },
   ment: () => { face.ment = 1; debut = Date.now(); dessine(); scrollTo(0, 0); },
   phrase: (e, i) => { face.phrase = +i; faux = ''; dessine(); scrollTo(0, 0); }, autre: () => { delete face.phrase; dessine(); },

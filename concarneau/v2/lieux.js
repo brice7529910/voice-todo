@@ -8,6 +8,8 @@ const lys = (x, y) => `<path d="M${x} ${y - 11}q7 8 0 17-7-9 0-17zM${x - 2} ${y 
 // Le bas de l'étage en bois, avec trois bouts de poutre.
 const poutres = f => `<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M0 0h120v110H0z" fill="#d9b878"/><path d="M0 0h120v30H0z" fill="#e6cb92"/><path d="M14 0h9v30h-9zM56 0h9v30h-9zM98 0h9v30h-9z" fill="#77706a"/><path d="M0 28h120v13H0z" fill="#8a8279"/>${[22, 60, 98].map(x => `<g transform="translate(${x} 41)">${f}</g>`).join('')}<path d="M0 92h120v18H0z" fill="#3c3834"/></svg>`;
 
+const saint = f => `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M0 0h120v120H0z" fill="#8f877b"/><path d="M26 112V54q0-38 34-38t34 38v58z" fill="#2f2c28"/><path d="M40 108l4-46q16-14 32 0l4 46z" fill="#b9b0a2"/><circle cx="60" cy="42" r="13" fill="#b9b0a2"/><path d="M55 41h1M64 41h1" stroke="#4a443c" stroke-width="3" stroke-linecap="round"/>${f}</svg>`;
+
 export const CANDIDATS = { capitaine: 'Capitaine', servante: 'Servante', vigne: 'La Vigne', marchand: 'Marchand', domestique: 'Domestique', soldat: 'Soldat' };
 
 export const OUVERTURE = [
@@ -128,14 +130,71 @@ export const LIEUX = [{
       famille: 'Chacun raconte trois choses sur sa journée. Une seule est fausse. Les autres doivent trouver laquelle.',
       parents: ['Trois coffres, une seule clef, et une seule étiquette qui dit vrai. Le rouge : « La clef est ici. » Le vert : « La clef n’est pas ici. » Le bleu : « La clef n’est pas dans le rouge. » Où est la clef ?', 'Dans le vert. Si elle était dans le rouge, le rouge et le vert diraient vrai. Si elle était dans le bleu, le vert et le bleu diraient vrai. Dans le vert, seul le bleu dit vrai.'] },
 
-    { type: 'fin', image: 'nuit-gouverneur.jpg', titre: 'Une seule porte s’ouvrait',
-      guetteur: ['Les cavaliers avaient enfermé tout le monde. Personne n’avait le droit de sortir de chez soi.', 'Mais la nuit, dans la grande rue, une porte s’ouvrait quand même. Viens voir laquelle.'] },
+    { type: 'passage', note: 'Dans le jeu, la partie gratuite s’arrête ici.', image: 'nuit-gouverneur.jpg', titre: 'Une seule porte s’ouvrait',
+      guetteur: ['Les cavaliers avaient enfermé tout le monde. Personne n’avait le droit de sortir de chez soi.', 'Mais la nuit, dans la grande rue, une porte s’ouvrait quand même. Viens voir laquelle.'], bouton: 'Je continue' },
+  ],
+}, {
+  nom: 'La rue Vauban',
+  etapes: [
+    { type: 'va', image: '04-va.jpg', alt: 'Une longue rue pavée, avec des maisons des deux côtés',
+      titre: 'Remonte cette rue', texte: 'C’est la grande rue de la ville. Avance doucement et regarde bien les murs.', bouton: 'J’y suis' },
+
+    { type: 'cherche', texte: ['Quelqu’un t’observe depuis un mur.', 'Il est tout petit, en pierre, à droite d’une vieille porte.', 'Trouve-le. Regarde ce qu’il tient dans sa main.'], bouton: 'Je l’ai trouvé',
+      aides: ['Il est assis dans un creux, avec une petite arche au-dessus de lui.', 'Le mur est en vieille pierre. C’est la façade d’une ancienne chapelle.'], photo: '04-statue.jpg', entier: 1, legende: 'Le petit personnage, vu de près' },
+
+    { type: 'prouve', question: 'Que tient-il dans sa main ?',
+      choix: [
+        [saint('<path d="M42 78h24" stroke="#8d8577" stroke-width="6" stroke-linecap="round"/><g fill="none" stroke="#e8dfcf" stroke-width="5" stroke-linecap="round"><circle cx="42" cy="70" r="7"/><path d="M42 77v26M42 102h9M42 92h7"/></g>'), 'Une clef'],
+        [saint('<path d="M44 72h34v22H44z" fill="#e8dfcf"/><path d="M61 72v22M48 78h9M48 84h9M65 78h9M65 84h9" stroke="#6d6557" stroke-width="2.5"/>'), 'Un livre'],
+        [saint('<path d="M43 52v58" stroke="#e8dfcf" stroke-width="6" stroke-linecap="round"/><path d="M37 72h12" stroke="#8d8577" stroke-width="8" stroke-linecap="round"/>'), 'Un bâton'],
+      ], bon: 2, faux: 'Non. Regarde encore sa main, à gauche pour toi.', photo: '04-statue.jpg', entier: 1, legende: 'Le petit personnage, vu de près' },
+
+    { type: 'reponse', image: '04-statue.jpg', entier: 1, alt: 'Un saint en pierre, assis, un bâton à la main', titre: 'Le gardien des malades',
+      texte: ['C’est saint Guénolé. Lui, il est récent : on l’a installé en 1954.', 'Mais le mur est très vieux. C’était la chapelle de l’hôpital, où l’on soignait les pauvres.'],
+      guetteur: ['Cette semaine-là, les malades étaient enfermés, eux aussi. Personne ne leur portait à manger.', 'Enfin, c’est ce que je croyais.'] },
+
+    { type: 'raconte', dessin: 'rue', son: 'vent',
+      texte: ['Les cavaliers avaient interdit à tout le monde de sortir. La rue était vide.', 'Mais la nuit du 19 et celle du 20, trois voisins ont entendu une porte s’ouvrir.', 'Laquelle ?'], bouton: 'Écouter les voisins' },
+
+    { type: 'voisins', question: 'Quelle porte s’ouvrait ?', consigne: 'Touche les portes qui ne vont pas pour les clouer. Il doit en rester une.',
+      maisons: ['Boulanger', '', '', 'Couturière', '', '', 'Pêcheur', ''], bon: 5,
+      dit: [['Le boulanger', 'C’était de l’autre côté de la rue.'], ['Le pêcheur', 'C’était tout près : juste à côté de chez moi, ou juste en face.'], ['La couturière', 'Ce n’était pas la porte en face de chez moi.']],
+      faux: 'Non. Un des voisins n’est pas d’accord. Réécoute-les un par un.',
+      aides: ['Commence par le boulanger. Cloue toutes les portes de son côté de la rue.', 'Il reste trois portes en bas. Le pêcheur n’a entendu que ses voisins.', 'Il en reste deux. La couturière en écarte une : celle qui est en face d’elle.'],
+      titre: 'La porte du marchand', bravo: ['C’est ici qu’habitait Le Bris, un marchand.', 'Des cavaliers dormaient chez lui. Alors, sa porte n’était pas clouée.'],
+      guetteur: ['Il est là. Va lui parler.'] },
+
+    { type: 'face', qui: 'marchand', nom: 'Le Bris, le marchand', intro: 'Je n’ai rien à cacher. Demande.',
+      questions: [
+        ['Pourquoi n’étais-tu pas enfermé ?', 'Des cavaliers logeaient chez moi. Je ne les avais pas invités.'],
+        ['Ta porte s’ouvrait la nuit ?', 'Jamais. Le soir, je fermais tout, et plus personne ne bougeait.'],
+        ['Et la nuit du 22 ?', 'J’étais dans mon lit. Ce sont les cris qui m’ont réveillé.'],
+      ],
+      preuves: [
+        ['L’ombre', 'Le 22, elle courait entre les maisons, des clefs à la main.'],
+        ['Les clefs', 'Kermassonnet les gardait sur lui, jour et nuit.'],
+        ['Les trois voisins', 'Le 19 et le 20, ils ont entendu une porte s’ouvrir. C’était celle du marchand.'],
+      ],
+      bon: [1, 2], faux: 'Il te regarde sans bouger. Ta preuve ne contredit pas cette phrase. Essaie encore.',
+      aides: ['Des cavaliers dormaient vraiment chez lui. Là-dessus, il dit vrai.', 'Fais attention aux dates. Quelles nuits les voisins ont-ils entendu la porte ?', 'Il dit que sa porte ne s’ouvrait jamais. Les trois voisins l’ont entendue.'],
+      aveu: ['D’accord. Elle s’ouvrait.', 'Mais ce n’était pas moi. Et je ne te dirai pas qui.'],
+      guetteur: ['En disant ça, il a regardé vers sa maison.'] },
+
+    { type: 'carnet', titre: 'Ce que tu sais', garde: 1,
+      faits: [['Le marchand', 'Des cavaliers dormaient chez lui. Il pouvait sortir.'], ['Sa porte', 'Quelqu’un sortait la nuit. Il refuse de dire qui.']],
+      question: 'Qui protège-t-il ?', legende: 'Tu as peut-être une idée. Garde-la, tu la vérifieras plus loin.',
+      famille: 'Marchez jusqu’à la place sans jamais poser le pied sur les petits pavés du milieu.',
+      parents: ['Tout en haut des vieilles maisons, il y a de toutes petites ouvertures. À quoi servaient-elles ?', 'À faire passer le vent. Les marins mettaient leurs filets à sécher dans le grenier.'] },
+
+    { type: 'fin', image: 'nuit-rue.jpg', titre: 'Tu entends les cloches ?',
+      guetteur: ['Cette semaine-là, elles sonnaient dans tous les villages, de l’autre côté de l’eau.', 'Elles ne sonnaient pas pour rien. Viens sur la place.'] },
   ],
 }];
 
 export const SOURCES = {
-  vrai: ['Le capitaine était absent le jour de l’attaque. (Jean Moreau)', 'D’après le guide de la Ville-Close, aucun gouverneur n’a habité la maison du Gouverneur, et son étage en bois date du 17e siècle.',
+  vrai: ['La façade de la chapelle de l’hôpital date du 16e siècle, et sa statue de saint Guénolé de 1954. (Diocèse de Quimper)', 'Les habitants étaient enfermés, sauf ceux qui logeaient des cavaliers. Le marchand Le Bris en logeait. (Jean Moreau)', 'Les marins séchaient leurs filets dans les greniers. (Guide de la Ville-Close)',
+    'Le capitaine était absent le jour de l’attaque. (Jean Moreau)', 'D’après le guide de la Ville-Close, aucun gouverneur n’a habité la maison du Gouverneur, et son étage en bois date du 17e siècle.',
     'Le 17 janvier 1576, des cavaliers ont pris la ville par ruse. Le portier a été tué en ramassant des lettres. (Jean Moreau)',
     'La porte a été rouverte le 22 janvier. (Jean Moreau)', 'Une trentaine de cavaliers, et un chef, Kermassonnet, qui gardait les clefs. (Jean Moreau)', 'Un poste de guet se trouvait à la place du beffroi. (Guide de la Ville-Close)', 'Le cadran solaire date de 1853. (Ouest-France)', 'Le blason royal a été posé en 1819 et martelé en 1830. (Guide de la Ville-Close, office de tourisme)'],
-  invente: ['Le guetteur et ce qu’il dit.', 'Tout ce que raconte le capitaine, et ses dix soldats.', 'La porte qui s’ouvrait la nuit, dans la grande rue.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
+  invente: ['Le guetteur et ce qu’il dit.', 'Tout ce que raconte le capitaine, et ses dix soldats.', 'Les trois voisins, et la porte qui s’ouvrait la nuit.', 'L’endroit où habitait le marchand, et ce qu’il raconte.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
 };
