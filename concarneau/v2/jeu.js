@@ -1,10 +1,11 @@
 import { OUVERTURE, LIEUX, CANDIDATS, SOURCES } from './lieux.js';
 import { lanterne } from './lanterne.js';
+import { cloches } from './cloches.js';
 import { maison as facade } from './voisins.js';
 
 const app = document.getElementById('app'), CLE = 'kertizi-concarneau-v2';
 const neuf = () => ({ ecran: 'accueil', lieu: 0, pas: 0 });
-let E = neuf(), aide = 0, faux = '', saisie = [], trouve = 0, debut = 0, minuteur, joues = {}, maison = 0, jeu = null, vus = 0, face = {}, clous = [];
+let E = neuf(), aide = 0, faux = '', saisie = [], trouve = 0, debut = 0, minuteur, joues = {}, maison = 0, jeu = null, vus = 0, face = {}, clous = [], coches = [];
 try { E = { ...neuf(), ...JSON.parse(localStorage.getItem(CLE)) }; } catch (e) { /* pas de sauvegarde */ }
 if (E.ecran === 'jeu' && !LIEUX[E.lieu]?.etapes[E.pas]) E = neuf();
 const garde = () => { try { localStorage.setItem(CLE, JSON.stringify(E)); } catch (e) { /* navigation privée */ } };
@@ -18,6 +19,9 @@ const vibre = m => { try { navigator.vibrate?.(m); } catch (e) { /* refusé */ }
 
 const papier = (x, y, r, c) => `<g class="vol" style="--x:${c}px"><g transform="translate(${x} ${y}) rotate(${r})"><path d="M-22-14h44v28h-44z" fill="#e9dfc3"/><path d="M-22-14L0 4l22-18" fill="none" stroke="#8b7748" stroke-width="2"/><circle cy="4" r="5" fill="#a52f20"/></g></g>`;
 const DESSINS = {
+  foule: () => { const tetes = [...Array(34)].map((_, i) => [i * 12 + (i * 7 % 5), 116 + (i * 13 % 11)]), feux = [18, 62, 101, 149, 188, 232, 279, 318, 362]; return `<svg viewBox="0 0 390 230" role="img" aria-label="La nuit, une foule avec des torches, de l’autre côté de l’eau"><defs><radialGradient id="lf"><stop stop-color="#f2b90f" stop-opacity=".55"/><stop offset="1" stop-color="#f2b90f" stop-opacity="0"/></radialGradient></defs><path d="M0 0h390v230H0z" fill="#0d151b"/><path d="M0 92q60-26 130-14t130-8 130 12v60H0z" fill="#17232b"/><path d="M58 80V52l9-16 9 16v28zM300 74V48l8-14 8 14v26z" fill="#1e2d36"/>
+    ${feux.map((x, i) => `<circle cx="${x}" cy="${88 + i * 5 % 9}" r="34" fill="url(#lf)"/>`).join('')}<g fill="#080c0f">${tetes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5.5"/><path d="M${x - 8} 152v-20q0-11 8-11t8 11v20z"/>`).join('')}</g>${feux.map((x, i) => `<path d="M${x} 130V${92 + i * 5 % 9}" stroke="#4a3018" stroke-width="3"/><path d="M${x - 5} ${94 + i * 5 % 9}q-2-8 5-16 7 8 5 16z" fill="#f2b90f"/>`).join('')}
+    <path d="M0 146h390v50H0z" fill="#101c24"/><g stroke="#f2b90f" stroke-width="3" opacity=".4" stroke-linecap="round">${feux.map((x, i) => `<path d="M${x - 7} ${156 + i % 3 * 4}h14M${x - 4} ${168 + i % 3 * 4}h9"/>`).join('')}</g><path d="M0 230v-44h34v14h26v-14h50v14h26v-14h50v14h26v-14h50v14h26v-14h50v14h26v-14h26v44z" fill="#3a3a34"/></svg>`; },
   rue: () => `<svg viewBox="0 0 390 230" role="img" aria-label="Une rue vide, la nuit. Une porte clouée, et l’ombre d’un garde"><path d="M0 0h390v230H0z" fill="#101a22"/><path d="M0 176h390v54H0z" fill="#1d2529"/><path d="M0 196h390M0 214h390M40 176l-20 54M130 176l-10 54M220 176v54M310 176l12 54" stroke="#10171b" stroke-width="2"/>
     <path d="M0 0h176v176H0z" fill="#4c4a42"/><path d="M0 40h176M0 84h176M0 128h176M50 0v40M120 40v44M30 84v44M140 128v48" stroke="#37362f" stroke-width="3"/><path d="M60 176V84q0-30 32-30t32 30v92z" fill="#2c1c0e"/><path d="M60 176V84q0-30 32-30t32 30v92" fill="none" stroke="#77705f" stroke-width="8"/><g stroke="#20140a" stroke-width="2"><path d="M46 88l96 20-4 17-96-20z" fill="#a5743f"/><path d="M140 128l6 15-94 26-6-16z" fill="#8f6233"/></g><g fill="#d5d9da"><circle cx="54" cy="98" r="3"/><circle cx="131" cy="115" r="3"/><circle cx="56" cy="158" r="3"/><circle cx="134" cy="139" r="3"/></g>
     <path d="M176 0h214v176H176z" fill="#2b2f2e"/><path d="M300 176q-60-90 4-176h86v176z" fill="#f2b90f" opacity=".16"/><g fill="#0a0f12"><path d="M296 176l8-84q22-20 44 0l8 84z"/><circle cx="326" cy="68" r="15"/><path d="M306 64q0-24 20-24t20 24l8 5h-56z"/><path d="M276 176V22l5-14 5 14v154z"/></g></svg>`,
@@ -41,6 +45,7 @@ const VUES = {
   va: e => `<div class="photo"><img src="images/${e.image}" alt="${e.alt}"></div><h1>${e.titre}</h1><p class="txt">${e.texte}</p><div class="bas">${k(e.bouton, 'suite')}</div>`,
   cherche: e => `<h2>Range ton téléphone.</h2><div class="txt">${p(e.texte)}</div>${aides(e)}${chez(e)}<div class="bas">${boutonAide(e)}${k(e.bouton, 'suite')}</div>`,
   prouve: e => `<h2>${e.question}</h2><div class="choix">${e.choix.map(([d, t], i) => `<button data-a="choix:${i}">${d}<span>${t}</span></button>`).join('')}</div>${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}${chez(e)}`,
+  coche: e => `<h2>${e.question}</h2><p>${e.consigne}</p><div class="choix betes">${e.choix.map(([d, t], i) => `<button data-a="coche:${i}" aria-pressed="${coches.includes(i)}">${d}<span>${t}</span></button>`).join('')}</div>${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}${chez(e)}<div class="bas">${k('Valider', 'valide', coches.length ? '' : 'disabled')}</div>`,
   reponse: e => `<div class="photo${e.entier ? ' entier' : ''}"><img src="images/${e.image}" alt="${e.alt}"></div><h1>${e.titre}</h1><div class="txt">${p(e.texte)}</div>${guetteur(e.guetteur)}<div class="bas">${k('Continuer', 'suite')}</div>`,
   raconte: e => `<div class="scene">${DESSINS[e.dessin]()}</div><div class="txt">${p(e.texte)}</div><div class="bas">${k(e.bouton, 'suite')}</div>`,
   mot: e => `${e.lettre ? `<div class="papier">${p(e.lettre)}<p class="signe">${e.signe}</p></div>` : trouve ? `<div class="photo${e.entier ? ' entier' : ''}"><img src="images/${e.photo}" alt="${e.legende}"></div>` : ''}${trouve
@@ -50,26 +55,27 @@ const VUES = {
   lanterne: e => `<h2>${e.question}</h2><p id="dit" role="status">${trouve ? e.dit.at(-1) : vus ? e.dit[vus - 1] : e.consigne}</p><div id="lant"></div>${aides(e)}<div class="bas">${trouve ? k('Continuer', 'suite') : boutonAide(e)}</div>`,
   // Face-à-face : on pose les trois questions, puis on choisit la phrase fausse et la preuve. Le jeu ne dit pas lequel des deux choix est mauvais.
   face: e => {
-    const { lu = [], dernier, ment, phrase } = face, portrait = c => `<div class="visage ${c}"><img src="images/portraits/${e.qui}.jpg" alt="${e.nom}"><b>${e.nom}</b></div>`;
+    const { lu = [], dernier, ment, phrase, vus: pris = [], bien } = face, portrait = c => `<div class="visage ${c}"><img src="images/portraits/${e.qui}.jpg" alt="${e.nom}"><b>${e.nom}</b></div>`;
     if (trouve) return `${portrait('honte')}<div class="dit">${p(e.aveu)}</div>${guetteur(e.guetteur)}<div class="bas">${k('Continuer', 'suite')}</div>`;
-    if (!ment) return `${portrait('')}<div class="dit" role="status">${p([dernier === undefined ? e.intro : e.questions[dernier][1]])}</div><div class="bas">${e.questions.map(([q], i) => `<button class="s${lu.includes(i) ? ' lu' : ''}" data-a="demande:${i}">${q}</button>`).join('')}${lu.length === e.questions.length ? k('Il ment !', 'ment') : ''}</div>`;
+    if (!ment) return `${portrait('')}<div class="dit" role="status">${p([dernier === undefined ? e.intro : e.questions[dernier][1]])}</div><div class="bas">${e.questions.map(([q], i) => `<button class="s${lu.includes(i) ? ' lu' : ''}" data-a="demande:${i}">${q}</button>`).join('')}${lu.length === e.questions.length ? (e.mensonges ? `<p class="petit">${e.mensonges}</p>` : '') + k('Il ment !', 'ment') : ''}</div>`;
     const cartes = phrase === undefined
-      ? `<h2>Quelle phrase est fausse ?</h2><div class="cartes">${e.questions.map(([, r], i) => `<button data-a="phrase:${i}">« ${r} »</button>`).join('')}</div>`
+      ? `<h2>Quelle phrase est fausse ?</h2><div class="cartes">${e.questions.map(([, r], i) => `<button data-a="phrase:${i}" ${pris.includes(i) ? 'disabled' : ''}>${pris.includes(i) ? '<b>Mensonge prouvé</b>' : ''}« ${r} »</button>`).join('')}</div>`
       : `<h2>Prouve-le-lui</h2><p class="cite">« ${e.questions[phrase][1]} »</p><div class="cartes">${e.preuves.map(([t, d], i) => `<button data-a="preuve:${i}"><b>${t}</b>${d}</button>`).join('')}</div>`;
-    return `${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}${cartes}${aides(e)}<div class="bas">${phrase === undefined ? '' : '<button class="s" data-a="autre">Choisir une autre phrase</button>'}${boutonAide(e)}</div>`;
+    return `${faux ? `<p class="faux secoue" role="status">${faux}</p>` : bien ? `<p class="bien" role="status">${bien}</p>` : ''}${cartes}${aides(e)}<div class="bas">${phrase === undefined ? '' : '<button class="s" data-a="autre">Choisir une autre phrase</button>'}${boutonAide(e)}</div>`;
   },
   voisins: e => {
     const m = i => `<button data-a="cloue:${i}" ${e.maisons[i] || trouve ? 'disabled' : ''} aria-pressed="${clous.includes(i)}" aria-label="${e.maisons[i] || `Porte ${i % 4 + 1}, côté du ${i < 4 ? 'haut' : 'bas'}`}">${facade(i, e.maisons[i], e.maisons[i] || clous.includes(i), trouve && i === e.bon)}<span>${e.maisons[i] || ''}</span></button>`;
     return `<h2>${trouve ? e.titre : e.question}</h2>${trouve ? '' : `<p>${e.consigne}</p>`}<div class="rue"><div>${[0, 1, 2, 3].map(m).join('')}</div><i></i><div>${[4, 5, 6, 7].map(m).join('')}</div></div>${trouve ? `<div class="txt">${p(e.bravo)}</div>${guetteur(e.guetteur)}<div class="bas">${k('Continuer', 'suite')}</div>`
       : `${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}<div class="faits">${e.dit.map(([q, t]) => `<div><b>${q}</b>« ${t} »</div>`).join('')}</div>${aides(e)}<div class="bas">${boutonAide(e)}</div>`}`;
   },
+  cloches: e => `<h2>${e.question}</h2><p id="dit" role="status">${e.consigne}</p><div id="cloches"></div><div class="bas">${boutonAide(e)}</div>`,
   carnet: e => `<h1>${e.titre}</h1><div class="faits">${e.faits.map(([d, t]) => `<div><b>${d}</b>${t}</div>`).join('')}</div><h2>${e.question}</h2><p>${e.legende}</p><div class="ombres">${Object.entries(CANDIDATS).map(([c, n]) => `<button data-a="ombre" aria-pressed="${!!e.garde}" aria-label="${e.garde ? n : 'Une ombre'}"><img src="images/portraits/${c}.jpg" alt=""><span>${n}</span></button>`).join('')}</div>
     <details><summary>Défi en famille</summary><p>${e.famille}</p></details><details><summary>Défi pour les parents</summary><div><p>${e.parents[0]}</p><details><summary>Réponse</summary><p>${e.parents[1]}</p></details></div></details><div class="bas">${k('Continuer', 'suite')}</div>`,
   passage: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}${e.note ? `<p class="petit">${e.note}</p>` : ''}${k(e.bouton, 'suite')}`,
-  fin: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}<p class="petit">Fin de l’essai. Le lieu suivant n’est pas encore construit.</p><details><summary>Ce qui est vrai, ce qui est inventé</summary><div><h3>Vrai</h3><ul>${SOURCES.vrai.map(t => `<li>${t}</li>`).join('')}</ul><h3>Inventé pour le jeu</h3><ul>${SOURCES.invente.map(t => `<li>${t}</li>`).join('')}</ul></div></details><button class="s" data-a="recommence">Recommencer</button>`,
+  fin: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}<p class="petit">Fin de l’essai. Le sixième lieu n’est pas encore construit.</p><details><summary>Ce qui est vrai, ce qui est inventé</summary><div><h3>Vrai</h3><ul>${SOURCES.vrai.map(t => `<li>${t}</li>`).join('')}</ul><h3>Inventé pour le jeu</h3><ul>${SOURCES.invente.map(t => `<li>${t}</li>`).join('')}</ul></div></details><button class="s" data-a="recommence">Recommencer</button>`,
 };
 // Les cinq gestes affichés en haut : va, cherche, prouve, écoute, avance.
-const GESTE = { va: 0, cherche: 1, prouve: 2, reponse: 2, raconte: 3, mot: 3, lanterne: 3, face: 3, voisins: 3, carnet: 4, passage: 5, fin: 5 }, NOMS = ['Va', 'Cherche', 'Prouve', 'Écoute', 'Avance', 'Gagné'];
+const GESTE = { va: 0, cherche: 1, prouve: 2, coche: 2, reponse: 2, raconte: 3, mot: 3, lanterne: 3, face: 3, voisins: 3, cloches: 3, carnet: 4, passage: 5, fin: 5 }, NOMS = ['Va', 'Cherche', 'Prouve', 'Écoute', 'Avance', 'Gagné'];
 
 function dessine(anime) {
   clearInterval(minuteur);
@@ -82,6 +88,7 @@ function dessine(anime) {
     const e = LIEUX[E.lieu].etapes[E.pas], g = e.geste ?? GESTE[e.type], affiche = e.type === 'fin' || e.type === 'passage';
     app.innerHTML = `<div class="haut"><button data-a="retour" aria-label="Retour">‹</button>${[0, 1, 2, 3, 4].map(i => `<i class="${i <= g ? 'ok' : ''}"></i>`).join('')}<span>${E.lieu + 1} · ${NOMS[g]}</span></div>${affiche ? `<div class="plein" style="background-image:url(images/${e.image});opacity:.45"></div>` : ''}<div class="corps ${e.type}${anime ? ' joue' : ''}" style="position:relative;z-index:1${affiche ? ';justify-content:flex-end' : ''}">${VUES[e.type](e)}</div>`;
     if (e.type === 'lanterne') jeu = lanterne(document.getElementById('lant'), { dire, pas: n => { vus = n; vibre(40); son(n < e.dit.length ? 'fuite' : 'porte'); dire(e.dit[n - 1]); }, reveil: n => { vus = n; vibre([60, 40, 60]); son('erreur', .5); dire(e.reveil); }, fini: () => { trouve = 1; clearInterval(minuteur); document.querySelector('.bas').innerHTML = k('Continuer', 'suite'); } });
+    if (e.type === 'cloches') jeu = cloches(document.getElementById('cloches'), { mot: e.mot, dire, pas: n => { vibre(40); if (e.dit[n - 1]) dire(e.dit[n - 1]); }, faux: () => { vibre([40, 60, 40]); dire(e.faux); }, fini: () => { trouve = 1; clearInterval(minuteur); vibre([60, 40, 120]); dire(e.bravo); document.querySelector('.bas').innerHTML = k('Continuer', 'suite'); scrollTo(0, 0); } });
     if (e.aides && !trouve) minuteur = setInterval(() => { const b = app.querySelector('[data-a=aide]'); if (!b) return clearInterval(minuteur); const n = document.createElement('div'); n.innerHTML = boutonAide(e); if (n.firstChild.textContent !== b.textContent) b.replaceWith(n.firstChild); }, 1000);
   }
   // Pas de retour à la ligne juste avant ? ! : ;
@@ -89,7 +96,7 @@ function dessine(anime) {
   if (anime) scrollTo(0, 0);
 }
 function aller(x) {
-  Object.assign(E, x); aide = 0; faux = ''; saisie = []; trouve = 0; vus = 0; face = {}; clous = []; maison = 0; debut = Date.now(); garde();
+  Object.assign(E, x); aide = 0; faux = ''; saisie = []; trouve = 0; vus = 0; face = {}; clous = []; coches = []; maison = 0; debut = Date.now(); garde();
   const e = E.ecran === 'film' ? OUVERTURE[E.pas] : E.ecran === 'jeu' ? LIEUX[E.lieu].etapes[E.pas] : 0;
   son(e?.son, e?.son === 'vent' ? .35 : .8); dessine(1);
 }
@@ -100,10 +107,12 @@ const FAIT = {
   retour: () => E.pas ? aller({ pas: E.pas - 1 }) : E.lieu ? aller({ lieu: E.lieu - 1, pas: LIEUX[E.lieu - 1].etapes.length - 1 }) : aller({ ecran: 'film', pas: OUVERTURE.length }),
   recommence: () => { maison = 0; aller(neuf()); }, maison: () => { maison = 1; dessine(); },
   // Dans le jeu de la lanterne, l'aide s'ajoute sans remettre la partie à zéro.
-  aide: e => { if (reste(aide)) return; aide++; if (e.type !== 'lanterne') return dessine(); dire(e.aides[aide - 1]); if (aide === e.aides.length) jeu.eclaire(); const b = app.querySelector('[data-a=aide]'); b.outerHTML = boutonAide(e) || '<button class="s" data-a="eclaire">Éclaire-la encore</button>'; },
+  aide: e => { if (reste(aide)) return; aide++; if (e.type !== 'lanterne' && e.type !== 'cloches') return dessine(); dire(e.aides[aide - 1]); if (aide === e.aides.length) jeu.eclaire(); const b = app.querySelector('[data-a=aide]'); b.outerHTML = boutonAide(e) || `<button class="s" data-a="eclaire">${e.encore || 'Éclaire-la encore'}</button>`; },
   eclaire: () => jeu.eclaire(),
   choix: (e, i) => { if (+i === e.bon) { vibre(60); return aller({ pas: E.pas + 1 }); } faux = e.faux; vibre([40, 60, 40]); son('erreur', .5); dessine(); },
   ombre: (e, v, b) => { b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', b.textContent); vibre(30); },
+  coche: (e, i) => { i = +i; faux = ''; coches = coches.includes(i) ? coches.filter(j => j !== i) : [...coches, i]; vibre(20); dessine(); app.querySelector(`[data-a="coche:${i}"]`).focus({ preventScroll: true }); },
+  valide: e => { if (String([...coches].sort((a, b) => a - b)) === String(e.bon)) { vibre(60); return aller({ pas: E.pas + 1 }); } faux = e.faux; vibre([40, 60, 40]); son('erreur', .5); dessine(); },
   cloue: (e, i) => {
     i = +i; faux = ''; clous = clous.includes(i) ? clous.filter(j => j !== i) : [...clous, i]; vibre(25);
     const reste = e.maisons.map((n, j) => j).filter(j => !e.maisons[j] && !clous.includes(j));
@@ -114,7 +123,9 @@ const FAIT = {
   ment: () => { face.ment = 1; debut = Date.now(); dessine(); scrollTo(0, 0); },
   phrase: (e, i) => { face.phrase = +i; faux = ''; dessine(); scrollTo(0, 0); }, autre: () => { delete face.phrase; dessine(); },
   preuve: (e, i) => {
-    if (face.phrase === e.bon[0] && +i === e.bon[1]) { trouve = 1; faux = ''; vibre([60, 40, 120]); son('clef'); } else { delete face.phrase; faux = e.faux; vibre([40, 60, 40]); son('erreur', .5); }
+    const paires = Array.isArray(e.bon[0]) ? e.bon : [e.bon];
+    face.bien = '';
+    if (paires.some(([a, b]) => a === face.phrase && b === +i)) { face.vus = [...(face.vus || []), face.phrase]; delete face.phrase; faux = ''; vibre([60, 40, 120]); son('clef'); if (face.vus.length === paires.length) trouve = 1; else face.bien = e.touche; } else { delete face.phrase; faux = e.faux; vibre([40, 60, 40]); son('erreur', .5); }
     dessine(); scrollTo(0, 0);
   },
   efface: () => { saisie.pop(); faux = ''; dessine(); },

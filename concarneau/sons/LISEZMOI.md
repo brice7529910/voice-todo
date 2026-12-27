@@ -31,3 +31,5 @@ sous licence CC0 (usage commercial permis, sans mention obligatoire). Extraits r
 | `mensonge.wav` | G19-15-Single Clock Tower Hits | archive.org/details/GOLD_TAPE_19_20_Bells_Buzzers |
 
 `pas.wav` et `fuite.wav` : enregistrés sur place par l'auteur du jeu, le 27/12/2026. `fuite` = les mêmes pas, accélérés.
+
+`v2/sons/cloche.wav` et `clochette.wav` : tirés de `mensonge.wav` (même source, CC0). Un coup, puis le même en plus aigu.

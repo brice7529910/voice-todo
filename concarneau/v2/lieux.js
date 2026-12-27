@@ -10,6 +10,8 @@ const poutres = f => `<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M0 
 
 const saint = f => `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M0 0h120v120H0z" fill="#8f877b"/><path d="M26 112V54q0-38 34-38t34 38v58z" fill="#2f2c28"/><path d="M40 108l4-46q16-14 32 0l4 46z" fill="#b9b0a2"/><circle cx="60" cy="42" r="13" fill="#b9b0a2"/><path d="M55 41h1M64 41h1" stroke="#4a443c" stroke-width="3" stroke-linecap="round"/>${f}</svg>`;
 
+const bete = f => `<svg viewBox="0 0 100 80" aria-hidden="true"><g fill="#8fb0a0" stroke="#8fb0a0" stroke-linecap="round" stroke-linejoin="round">${f}</g></svg>`, oeil = (x, y) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#0b1116" stroke="none"/>`;
+
 export const CANDIDATS = { capitaine: 'Capitaine', servante: 'Servante', vigne: 'La Vigne', marchand: 'Marchand', domestique: 'Domestique', soldat: 'Soldat' };
 
 export const OUVERTURE = [
@@ -186,15 +188,76 @@ export const LIEUX = [{
       famille: 'Marchez jusqu’à la place sans jamais poser le pied sur les petits pavés du milieu.',
       parents: ['Tout en haut des vieilles maisons, il y a de toutes petites ouvertures. À quoi servaient-elles ?', 'À faire passer le vent. Les marins mettaient leurs filets à sécher dans le grenier.'] },
 
-    { type: 'fin', image: 'nuit-rue.jpg', titre: 'Tu entends les cloches ?',
-      guetteur: ['Cette semaine-là, elles sonnaient dans tous les villages, de l’autre côté de l’eau.', 'Elles ne sonnaient pas pour rien. Viens sur la place.'] },
+    { type: 'passage', image: 'nuit-rue.jpg', titre: 'Tu entends les cloches ?',
+      guetteur: ['Cette semaine-là, elles sonnaient dans tous les villages, de l’autre côté de l’eau.', 'Elles ne sonnaient pas pour rien. Viens sur la place.'], bouton: 'J’y vais' },
+  ],
+}, {
+  nom: 'La fontaine',
+  etapes: [
+    { type: 'va', image: '05-va.jpg', alt: 'Une fontaine en métal, avec des animaux sculptés',
+      titre: 'Trouve cette fontaine', texte: 'Continue jusqu’à la place. Quelqu’un est en train de manger, là-haut.', bouton: 'J’y suis' },
+
+    { type: 'cherche', texte: ['Des animaux se cachent sur la fontaine.', 'Fais le tour. Regarde en haut et en bas.', 'N’oublie pas celui qui se fait manger.'], bouton: 'Je les ai tous',
+      aides: ['Il y en a quatre.', 'Un long museau, une carapace, des nageoires, et un corps poilu.'], photo: '05-fontaine.jpg', entier: 1, legende: 'La fontaine, vue de près' },
+
+    { type: 'coche', question: 'Quels animaux as-tu vus ?', consigne: 'Touche-les tous, puis valide.',
+      choix: [
+        [bete('<path d="M20 48q0-26 27-26t29 26z"/><path d="M76 42q14-8 18 2-2 8-18 6z" stroke-width="2"/><path d="M28 50l-6 12M66 50l6 12M20 46l-9 5" stroke-width="9" fill="none"/><path d="M34 46l6-18M48 46V24M62 46l-6-18" stroke="#0b1116" stroke-width="2.4"/>' + oeil(88, 43)), 'Tortue'],
+        [bete('<ellipse cx="50" cy="44" rx="22" ry="15"/><path d="M30 38L14 28M70 38l16-10M32 54L20 66M68 54l12 12M42 58l-6 12M58 58l6 12" fill="none" stroke-width="5"/><path d="M14 30q-10-14 4-20l-2 9 8-4q2 14-10 15zM86 30q10-14-4-20l2 9-8-4q-2 14 10 15z"/>' + oeil(43, 38) + oeil(57, 38)), 'Crabe'],
+        [bete('<path d="M12 40Q38 12 66 38L88 22v36L66 44Q38 68 12 40z"/><path d="M40 26l10-12 8 16z"/><path d="M34 32q6 8 0 17" fill="none" stroke="#0b1116" stroke-width="2.4"/>' + oeil(25, 37)), 'Poisson'],
+        [bete('<path d="M12 64q-4-14 12-14t16-12 18-12 16-10" fill="none" stroke-width="10"/><path d="M70 10q16-6 18 5-4 10-18 7z"/><path d="M88 16l8-1M88 16l7 4" stroke-width="2" fill="none"/>' + oeil(80, 13)), 'Serpent'],
+        [bete('<path d="M4 50q14-18 34-16 14-10 26 0l32 3v5l-32 2q-10 8-26 8Q18 46 4 50z"/><path d="M34 48l-6 14h9M54 48l4 14h9" fill="none" stroke-width="6"/><path d="M68 42h26" stroke="#0b1116" stroke-width="2" stroke-dasharray="2 3"/><path d="M26 34l4-6 5 5 5-7 5 5" fill="none" stroke-width="3"/>' + oeil(60, 34)), 'Crocodile'],
+        [bete('<path d="M20 50Q36 28 60 34q14-18 26-6l10 4-12 4Q74 58 46 58z"/><path d="M20 50L6 56l14 4zM44 58l-4 14M54 57l2 15" stroke-width="4"/><path d="M34 46q12 4 24-2" fill="none" stroke="#0b1116" stroke-width="2.4"/>' + oeil(80, 30)), 'Mouette'],
+        [bete('<path d="M22 66q-2-26 18-34 4-20 22-18 12 0 18 10l-2 8-14 2q-4 6-2 14l6 12-8 2-10-10q-2 8 2 14z"/><path d="M26 62Q10 66 4 54" fill="none" stroke-width="7"/><circle cx="58" cy="14" r="4"/><path d="M76 27l12-3M76 29l12 2" stroke-width="1.6"/>' + oeil(69, 22)), 'Loutre'],
+        [bete('<path d="M32 38q-4-30 18-30t18 30z"/><path d="M34 36q-4 16-18 16-8 0-6 8M42 38q0 20-12 24-6 4-2 10M58 38q0 20 12 24 6 4 2 10M66 36q4 16 18 16 8 0 6 8M50 38v30" fill="none" stroke-width="7"/>' + oeil(43, 26) + oeil(57, 26)), 'Pieuvre'],
+      ], bon: [0, 2, 4, 6], faux: 'Pas encore. Refais le tour de la fontaine, tout doucement.', photo: '05-fontaine.jpg', entier: 1, legende: 'La fontaine, vue de près' },
+
+    { type: 'reponse', image: '05-fontaine.jpg', entier: 1, alt: 'Un crocodile tient un poisson dans sa gueule', titre: 'Attrapé, mais pas avalé',
+      texte: ['Tortue, loutre, poisson et crocodile. Lui, c’est même un gavial, son cousin au long museau.', 'La fontaine date de 1856. Elle était au port : les marins y prenaient de l’eau avant de partir en mer.'],
+      guetteur: ['Regarde le poisson. En 1576, c’était nous.', 'Attrapés. Mais pas encore avalés.'] },
+
+    { type: 'raconte', dessin: 'foule', son: 'vent',
+      texte: ['Les cloches ont appelé au secours. Et des centaines de gens sont venus.', 'Ils étaient là, dehors, de l’autre côté de l’eau.', 'Ils préparaient quelque chose. Les cloches nous ont dit quoi.'], bouton: 'Écouter les cloches' },
+
+    { type: 'cloches', mot: 'ECHELLE', question: 'Que disent les cloches ?', consigne: 'Compte les gros coups : c’est la ligne. Compte les petits : c’est la case. Touche la lettre.',
+      dit: ['Une lettre !', 'Continue. Écoute bien.', 'Encore quatre.', 'Tu devines le mot ?', 'Encore deux.', 'La dernière !'], faux: 'Non. Réécoute, et compte sans te presser.', encore: 'Montre-moi la lettre',
+      aides: ['Pas de son ? Regarde les cloches : elles s’allument à chaque coup.', 'Je t’éclaire la lettre dans la grille.'],
+      bravo: 'ÉCHELLE ! Ils fabriquaient des échelles pour passer par-dessus le mur.' },
+
+    { type: 'face', qui: 'vigne', nom: 'La Vigne, chef des cavaliers', intro: 'Un enfant ? On m’envoie un enfant ? Bon. Demande.', mensonges: 'Attention, cette fois il ment deux fois.',
+      questions: [
+        ['Vous étiez combien ?', 'Une trentaine. Trente cavaliers valent bien une armée.'],
+        ['Et dehors, il y avait qui ?', 'Personne. Deux ou trois paysans, peut-être.'],
+        ['Tu avais les clefs ?', 'Bien sûr. Entre chefs, on se les passait.'],
+        ['Et la nuit du 22 ?', 'J’étais à mon poste, l’épée à la main.'],
+      ],
+      preuves: [
+        ['L’ombre', 'Le 22, elle courait entre les maisons, des clefs à la main.'],
+        ['Les clefs', 'Kermassonnet les gardait sur lui, jour et nuit.'],
+        ['La porte du marchand', 'Le 19 et le 20, quelqu’un l’a ouverte pendant la nuit.'],
+        ['Les cloches', 'Des centaines de gens sont venus, de l’autre côté de l’eau.'],
+      ],
+      bon: [[1, 3], [2, 1]], touche: 'Touché ! Il a pâli. Mais il ment encore une fois.', faux: 'Il ricane. Ta preuve ne contredit pas cette phrase. Essaie encore.',
+      aides: ['Il se vante beaucoup. Cherche ce qui le fait paraître plus fort.', 'Qui a répondu aux cloches ? Et qui gardait vraiment les clefs ?', 'Il y avait des centaines de gens dehors : les cloches le prouvent. Et il n’a jamais eu les clefs : Kermassonnet les gardait.'],
+      aveu: ['Des centaines, oui. Je les voyais depuis le mur.', 'Et les clefs, Kermassonnet ne les donnait à personne. Même pas à moi.'],
+      guetteur: ['Regarde ses mains. Elles tremblent.'] },
+
+    { type: 'carnet', titre: 'Ce que tu sais', garde: 1,
+      faits: [['La Vigne', 'Il n’a jamais eu les clefs. Et il avait peur.'], ['La nuit du 22', 'Il dit qu’il était à son poste, l’épée à la main.']],
+      question: 'Un ennemi pouvait-il ouvrir la porte ?', legende: 'Il savait que tout était perdu. Ouvrir, c’était peut-être sauver sa peau.',
+      famille: 'Chacun choisit un animal de la fontaine et prend la même pose. Aux autres de deviner lequel.',
+      parents: ['Sur combien de pattes se tiennent les quatre animaux de la fontaine, tous ensemble ?', 'Douze. Quatre pour le crocodile, quatre pour la tortue, quatre pour la loutre, et aucune pour le poisson.'] },
+
+    { type: 'fin', image: 'nuit-chemin.jpg', titre: 'Ils ne dormaient plus',
+      guetteur: ['Trente cavaliers, et des centaines de gens dehors. Il fallait monter la garde sans arrêt.', 'Une nuit, un garde a vu passer quelqu’un. Il n’a rien dit à ses chefs. À toi, il le dira peut-être.'] },
   ],
 }];
 
 export const SOURCES = {
-  vrai: ['La façade de la chapelle de l’hôpital date du 16e siècle, et sa statue de saint Guénolé de 1954. (Diocèse de Quimper)', 'Les habitants étaient enfermés, sauf ceux qui logeaient des cavaliers. Le marchand Le Bris en logeait. (Jean Moreau)', 'Les marins séchaient leurs filets dans les greniers. (Guide de la Ville-Close)',
+  vrai: ['La fontaine date de 1856. Elle était d’abord sur le quai Pénéroff. (Ville de Concarneau)', 'Son crocodile est un gavial du Gange. (Le Télégramme)', 'Des centaines de gens sont venus au secours de la ville. (Jean Moreau)',
+    'La façade de la chapelle de l’hôpital date du 16e siècle, et sa statue de saint Guénolé de 1954. (Diocèse de Quimper)', 'Les habitants étaient enfermés, sauf ceux qui logeaient des cavaliers. Le marchand Le Bris en logeait. (Jean Moreau)', 'Les marins séchaient leurs filets dans les greniers. (Guide de la Ville-Close)',
     'Le capitaine était absent le jour de l’attaque. (Jean Moreau)', 'D’après le guide de la Ville-Close, aucun gouverneur n’a habité la maison du Gouverneur, et son étage en bois date du 17e siècle.',
     'Le 17 janvier 1576, des cavaliers ont pris la ville par ruse. Le portier a été tué en ramassant des lettres. (Jean Moreau)',
     'La porte a été rouverte le 22 janvier. (Jean Moreau)', 'Une trentaine de cavaliers, et un chef, Kermassonnet, qui gardait les clefs. (Jean Moreau)', 'Un poste de guet se trouvait à la place du beffroi. (Guide de la Ville-Close)', 'Le cadran solaire date de 1853. (Ouest-France)', 'Le blason royal a été posé en 1819 et martelé en 1830. (Guide de la Ville-Close, office de tourisme)'],
-  invente: ['Le guetteur et ce qu’il dit.', 'Tout ce que raconte le capitaine, et ses dix soldats.', 'Les trois voisins, et la porte qui s’ouvrait la nuit.', 'L’endroit où habitait le marchand, et ce qu’il raconte.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
+  invente: ['Le code des cloches.', 'Ce que raconte La Vigne. Lui a vraiment existé.', 'Le guetteur et ce qu’il dit.', 'Tout ce que raconte le capitaine, et ses dix soldats.', 'Les trois voisins, et la porte qui s’ouvrait la nuit.', 'L’endroit où habitait le marchand, et ce qu’il raconte.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
 };

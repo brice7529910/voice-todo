@@ -1,4 +1,4 @@
-// Version 2, quatre premiers lieux, joué au clic. node tests/v2.js [dossier de captures]
+// Version 2, cinq premiers lieux, joué au clic. node tests/v2.js [dossier de captures]
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert');
 const W = path.join(__dirname, '../www-v2'), cap = process.argv[2];
@@ -50,7 +50,19 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   assert.equal(await p.locator('.rue button:disabled').count(), 3); await cloue([1, 2, 4, 5]); assert.match(await texte(), /pas d’accord/); assert.equal(await p.locator('.rue [aria-pressed=true]').count(), 0); await vu();
   await cloue([1]); await cloue([1]); assert.equal(await p.locator('.rue [aria-pressed=true]').count(), 0); await cloue([1, 2, 4]); await vu(); await cloue([7]); assert.match(await texte(), /porte du marchand/i); await clic('Continuer');
   for (const i of [0, 1, 2]) await p.locator(`[data-a="demande:${i}"]`).click(); await clic('Il ment !'); await p.locator('[data-a="phrase:2"]').click(); await p.locator('[data-a="preuve:2"]').click(); assert.match(await texte(), /ne contredit pas/); await p.locator('[data-a="phrase:1"]').click(); await vu(); await p.locator('[data-a="preuve:2"]').click(); assert.match(await texte(), /je ne te dirai pas qui/); await clic('Continuer');
-  await clic('Continuer'); assert.match(await texte(), /cloches/i); await p.getByText('Ce qui est vrai').click(); await vu();
+  await clic('Continuer'); assert.match(await texte(), /cloches/i); await clic('J’y vais');
+  // Cinquième lieu : quatre animaux, le code des cloches, puis La Vigne qui ment deux fois.
+  await clic('J’y suis'); await clic('Je les ai tous'); const coche = async l => { for (const i of l) await p.locator(`[data-a="coche:${i}"]`).click(); };
+  await coche([0, 2, 4]); await clic('Valider'); assert.match(await texte(), /Refais le tour/); await coche([1, 6]); await clic('Valider'); assert.match(await texte(), /Refais le tour/); await coche([1]); await clic('Valider'); assert.match(await texte(), /pas avalé/i); await clic('Continuer'); await clic('Écouter les cloches');
+  const L = l => p.locator(`.grille [data-l="${l}"]`).click();
+  // Les coups allumés à l'écran donnent bien la lettre : E = 1 gros, 5 petits.
+  await p.evaluate(() => { window.coups = [0, 0]; new MutationObserver(m => m.forEach(x => { if (x.target.classList.contains('sonne')) window.coups[+x.target.classList.contains('petite')]++; })).observe(document.querySelector('.sonnerie'), { subtree: true, attributes: true, attributeFilter: ['class'] }); });
+  await p.getByRole('button', { name: 'Écouter' }).click(); await p.waitForTimeout(300); for (let i = 0; i < 60; i++) { await p.clock.runFor(100); if ((await p.evaluate(() => window.coups[1])) === 5) break; } await p.clock.runFor(1500); assert.deepEqual(await p.evaluate(() => window.coups), [1, 5]);
+  await L('F'); assert.match(await texte(), /sans te presser/); await vu(); for (const l of 'ECH') await L(l); await p.clock.runFor(61000); await p.locator('[data-a=aide]').click(); assert.match(await texte(), /Pas de son/); await p.clock.runFor(61000); await p.locator('[data-a=aide]').click(); assert.equal(await p.locator('.montre').innerText(), 'E'); await vu(); for (const l of 'ELLE') await L(l); assert.match(await texte(), /fabriquaient des échelles/); await clic('Continuer');
+  for (const i of [0, 1, 2, 3]) await p.locator(`[data-a="demande:${i}"]`).click(); assert.match(await texte(), /ment deux fois/); await clic('Il ment !');
+  const paire = async (x, y) => { await p.locator(`[data-a="phrase:${x}"]`).click(); await p.locator(`[data-a="preuve:${y}"]`).click(); };
+  await paire(3, 0); assert.match(await texte(), /ne contredit pas/); await paire(2, 1); assert.match(await texte(), /encore une fois/); assert.ok(await p.locator('[data-a="phrase:2"]').isDisabled()); await vu(); await paire(1, 3); assert.match(await texte(), /Des centaines, oui/); await clic('Continuer');
+  await clic('Continuer'); assert.match(await texte(), /ne dormaient plus/i); await p.getByText('Ce qui est vrai').click(); await vu();
   await p.getByRole('button', { name: 'Recommencer' }).click(); assert.match(await texte(), /Retrouve-le/i);
-  assert.deepEqual(err, []); await b.close(); srv.close(); console.log('v2 : quatre lieux OK');
+  assert.deepEqual(err, []); await b.close(); srv.close(); console.log('v2 : cinq lieux OK');
 })().catch(e => { console.error(e); process.exit(1); });
