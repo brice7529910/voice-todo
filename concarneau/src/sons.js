@@ -1,10 +1,10 @@
 // Sons enregistrés du dossier sons/. Un fichier absent est simplement ignoré.
 const CLE = 'porte1576-son';
-const VOLUME = { mer: 0.6, vent: 0.45, porte: 0.8, clef: 0.9, erreur: 0.6, mensonge: 0.8 };
+const VOLUME = { mer: 0.6, vent: 0.45, porte: 0.8, clef: 0.9, erreur: 0.6, mensonge: 0.8, pas: 0.7, fuite: 0.8 };
 const BOUCLES = ['mer', 'vent'], FONDU = 1.5;
 
 export function sons() {
-  let ctx, ambiance, tampons = {}, attente = null;
+  let ctx, ambiance, tampons = {}, attente = null, encours = {};
   let actif = localStorage.getItem(CLE) !== '0';
   const liste = fetch('sons/liste.json').then(r => r.json()).catch(() => ({}));
 
@@ -23,6 +23,7 @@ export function sons() {
     const s = ctx.createBufferSource(), g = ctx.createGain();
     s.buffer = tampons[nom]; s.loop = loop; g.gain.value = VOLUME[nom];
     s.connect(g).connect(loop ? ambiance : ctx.destination); s.start();
+    if (!loop) encours[nom] = { s, g };
   }
   const etat = () => { if (ctx) actif && !document.hidden ? ctx.resume() : ctx.suspend(); };
 
@@ -64,9 +65,16 @@ export function sons() {
     };
   }).observe(d, { childList: true });
 
-  return nom => {
+  const jouer = nom => {
     if (!actif) return;
     if (ctx && tampons[nom]) lancer(nom, false);
     else attente = { nom, t: Date.now() }; // encore en chargement
   };
+  // Éteint en douceur un son ponctuel (les pas, quand on arrive).
+  jouer.couper = nom => {
+    if (attente?.nom === nom) attente = null;
+    const x = encours[nom]; if (!x) return;
+    delete encours[nom]; x.g.gain.setTargetAtTime(0, ctx.currentTime, 0.12); x.s.stop(ctx.currentTime + 0.6);
+  };
+  return jouer;
 }

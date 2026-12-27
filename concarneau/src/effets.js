@@ -27,10 +27,14 @@ export function effets(KEY, jouer) {
     }
   }
 
-  let av = lire();
+  let av = lire(), marchait = !!app.querySelector('.marche');
   const voir = () => {
     const s = lire(), a = av; av = s;
     if (s.vue !== a.vue) marque('entre', 340);
+    // En route vers un lieu : quelques pas, coupés dès qu'on quitte l'écran.
+    const m = !!app.querySelector('.marche');
+    if (m && (!marchait || s.vue !== a.vue)) { jouer.couper('pas'); jouer('pas'); } else if (!m && marchait) jouer.couper('pas');
+    marchait = m;
     if (a.v === 'accueil' && s.v !== 'accueil') jouer('porte');
     if (s.clefs === a.clefs + 1) { vibre([40, 60, 120]); eclats(); jouer('clef'); }
     if (s.erreurs > a.erreurs) { vibre(180); marque('rate', 420); jouer('erreur'); }

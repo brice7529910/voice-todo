@@ -152,7 +152,7 @@ export function nuit(Z, fleche, visage, etat, sauve) {
   };
   const tracer = () => trait.setAttribute('d', CHEMIN.slice(0, etape).map(([, x, y], i) => `${i ? 'L' : 'M'}${x} ${y + 8}`).join(''));
   const trouver = j => {
-    const c = CHEMIN[j]; etape++; tracer(); S.querySelector(`[data-q=c${j}]`).classList.add('vu'); try { navigator.vibrate?.(40); } catch (e) {}
+    const c = CHEMIN[j]; if (j) window.sonFuite?.(); etape++; tracer(); S.querySelector(`[data-q=c${j}]`).classList.add('vu'); try { navigator.vibrate?.(40); } catch (e) {}
     if (etape < CHEMIN.length) dire(`${c[6]} ${CHEMIN[etape][5]}`);
     else { dire(`${c[6]} Voilà. Cette nuit-là, j'ai tout vu. Et maintenant, toi aussi.`); sauve(vus, 1); }
     pied();

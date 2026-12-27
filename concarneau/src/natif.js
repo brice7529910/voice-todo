@@ -102,6 +102,7 @@ function photo() {
   window.mots = mots; // défis appelés par le jeu, branchés dans src/textes.js
   const jouer = sons();
   window.serrure = (...a) => serrure(...a, jouer);
+  window.sonFuite = () => jouer('fuite'); // src/nuit.js : le coupable court
   window.bras = bras; window.rue = rue; window.nuit = nuit;
   effets(KEY, jouer);
   const s = document.createElement('script');

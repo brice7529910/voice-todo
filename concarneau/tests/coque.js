@@ -7,7 +7,8 @@ const pont = fs.readFileSync(path.join(R, 'node_modules/@capacitor/android/capac
 
 const faux = `
 { const o = AudioBufferSourceNode.prototype.start; window.__sons = [];
-AudioBufferSourceNode.prototype.start = function () { __sons.push([this.loop, +this.buffer.duration.toFixed(1)]); window.__ctx = this.context; return o.apply(this, arguments); }; }
+AudioBufferSourceNode.prototype.start = function () { __sons.push([this.loop, +this.buffer.duration.toFixed(1)]); window.__ctx = this.context; return o.apply(this, arguments); };
+const z = AudioBufferSourceNode.prototype.stop; window.__stops = 0; AudioBufferSourceNode.prototype.stop = function () { __stops++; return z.apply(this, arguments); }; }
 window.__natif = JSON.parse(sessionStorage.getItem('natif') || '{}'); window.__appels = [];
 window.androidBridge = { postMessage(m) {
   const c = JSON.parse(m); if (!c.pluginId) return;
@@ -28,7 +29,7 @@ window.__retour = () => Capacitor.fromNative({ callbackId: __ev.backButton, plug
 `;
 
 // WAV d'essai : chaque son a sa durée, pour savoir lequel est joué.
-const DUREES = { mer: 8, vent: 7, porte: 2, clef: 1, erreur: 0.5, mensonge: 3 };
+const DUREES = { mer: 8, vent: 7, porte: 2, clef: 1, erreur: 0.5, mensonge: 3, pas: 4, fuite: 2.5 };
 const wav = d => {
   const n = Math.round(d * 44100) * 2, b = Buffer.alloc(44 + n);
   b.write('RIFF', 0); b.writeUInt32LE(36 + n, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20);
@@ -121,6 +122,17 @@ const wav = d => {
   await retour(); assert.equal(await vue(), 'carte'); assert.equal(await n('App.minimizeApp'), 0);
   if (process.argv[2]) await p.screenshot({ path: path.join(process.argv[2], 'carte.png') });
   await retour(); assert.equal(await n('App.minimizeApp'), 1); ok('bouton Retour : fenêtre, carte, sortie');
+
+  // En marche vers le lieu suivant : des pas, une seule fois, coupés à l'arrivée.
+  const q = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(); q.on('pageerror', e => err.push(e.message));
+  await q.addInitScript(faux); await q.goto(url); await q.waitForSelector('.acc h1'); await q.locator('[data-a="go:mission"]').first().click();
+  const act = a => q.evaluate(x => { const e = document.createElement('button'); e.dataset.a = x; document.body.append(e); e.click(); e.remove(); }, a);
+  await act('debut:1'); await act('sol'); await q.waitForTimeout(400); await act('suite'); await q.waitForSelector('.marche'); await q.waitForTimeout(80);
+  const pas = () => q.evaluate(() => __sons.filter(x => x[1] === 4).length);
+  assert.equal(await pas(), 1); await act('arrive'); await q.waitForTimeout(80); assert.equal(await pas(), 1); assert.equal(await q.evaluate(() => __stops), 1);
+  await act('go:carte'); await act('lieu:1'); await q.waitForSelector('.marche'); await q.waitForTimeout(80); assert.equal(await pas(), 2);
+  await q.evaluate(() => sonFuite()); assert.deepEqual((await q.evaluate(() => __sons)).at(-1), [false, 2.5]);
+  ok('sons : des pas en marchant, plus rapides pour la fuite');
 
   assert.deepEqual(err, []); assert.deepEqual(dehors, []); ok('aucune erreur, aucun appel réseau');
   await b.close(); srv.close(); console.log('Coque : tout est bon');

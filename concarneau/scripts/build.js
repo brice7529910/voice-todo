@@ -30,7 +30,7 @@ fs.writeFileSync(path.join(W, 'index.html'), html.slice(0, a).replace('</head>',
 fs.copyFileSync(path.join(R, 'src/effets.css'), path.join(W, 'effets.css'));
 // Sons : un fichier par nom, voir sons/LISEZMOI.md.
 fs.mkdirSync(path.join(W, 'sons'));
-const NOMS = ['mer', 'vent', 'porte', 'clef', 'erreur', 'mensonge'], liste = {};
+const NOMS = ['mer', 'vent', 'porte', 'clef', 'erreur', 'mensonge', 'pas', 'fuite'], liste = {};
 for (const f of fs.readdirSync(path.join(R, 'sons'))) {
   const m = f.match(/^(.+)\.(wav|mp3|ogg|m4a)$/i);
   if (!m) continue;

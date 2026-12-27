@@ -10,6 +10,8 @@ Un fichier absent = silence, rien ne casse.
 | `clef.wav` | clef gagnée | 1 à 2 s |
 | `erreur.wav` | mauvaise réponse | moins de 1 s |
 | `mensonge.wav` | mensonge démasqué | 1 à 3 s |
+| `pas.wav` | en marche vers le lieu suivant | 3 à 5 s |
+| `fuite.wav` | on refait le chemin du coupable | 2 à 3 s |
 
 WAV : 44,1 kHz, 16 bits, mono. La boucle est fondue automatiquement.
 Son trouvé en ligne : noter ici sa source et sa licence (usage commercial obligatoire).
@@ -27,3 +29,5 @@ sous licence CC0 (usage commercial permis, sans mention obligatoire). Extraits r
 | `clef.wav` | R09-44-Unlocking a Door | archive.org/details/Red_Library_Doors |
 | `erreur.wav` | R09-12-Wooden Thuds and Slams | archive.org/details/Red_Library_Doors |
 | `mensonge.wav` | G19-15-Single Clock Tower Hits | archive.org/details/GOLD_TAPE_19_20_Bells_Buzzers |
+
+`pas.wav` et `fuite.wav` : enregistrés sur place par l'auteur du jeu, le 27/12/2026. `fuite` = les mêmes pas, accélérés.
