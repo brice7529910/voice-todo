@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 const path = require('path'), assert = require('assert'), cap = process.argv[2];
 (async () => {
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 360, height: 740 }, hasTouch: true, reducedMotion: 'reduce' }), err = [];
+  const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }), p = await b.newPage({ viewport: { width: 360, height: 740 }, hasTouch: true, reducedMotion: 'reduce' }), err = [];
   p.setDefaultTimeout(8000); p.on('pageerror', e => err.push(e.message));
   const act = a => p.evaluate(x => { const e = document.createElement('button'); e.dataset.a = x; document.body.append(e); e.click(); e.remove(); }, a);
   const S = () => p.evaluate(() => JSON.parse(localStorage.getItem('porte1576-v1'))), photo = n => cap && p.screenshot({ path: path.join(cap, n + '.png') });

@@ -7,7 +7,12 @@ module.exports = [
  `window.recit&&window.recit({V,A,L,X,SUS,DEP,JEU,PLUS,FAUX,IMG,PIN,suiv,out,gps:window.gps,rue:window.rue,nuit:window.nuit,gagne,save,voix:window.voixGuetteur,photos:window.photosLivrees||[],K,P,G,CL,clef,sceau,photo,tour,bul,esc,ret,draw,S:()=>S,U:()=>U});\nconst act=e=>{const b=e.target.closest("[data-a]")`],
 
 // Pas encore de photo : une vue dessinée (src/dessins.js) à la place de « Photo à venir »
-[`function photo(i){const k=`, `function photo(i){if(window.dessin&&!P[nom(i,0)]&&!P[nom(i,1)])return window.dessin(i,ret);const k=`],
+[`function photo(i){const k=`, `function photo(i){if(window.dessin&&!P[nom(i,0)]&&!P[nom(i,1)])return window.dessin(i,ret);const k=!P[nom(i,0)]?1:!P[nom(i,1)]?0:`],
+// Avec photo : vraie légende, bascule jour / nuit, et pas d'onglet vers une photo qui n'existe pas
+['alt="${u?esc(L[i].ph[k]):""}"', 'alt="${u?esc(window.legende(i,k)):""}"'],
+['${K("1576","av:1",av?"on":"")}${K("Aujourd\'hui","av:0",av?"":"on")}', '${K("La nuit","av:1",av?"on":"",`aria-pressed="${!!av}"`)}${K("Le jour","av:0",av?"":"on",`aria-pressed="${!av}"`)}'],
+['<div class="r" style="padding:10px 22px 0">${K(T("Vue large"),"ph:0","s",k?"":\'style="border-color:var(--j)"\')}${K(T("Détail"),"ph:1","s",k?\'style="border-color:var(--j)"\':"")}</div>`}',
+ '${P[nom(i,0)]&&P[nom(i,1)]?`<div class="r deux" style="padding:10px 22px 0">${[0,1].map(x=>K(window.legende(i,x),"ph:"+x,"s",`aria-pressed="${k==x}"`)).join("")}</div>`:""}`}'],
 // Portraits dans les interrogatoires et l'accusation
 ['<div><b class="j">${d.l}</b><h2>${SUS[k]}</h2></div>${d.q', '<div class="tete">${window.portrait(k)}<div><b class="j">${d.l}</b><h2>${SUS[k]}</h2></div></div>${d.q'],
 [`</b>. Choisis trois preuves.</p>`, `</b>. Choisis trois preuves : une qui montre qu'il pouvait aller jusqu'à la porte, et deux qui montrent qu'il pouvait prendre les clefs.</p>`],

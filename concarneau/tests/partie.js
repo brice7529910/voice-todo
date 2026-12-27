@@ -9,7 +9,7 @@ const REP = {
   0: [5, 'c:1', 'c:1', 'c:1', 4, 'jeu', 5, 'c:1', 'jeu', 'c:6', 'r:1787', 'c:1', 'r:1885', null, 'r:1859', 'c:2', 'c:1'],
 };
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch({ args: ['--allow-file-access-from-files'] });
   await Promise.all([1, 0].map(async m => {
     const p = await b.newPage({ viewport: { width: 412, height: 900 }, reducedMotion: 'reduce' }), err = [];
     p.on('pageerror', e => err.push(e.message));
@@ -28,7 +28,7 @@ const REP = {
       }
       if (i === 10) { await act('go:carnet'); await photo('carnet'); assert.equal(await p.locator('.q3 .su').count(), 3); }
       await act('lieu:' + i); const r = REP[m][i];
-      if (i) { assert.match(await p.locator('#app').innerText(), /En marche vers/); await photo(i + 'm'); await act('arrive'); } await photo(i + 's'); if (r !== null) { await act('enigme'); await photo(i); }
+      if (i) { assert.match(await p.locator('#app').innerText(), /En marche vers/); await photo(i + 'm'); await act('arrive'); } assert.equal(await p.locator('.dessin').count(), i > 9 ? 1 : 0, 'photo dans les murs, dessin dehors'); await photo(i + 's'); if (r !== null) { await act('enigme'); await photo(i); }
       if (r === null) await act('rien');
       else {
         // Avant chaque énigme de l'enquête, le guetteur dit pourquoi on la fait.

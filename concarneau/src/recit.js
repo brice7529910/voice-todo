@@ -51,7 +51,7 @@ export const LIEUX = [
   o: "la place Saint-Guénolé et sa fontaine au crocodile",
   s: ["Ça sonnait dans tous les villages autour. Ça voulait dire : « Venez vite, Concarneau est prise ! »",
     "Et ils sont venus. Des centaines. Des paysans, des voisins, tout le pays. En quelques jours, ils faisaient le tour de la ville.",
-    "Les cavaliers, eux, étaient coincés dedans. Ils s'étaient installés dans l'église, juste à côté. Ils rigolaient déjà moins."],
+    "Les cavaliers, eux, étaient coincés dedans. Ils s'étaient installés dans l'église, pas loin d'ici. Ils rigolaient déjà moins."],
   g: "Tu vois celui-là, avec sa belle plume ? C'est La Vigne, un des chefs des cavaliers. Il fait le malin, mais regarde ses mains : il tremble. Vas-y, il adore parler de lui.",
   y: ["Les cloches nous disaient quelque chose. Trouve le mot, et tu sauras ce que les gens du dehors étaient en train de préparer."], yp: ["Ils arrivaient de partout, par groupes. J'en ai compté autant qu'il y a d'animaux sur la fontaine. Combien ?"],
   v: ["Regarde bien le museau du crocodile. Tu en as déjà vu un avec un museau aussi fin, toi ?", "C'est normal : ce n'est pas un crocodile. C'est un gavial du Gange, une bête qu'on trouve en Inde. On s'en est rendu compte en la réparant, pour son retour en 2024.", "Le Télégramme, 13 juin 2024"],
@@ -66,12 +66,12 @@ export const LIEUX = [
   f: "Kermassonnet, le chef des cavaliers, dormait chez un marchand.",
   p: "Un marchand… Dis donc, on n'en aurait pas croisé un, tout à l'heure ?" },
 { w: ["On longe le mur. Touche-le, si tu veux. Il en a vu, celui-là.", "À force de faire semblant, ceux du dehors ont fini par attaquer pour de bon."],
-  o: "la porte au Vin, au pied de sa tour",
+  o: "la porte au Vin, au pied de sa tour. Si elle est barrée à cause de la mer, reste devant : tout ce qu'il te faut est de ce côté-ci",
   s: ["Ils ont mis du bois contre la porte pour la brûler. Et ils ont sorti les échelles, pour passer par-dessus le mur.",
     "Sauf que les échelles étaient trop courtes ! Je te jure. J'ai rigolé tout seul dans mon coin.",
     "Résultat : personne n'est entré. Ni par la porte, ni par-dessus."],
   y: ["Est-ce que quelqu'un a pu passer par-dessus le mur ? C'est ça qu'on doit savoir. Fais le calcul avec moi."],
-  v: ["Il y a des boules de fer plantées dans le mur, du côté de la tour Neuve. Combien tu en vois ?", "Trois boulets. Ils sont du XIXe siècle, rien à voir avec nous. Mais une fois, en 1373, la ville a été prise parce qu'on avait creusé sous le mur. En 1576, pas de trou, pas de boulet : la porte s'est ouverte, c'est tout.", "Guide de la Ville-Close, office de tourisme"],
+  v: ["Si tu peux, cherche des boules de fer plantées dans le mur, du côté de la tour Neuve. Pas les lampes rondes, hein ! Combien tu en vois ?", "Trois boulets. Ils sont du XIXe siècle, rien à voir avec nous. Mais une fois, en 1373, la ville a été prise parce qu'on avait creusé sous le mur. En 1576, pas de trou, pas de boulet : la porte s'est ouverte, c'est tout.", "Guide de la Ville-Close, office de tourisme"],
   f: "Les échelles étaient trop courtes : personne n'est entré de l'extérieur.",
   p: "Si personne n'a pu entrer, c'est que quelqu'un a ouvert de l'intérieur. Quelqu'un d'ici." },
 { w: ["On descend vers l'eau. Tu sens le vent ? Garde ça dans un coin de ta tête.", "Les cavaliers ne pouvaient plus sortir. Il leur restait un seul espoir, et ça devait arriver par la mer."],
@@ -187,7 +187,7 @@ export const VOIR = [
   [5, "Le Fer à Cheval et le Petit Château", "La grosse tour ronde, face à la mer. Juste à côté, les Concarnois appellent ça le Petit Château. Les soldats s'y entraînaient."],
   [5, "La tour de la Fortune et la tour du Maure", "Deux tours, côté sud. Leurs noms, personne ne sait d'où ils viennent. Dans celle du Maure, il reste les traces d'une cheminée : quelqu'un vivait là."],
   [6, "La porte au Vin et sa tour"], [6, "Les trois boulets"],
-  [6, "La façade de l'église", "Une façade toute seule, avec son clocher rond, et plus d'église derrière. L'église de 1576, celle où les cavaliers s'étaient installés, était à cet endroit."],
+  [6, "La façade de l'église", "Une façade toute seule, avec son clocher rond, et plus d'église derrière. Celle-là date de 1830. L'église où les cavaliers s'étaient installés était ailleurs dans la ville, près du prieuré. Il n'en reste rien."],
   [7, "La cale et le bac"], [7, "La porte des Larrons"],
   [7, "Le carré des Larrons", "Le petit théâtre en plein air, près de la porte des Larrons. L'été, il y a des spectacles."],
   [8, "Les trous de presse à sardines"],
@@ -218,6 +218,10 @@ const INTRO = [
   ["17 janvier 1576", "Trente cavaliers nous ont pris la ville.", "Des protestants. Ils nous ont eus par ruse. Ils ont fermé la porte et enfermé les gens chez eux. Dehors, tout le pays est arrivé pour nous sortir de là."],
   ["22 janvier 1576", "Et une nuit, la porte s'est ouverte.", "Quelqu'un, à l'intérieur, a volé les clefs et ouvert à ceux du dehors. On était sauvés. Mais qui a fait ça ? C'est à toi de trouver."],
 ];
+
+// Ce que montrent les photos livrées (photos/) : [vue large, détail].
+const LEGENDES = [["Vue du quai", "La porte"], ["Le beffroi", "Le cadran"], ["La maison", "La tour"], ["La rue", "Saint Guénolé"], ["La place", "L'ancienne église"],
+  ["La poudrière", "Tout en haut"], ["La porte au Vin", "La tour"], ["La cale", "Vu du rempart"], ["Le puits", "Le mur"], ["La porte", "La cour d'entrée"]];
 
 export function recit(J) {
   const { V, A, L, X, SUS, DEP, JEU, PLUS, FAUX, IMG, PIN, K, P } = J, S = J.S, U = J.U;
@@ -272,6 +276,8 @@ export function recit(J) {
     8: "On ignore où se trouvait la maison du marchand. Et une autre version de l'histoire, celle d'Agrippa d'Aubigné, raconte qu'il avait d'abord fait boire les soldats.|Société d'histoire et d'archéologie de Bretagne, 1936" });
   // Photos livrées avec l'appli (dossier photos/). Celles prises sur le téléphone passent devant.
   for (const n of J.photos) P[n] ??= 'photos/' + n;
+  window.legende = (i, k) => (LEGENDES[i] || ['Vue large', 'Détail'])[k];
+  const ambiance = (n, sinon) => P[`ambiance-${n}.jpg`] || sinon;
 
   const breton = i => S().lg === 'br' && i < 2;
   // Une scène ne s'anime qu'à son arrivée, pas à chaque redessin.
@@ -287,7 +293,7 @@ export function recit(J) {
     const n = U().s || 0, a = anime('intro' + n);
     if (n < INTRO.length) {
       const [t, g, d] = INTRO[n];
-      return `<div class="film f${n}${a}" data-a="sl:${n + 1}" style="background-image:url(${[IMG.plan, IMG.mur, IMG.nuit, IMG.nuit][n]})">
+      return `<div class="film f${n}${a}" data-a="sl:${n + 1}" style="background-image:url(${ambiance(n + 1, [IMG.plan, IMG.mur, IMG.nuit, IMG.nuit][n])})">
         <button class="s passe" data-a="sl:${INTRO.length}">Passer</button>
         <div><b class="j">${t}</b><h1>${g}</h1><p>${d}</p></div>
         <div class="points" aria-hidden="true">${INTRO.map((_, j) => `<i class="${j === n ? 'on' : ''}"></i>`).join('')}</div>
@@ -327,6 +333,7 @@ export function recit(J) {
     return `${tete}${no ? J.bul(J.FAUX[Math.min(2, Math.max(0, e - 1))]) : y ? dit(y) : ''}${h.slice(c + 7).replace(/<\/div>$/, '')}${pied}`;
   }
   // La marche : on va d'un lieu à l'autre avec le guetteur, avant toute énigme.
+  const vueDe = i => { const n = L[i].s + '-large.jpg'; return P[n] ? `<img class="repere" src="${P[n]}" alt="${window.legende(i, 0)}">` : ''; };
   function marche(i) {
     const t = LIEUX[i], a = anime('marche' + i), [x, y] = PIN[i - 1] || [], [X2, Y2] = PIN[i] || [];
     const cx = (x + X2) / 2, cy = (y + Y2) / 2, w = Math.max(170, Math.abs(X2 - x) + 90), h = w * 0.62;
@@ -336,7 +343,7 @@ export function recit(J) {
       : `<div class="trajet dehors" style="background-image:url(${dessin(i).replace(/[()']/g, escape)})"></div>`;
     return `${plan}<div class="p${a} recit marche"><div><b class="j">En marche vers</b><h2>${L[i].n}</h2></div>
       <div class="gd voix"><img src="${IMG.face}" alt="Le guetteur"><div>${lignes(t.w, 0.15)}</div></div>
-      <div class="carte"><b class="j">Avance jusqu'à voir</b><p>${t.o[0].toUpperCase() + t.o.slice(1)}.</p>${J.gps.bloc(i)}</div>
+      <div class="carte"><b class="j">Avance jusqu'à voir</b>${vueDe(i)}<p>${t.o[0].toUpperCase() + t.o.slice(1)}.</p>${J.gps.bloc(i)}</div>
       <div class="bas" style="--d:1.2s">${K("J'y suis", 'arrive')}${K('Voir la carte', 'go:carte', 's w')}<button class="g lien" data-a="dire">Écouter le guetteur</button></div></div>`;
   }
   A.arrive = () => { U().la = 1; J.draw(); scrollTo(0, 0); };
@@ -389,7 +396,7 @@ export function recit(J) {
   // Le détour par les remparts : ce qu'on voit par deux meurtrières du Fer à Cheval.
   function meurtriere() {
     const r = S().mr;
-    return `<div class="gain"><b class="j">Le détour du guetteur</b><h1>Par la meurtrière</h1></div>
+    return `<div class="gain"><b class="j">Le détour du guetteur</b><h1>Par la meurtrière</h1></div>${P['ambiance-meurtriere.jpg'] ? `<figure class="vraie"><img src="${P['ambiance-meurtriere.jpg']}" alt="La mer et des maisons, vues par une fente du rempart"><figcaption>Une vraie meurtrière de la Ville-Close.</figcaption></figure>` : ''}
       <div class="gd voix"><img src="${IMG.face}" alt="Le guetteur"><div><p>Si les remparts sont ouverts, monte jusqu'au Fer à Cheval, la grosse tour qui regarde la mer. Et colle ton œil aux meurtrières.</p><p>Une montre le large. Une autre montre la tour du Gouverneur, juste à côté de l'entrée. Le soir du 22, laquelle il fallait surveiller ?</p></div></div>
       <div class="fentes">${[1, 0].map(l => K(fente(l) + (l ? 'Le large' : "L'entrée"), 'mr:' + (l ? 1 : 2), r === (l ? 1 : 2) ? 'on' : '')).join('')}</div>
       ${r ? `<p class="pense">${r === 2 ? 'Eh oui, l\'entrée !' : 'Eux aussi, ils regardaient par là.'} Ils attendaient leurs bateaux. Pendant ce temps, personne ne pensait à la porte.</p>` : ''}

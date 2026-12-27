@@ -26,7 +26,12 @@ const W = path.join(__dirname, '../www'), cap = process.argv[2];
   const act = a => p.evaluate(x => { const e = document.createElement('button'); e.dataset.a = x; document.body.append(e); e.click(); e.remove(); }, a);
   const texte = () => p.locator('#app').innerText(), photo = n => cap && p.screenshot({ path: path.join(cap, n + '.png'), fullPage: true });
   await p.goto(url); await p.waitForSelector('.acc');
-  await act('debut:1'); assert.ok(!/Photo à venir/.test(await texte())); assert.equal(await p.locator('.dessin img').count(), 1);
+  await act('debut:1'); assert.ok(!/Photo à venir/.test(await texte())); assert.equal(await p.locator('.dessin').count(), 0);
+  // Photos livrées : de nuit d'abord, puis de jour, et la deuxième vue.
+  const vuePh = () => p.locator('.ph img').getAttribute('src'), nuit = () => p.locator('.ph img.av').count();
+  assert.match(await vuePh(), /01-entree-large/); assert.ok(await p.locator('.ph img').evaluate(async x => { await x.decode(); return x.naturalWidth > 600; }));
+  assert.equal(await nuit(), 1); await act('av:0'); assert.equal(await nuit(), 0); await act('ph:1'); assert.match(await vuePh(), /01-entree-detail/); await act('av:1');
+  await act('ph:0');
   await act('sol'); await act('et'); assert.equal(await p.locator('.gain .portrait').count(), 1);
   await act('dep:portier'); assert.equal(await p.locator('#d .portrait').count(), 1); await act('dx');
   // Repérage : on se place au lieu 2 et on enregistre

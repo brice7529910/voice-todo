@@ -118,3 +118,10 @@
 .nu-v{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#070c10;scrollbar-width:none}.nu-v::-webkit-scrollbar{display:none}.nu-s{display:block;height:100%;width:auto;aspect-ratio:2;max-width:none;user-select:none;-webkit-user-select:none}.nu-s.grand{height:170%}
 .nu-d{padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px}.nu-d .gd{min-height:84px;margin:0}.nu-d p{margin:0}.nu-k{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px}
 .q{cursor:pointer;outline:none}.q:focus-visible>circle:last-child{stroke:#f2b90f;stroke-width:4}.omb{opacity:.62}.q.vu>circle:last-child{stroke:#f2b90f;stroke-width:3;stroke-dasharray:5 7;opacity:.75}
+
+/* Vraies photos : la nuit par défaut, le jour d'un doigt */
+.ph .av{filter:saturate(.45) contrast(1.1) brightness(.95)}
+.ph .ic,.ph .bas2{z-index:2}.ph:has(.av)::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 45%,#5f83c800,#060b1a90),#7f9ce0;mix-blend-mode:multiply}
+.deux button{font-size:16px;padding:0 10px}.deux [aria-pressed=true]{border-color:var(--j)}
+.repere{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px;display:block;margin:10px 0}
+.vraie{margin:0}.vraie img{width:100%;max-height:340px;object-fit:cover;border-radius:4px;display:block}.vraie figcaption{font-size:15px;color:#c3cacc;margin-top:8px}

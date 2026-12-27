@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 const path = require('path'), assert = require('assert'), cap = process.argv[2];
 (async () => {
-  const b = await chromium.launch(), err = [];
+  const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }), err = [];
   for (const m of [1, 0]) for (const [w, h] of [[360, 740], [320, 568]]) {
     const p = await b.newPage({ viewport: { width: w, height: h }, reducedMotion: 'reduce', deviceScaleFactor: 2 }); p.on('pageerror', e => err.push(e.message));
     const act = a => p.evaluate(x => { const e = document.createElement('button'); e.dataset.a = x; document.body.append(e); e.click(); e.remove(); }, a);

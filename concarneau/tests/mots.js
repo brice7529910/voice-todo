@@ -12,7 +12,7 @@ const path = require('path'), assert = require('assert');
     }
   }
   assert.ok(pire < 1500, 'grille trop lente : ' + pire); console.log(`  ok  180 grilles, un seul chemin par mot, pire cas ${Math.round(pire)} ms`);
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 360, height: 740 }, hasTouch: true }), err = [];
+  const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }), p = await b.newPage({ viewport: { width: 360, height: 740 }, hasTouch: true }), err = [];
   p.on('pageerror', e => err.push(e.message));
   await p.goto('file://' + path.join(__dirname, '../www/index.html')); await p.waitForSelector('.acc');
   const act = a => p.evaluate(x => { const e = document.createElement('button'); e.dataset.a = x; document.body.append(e); e.click(); e.remove(); }, a);

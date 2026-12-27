@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 const path = require('path'), assert = require('assert');
 (async () => {
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 360, height: 640 } }), err = [];
+  const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }), p = await b.newPage({ viewport: { width: 360, height: 640 } }), err = [];
   p.on('pageerror', e => err.push(e.message));
   await p.addInitScript(() => { window.__v = []; navigator.vibrate = m => { __v.push(m); return true; }; });
   await p.goto('file://' + path.join(__dirname, '../www/index.html')); await p.waitForSelector('.acc');

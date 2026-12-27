@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const www = 'file://' + fileURLToPath(new URL('../www/index.html', import.meta.url)), cap = process.argv[2];
-const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 390, height: 844 } }), err = [];
+const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }), p = await b.newPage({ viewport: { width: 390, height: 844 } }), err = [];
 p.on('pageerror', e => err.push(e.message)); p.setDefaultTimeout(8000);
 const act = a => p.evaluate(x => { const e = document.createElement('button'); e.dataset.a = x; document.body.append(e); e.click(); e.remove(); }, a);
 const photo = n => cap && p.waitForTimeout(700).then(() => p.screenshot({ path: `${cap}/n-${n}.png` }));
