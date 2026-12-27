@@ -305,17 +305,54 @@ export const LIEUX = [{
       famille: 'Trouvez le cadre vide sur la façade. Une plaque a disparu ! Chacun invente ce qu’il y avait d’écrit dessus.',
       parents: ['Les murs ont de toutes petites fentes. À quoi servaient-elles ?', 'À faire passer l’air, pour que la poudre reste sèche.'] },
 
-    { type: 'fin', image: 'nuit-passage.jpg', titre: 'Cette fois, ce n’était pas pour rire',
-      guetteur: ['Dehors, les échelles étaient prêtes. Une nuit, ils ont attaqué pour de vrai.', 'Viens au pied du mur. Tu vas voir ce qui n’allait pas.'] },
+    { type: 'passage', image: 'nuit-passage.jpg', titre: 'Cette fois, ce n’était pas pour rire',
+      guetteur: ['Dehors, les échelles étaient prêtes. Une nuit, ils ont attaqué pour de vrai.', 'Viens au pied du mur. Tu vas voir ce qui n’allait pas.'], bouton: 'J’y vais' },
+  ],
+}, {
+  nom: 'La porte au Vin',
+  etapes: [
+    { type: 'va', image: '07-va.jpg', alt: 'Une grande porte en pointe, percée dans un mur très haut',
+      titre: 'Trouve cette porte', texte: 'Elle donne sur le port. Reste devant, côté ville : tout se passe de ce côté-ci.', bouton: 'J’y suis' },
+
+    { type: 'cherche', texte: ['Envoie quelqu’un au pied du mur, puis éloigne-toi de dix pas.', 'Ferme un œil. Mesure cette personne avec ton pouce.', 'Combien de fois tient-elle jusqu’en haut du mur ?'], bouton: 'J’ai compté',
+      aides: ['Tends bien le bras. Fais monter ton pouce, une personne après l’autre.', 'Tu es seul ? Imagine-toi debout devant la porte, puis empile-toi.'], photo: '07-mur.jpg', entier: 1, legende: 'Le mur, au-dessus de la porte au Vin' },
+
+    { type: 'pile', question: 'Combien de personnes empilées ?', consigne: 'Arrête-toi quand la pile touche le haut du mur.', bon: [4, 7],
+      bas: 'Trop court ! Le haut du mur est encore loin. Mesure encore.', haut: 'Trop haut ! La pile dépasse le mur. Mesure encore.' },
+
+    { type: 'reponse', image: '07-mur.jpg', entier: 1, alt: 'Le haut du mur, avec ses petites fentes', titre: 'Un mur de géant',
+      texte: ['Les murs de la ville font 8 à 10 mètres, vus du dehors. C’est six ou sept enfants comme toi.', 'Avant, des bateaux déchargeaient leur vin ici. La porte a gardé ce nom.'],
+      guetteur: ['La deuxième nuit, ceux du dehors sont venus tout près d’ici.', 'Avec leurs échelles.'] },
+
+    { type: 'raconte', dessin: 'echelle', son: 'vent',
+      texte: ['Du bois et de la paille s’entassaient contre cette porte. On voulait y mettre le feu.', 'Puis ils ont dressé les échelles contre le mur.', 'Trop courtes ! Personne n’a pu monter.'], bouton: 'Alors, qui a ouvert ?' },
+
+    { type: 'lettres', question: 'Les mots cachés', consigne: 'Trouve les neuf mots, en ligne ou en colonne. Les lettres qui restent disent où était le héros.',
+      dit: ['Encore un !', 'Plus que deux.', 'Plus que trois.', 'Encore quatre.', 'Encore cinq.', 'Encore six.', 'Encore sept.', 'Un de trouvé. Encore huit.'], faux: 'Ce mot n’est pas dans la liste.', encore: 'Montre-moi un mot',
+      aides: ['Commence par le plus long. Tu l’as entendu dans les cloches.', 'Je t’éclaire le début et la fin d’un mot.'],
+      bravo: 'Il reste D, E, D, A, N, S. Le héros était dedans. La porte a été ouverte de l’intérieur !' },
+
+    { type: 'prouve', geste: 3, question: 'Qui n’était pas dedans ?', choix: Object.entries(CANDIDATS).map(([c, n]) => [`<img src="images/portraits/${c}.jpg" alt="">`, n]), bon: Object.keys(CANDIDATS).indexOf('capitaine'),
+      faux: 'Non. Un seul t’a dit qu’il était dehors, la nuit du 22.' },
+
+    { type: 'carnet', titre: 'Ce que tu sais', garde: 1, ecartes: ['capitaine'],
+      faits: [['La porte', 'Personne n’a passé le mur. On a ouvert de l’intérieur.'], ['Le capitaine', 'Le 22, il était dehors. Ce n’est donc pas lui.']],
+      question: 'Il en reste cinq', legende: 'Tous étaient dans la ville. Mais qui pouvait approcher des clefs ?',
+      famille: 'Avec la même astuce du pouce, combien de fois le plus grand de la famille tient-il dans la hauteur de la porte ?',
+      parents: ['Une échelle a 20 barreaux, un tous les 30 centimètres. Le mur fait 9 mètres. Combien de barreaux manque-t-il ?', 'Dix. L’échelle monte à 6 mètres. Il manque 3 mètres, donc 10 barreaux. Les mesures de l’échelle sont inventées.'] },
+
+    { type: 'fin', image: 'nuit-mur.jpg', titre: 'Les cavaliers attendaient aussi',
+      guetteur: ['Ils n’étaient que trente. Alors ils guettaient la mer : du secours devait leur arriver en bateau.', 'L’un d’eux répétait : « Demain, demain. » Il savait bien que c’était faux.'] },
   ],
 }];
 
 export const SOURCES = {
-  vrai: ['La poudrière date de 1835 et pouvait contenir 53 tonneaux. (Guide de la Ville-Close ; Ouest-France)', 'La nuit, les gens du dehors faisaient de fausses attaques, et un soldat a sauté du mur pour courir vers la porte. (Jean Moreau)',
+  vrai: ['La deuxième nuit, des échelles ont été posées entre la porte au Vin et une tour voisine. Elles étaient trop courtes. (Jean Moreau)', 'Du bois et de la paille avaient été apportés pour brûler la porte. (Jean Moreau)', 'Les murs font 8 à 10 mètres de haut. (Ville de Concarneau)', 'Au 15e siècle, on déchargeait du vin d’Aquitaine à la porte au Vin. (Guide de la Ville-Close)',
+    'La poudrière date de 1835 et pouvait contenir 53 tonneaux. (Guide de la Ville-Close ; Ouest-France)', 'La nuit, les gens du dehors faisaient de fausses attaques, et un soldat a sauté du mur pour courir vers la porte. (Jean Moreau)',
     'La fontaine date de 1856. Elle était d’abord sur le quai Pénéroff. (Ville de Concarneau)', 'Son crocodile est un gavial du Gange. (Le Télégramme)', 'Des centaines de gens sont venus au secours de la ville. (Jean Moreau)',
     'La façade de la chapelle de l’hôpital date du 16e siècle, et sa statue de saint Guénolé de 1954. (Diocèse de Quimper)', 'Les habitants étaient enfermés, sauf ceux qui logeaient des cavaliers. Le marchand Le Bris en logeait. (Jean Moreau)', 'Les marins séchaient leurs filets dans les greniers. (Guide de la Ville-Close)',
     'Le capitaine était absent le jour de l’attaque. (Jean Moreau)', 'D’après le guide de la Ville-Close, aucun gouverneur n’a habité la maison du Gouverneur, et son étage en bois date du 17e siècle.',
     'Le 17 janvier 1576, des cavaliers ont pris la ville par ruse. Le portier a été tué en ramassant des lettres. (Jean Moreau)',
     'La porte a été rouverte le 22 janvier. (Jean Moreau)', 'Une trentaine de cavaliers, et un chef, Kermassonnet, qui gardait les clefs. (Jean Moreau)', 'Un poste de guet se trouvait à la place du beffroi. (Guide de la Ville-Close)', 'Le cadran solaire date de 1853. (Ouest-France)', 'Le blason royal a été posé en 1819 et martelé en 1830. (Guide de la Ville-Close, office de tourisme)'],
-  invente: ['Le pain, les miettes et la femme au panier.', 'Ce que raconte le soldat.', 'Le code des cloches.', 'Ce que raconte La Vigne. Lui a vraiment existé.', 'Le guetteur et ce qu’il dit.', 'Tout ce que raconte le capitaine, et ses dix soldats.', 'Les trois voisins, et la porte qui s’ouvrait la nuit.', 'L’endroit où habitait le marchand, et ce qu’il raconte.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
+  invente: ['L’heure de la course. Jean Moreau dit seulement que les chefs dormaient, après une nuit sans sommeil. C’était peut-être en plein jour.', 'Le pain, les miettes et la femme au panier.', 'Ce que raconte le soldat.', 'Le code des cloches.', 'Ce que raconte La Vigne. Lui a vraiment existé.', 'Le guetteur et ce qu’il dit.', 'Tout ce que raconte le capitaine, et ses dix soldats.', 'Les trois voisins, et la porte qui s’ouvrait la nuit.', 'L’endroit où habitait le marchand, et ce qu’il raconte.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
 };

@@ -1,4 +1,4 @@
-// Version 2, six premiers lieux, joué au clic. node tests/v2.js [dossier de captures]
+// Version 2, sept premiers lieux, joué au clic. node tests/v2.js [dossier de captures]
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert');
 const W = path.join(__dirname, '../www-v2'), cap = process.argv[2];
@@ -11,6 +11,9 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 360, height: 740 }, reducedMotion: 'reduce' }), err = [];
   p.setDefaultTimeout(5000); p.on('pageerror', e => err.push(e.message)); p.on('response', r => r.status() >= 400 && !/favicon/.test(r.url()) && err.push(r.url()));
   await p.clock.install(); await p.goto(`http://localhost:${srv.address().port}/`);
+  // Le nom d'une étape est aussi une classe CSS : aucun autre élément ne doit la reprendre (sauf « cherche », voulue).
+  const types = [...fs.readFileSync(path.join(W, 'jeu.js'), 'utf8').match(/const GESTE = \{([^}]*)\}/)[1].matchAll(/(\w+):/g)].map(m => m[1]); assert.ok(types.length > 12);
+  const css = fs.readFileSync(path.join(W, 'style.css'), 'utf8'); assert.deepEqual(types.filter(t => t !== 'cherche' && new RegExp('\\.' + t + '(?![\\w-])').test(css)), []);
   let n = 0; const vu = async () => { await p.waitForTimeout(80); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'déborde'); if (cap) await p.screenshot({ path: path.join(cap, String(++n).padStart(2, '0') + '.png'), fullPage: true }); };
   const clic = async t => { await vu(); await p.getByRole('button', { name: t, exact: true }).click(); }, texte = () => p.locator('#app').innerText();
   await clic('Retrouve-le'); for (let i = 0; i < 3; i++) await clic('Continuer');
@@ -72,7 +75,19 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   for (const [i, l] of [3, 4, 5, 6].entries()) { f = await alerte(i); assert.equal(f.length, l); if (i === 2) await vu(); await p.evaluate(() => { document.getElementById('garde').dataset.pret = 'x'; }); await tours(f); await p.evaluate(() => { window.feux = []; }); }
   assert.match(await texte(), /miettes de pain/); await clic('Continuer');
   for (const i of [0, 1, 2, 3]) await p.locator(`[data-a="demande:${i}"]`).click(); await clic('Il ment !'); await paire(2, 1); assert.match(await texte(), /ne contredit pas/); await paire(1, 1); await paire(2, 3); assert.match(await texte(), /avec un panier/); await clic('Continuer');
-  await clic('Continuer'); assert.match(await texte(), /pas pour rire/i); await p.getByText('Ce qui est vrai').click(); await vu();
+  await clic('Continuer'); assert.match(await texte(), /pas pour rire/i); await clic('J’y vais');
+  // Septième lieu : la pile, les mots cachés (au toucher puis en glissant), et le capitaine écarté.
+  await clic('J’y suis'); await clic('J’ai compté'); const plus = async (n, d = 1) => { for (let i = 0; i < n; i++) await p.locator(`[data-a="pile:${d}"]`).click(); };
+  await clic('Valider'); assert.match(await texte(), /Trop court/); await plus(9); await clic('Valider'); assert.match(await texte(), /Trop haut/); await vu(); await plus(5, -1); await clic('Valider'); assert.match(await texte(), /8 à 10 mètres/); await clic('Continuer'); await clic('Alors, qui a ouvert ?');
+  const jl = await p.evaluate(async () => { const m = await import('./lettres.js'), g = [...document.querySelectorAll('[data-i]')].map(b => b.textContent).join(''), G = m.GRILLES.find(x => x.g === g);
+    // Dans chaque grille, les lettres jamais utilisées donnent le mot de la fin, et chaque mot n'apparaît qu'une fois.
+    const ok = m.GRILLES.every(x => { const l = x.mots.map(w => m.place(x.g, w)); const une = (w, i = 0, n = 0) => { for (; i < 49; i++) for (const s of [1, 7]) if ((s > 1 || i % 7 + w.length <= 7) && [...w].every((c, j) => x.g[i + j * s] === c)) n++; return n === 1; }; return x.mots.length === 9 && x.mots.every(w => une(w)) && [...x.g].filter((_, i) => !l.flat().includes(i)).join('') === m.RESTE; });
+    return { ok, l: G.mots.map(w => m.place(g, w)) }; });
+  assert.ok(jl.ok); const TL = i => p.locator(`[data-i="${i}"]`); await TL(jl.l[1][0]).click(); await TL(jl.l[1][1]).click(); assert.match(await texte(), /pas dans la liste/);
+  for (const [n, l] of jl.l.entries()) { if (n % 2) { await TL(l[0]).click(); await TL(l.at(-1)).click(); } else { const x = await TL(l[0]).boundingBox(), y = await TL(l.at(-1)).boundingBox(); await p.mouse.move(x.x + 20, x.y + 20); await p.mouse.down(); await p.mouse.move(y.x + 20, y.y + 20, { steps: 4 }); await p.mouse.up(); } assert.equal(await p.locator('.mots .ok').count(), n + 1); if (n === 2) { await p.clock.runFor(61000); await p.locator('[data-a=aide]').click(); await p.clock.runFor(61000); await p.locator('[data-a=aide]').click(); assert.equal(await p.locator('.montre').count(), 2); await vu(); } }
+  assert.equal((await p.locator('.tableau .reste').allInnerTexts()).join(''), 'DEDANS'); assert.match(await texte(), /ouverte de l’intérieur/); await vu(); await clic('Continuer');
+  await p.getByRole('button', { name: 'Soldat' }).click(); assert.match(await texte(), /Un seul t’a dit/); await vu(); await p.getByRole('button', { name: 'Capitaine' }).click(); assert.match(await texte(), /Il en reste cinq/i); assert.equal(await p.locator('.ecarte').count(), 1);
+  await clic('Continuer'); assert.match(await texte(), /attendaient aussi/i); await p.getByText('Ce qui est vrai').click(); await vu();
   await p.getByRole('button', { name: 'Recommencer' }).click(); assert.match(await texte(), /Retrouve-le/i);
-  assert.deepEqual(err, []); await b.close(); srv.close(); console.log('v2 : six lieux OK');
+  assert.deepEqual(err, []); await b.close(); srv.close(); console.log('v2 : sept lieux OK');
 })().catch(e => { console.error(e); process.exit(1); });

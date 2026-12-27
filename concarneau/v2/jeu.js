@@ -1,12 +1,13 @@
 import { OUVERTURE, LIEUX, CANDIDATS, SOURCES } from './lieux.js';
 import { lanterne } from './lanterne.js';
 import { garde as veille } from './garde.js';
+import { lettres } from './lettres.js';
 import { cloches } from './cloches.js';
 import { maison as facade } from './voisins.js';
 
 const app = document.getElementById('app'), CLE = 'kertizi-concarneau-v2';
 const neuf = () => ({ ecran: 'accueil', lieu: 0, pas: 0 });
-let E = neuf(), aide = 0, faux = '', saisie = [], trouve = 0, debut = 0, minuteur, joues = {}, maison = 0, jeu = null, vus = 0, face = {}, clous = [], coches = [];
+let E = neuf(), aide = 0, faux = '', saisie = [], trouve = 0, debut = 0, minuteur, joues = {}, maison = 0, jeu = null, vus = 0, face = {}, clous = [], coches = [], pile = 1;
 try { E = { ...neuf(), ...JSON.parse(localStorage.getItem(CLE)) }; } catch (e) { /* pas de sauvegarde */ }
 if (E.ecran === 'jeu' && !LIEUX[E.lieu]?.etapes[E.pas]) E = neuf();
 const garde = () => { try { localStorage.setItem(CLE, JSON.stringify(E)); } catch (e) { /* navigation privée */ } };
@@ -20,6 +21,11 @@ const vibre = m => { try { navigator.vibrate?.(m); } catch (e) { /* refusé */ }
 
 const papier = (x, y, r, c) => `<g class="vol" style="--x:${c}px"><g transform="translate(${x} ${y}) rotate(${r})"><path d="M-22-14h44v28h-44z" fill="#e9dfc3"/><path d="M-22-14L0 4l22-18" fill="none" stroke="#8b7748" stroke-width="2"/><circle cy="4" r="5" fill="#a52f20"/></g></g>`;
 const DESSINS = {
+  echelle: () => { const ech = (x, y, h, r) => `<g transform="rotate(${r} ${x} 206)" stroke="#a5743f" stroke-linecap="round"><path d="M${x - 11} 206V${y}M${x + 11} 206V${y}" stroke-width="5"/><path d="${[...Array(h)].map((_, i) => `M${x - 11} ${196 - i * 13}h22`).join('')}" stroke-width="3.5"/></g>`; return `<svg viewBox="0 0 390 230" role="img" aria-label="La nuit, une échelle trop courte contre un mur très haut"><defs><radialGradient id="le"><stop stop-color="#f2b90f" stop-opacity=".5"/><stop offset="1" stop-color="#f2b90f" stop-opacity="0"/></radialGradient></defs><path d="M0 0h390v230H0z" fill="#101c26"/><path d="M0 230V26h30V10h32v16h34V10h32v16h34V10h32v16h34V10h32v16h34V10h32v16h34V10h30v220z" fill="#4c4a42"/><path d="M0 52h390M0 84h390M0 116h390M0 148h390M0 180h390M40 26v26M130 26v26M230 26v26M330 26v26M80 52v32M180 52v32M280 52v32M360 52v32M36 84v32M130 84v32M222 84v32M326 84v32M84 116v32M176 116v32M282 116v32M40 148v32M232 148v32M334 148v32" stroke="#3b3932" stroke-width="2.5"/>
+    <path d="M44 212v-50q0-26 28-40 28 14 28 40v50z" fill="#1c130c"/><path d="M58 212v-66M72 212v-86M86 212v-66" stroke="#33231a" stroke-width="4"/><g stroke="#8f6233" stroke-width="8" stroke-linecap="round"><path d="M42 208l50-16M52 192l54 16M46 200h58"/></g><path d="M34 212l8-22 8 12 10-18 10 16 12-18 8 18 12-12 10 24z" fill="#c9a24a"/>
+    <circle cx="222" cy="150" r="96" fill="url(#le)"/>${ech(206, 104, 8, 4)}${ech(312, 118, 7, -5)}<g><path d="M200 112q-2-24 12-28 16 2 14 28z" fill="#6b2f25"/><path d="M216 90l12-26" stroke="#6b2f25" stroke-width="7" stroke-linecap="round"/><circle cx="229" cy="60" r="4.5" fill="#c4956f"/><circle cx="212" cy="76" r="9" fill="#c4956f"/><path d="M202 74q2-13 12-12 9 1 9 11z" fill="#3b2a1a"/><path d="M206 110l-3 20M220 110l3 18" stroke="#2c3b44" stroke-width="7" stroke-linecap="round"/></g>
+    <path d="M234 30v26" stroke="#f2b90f" stroke-width="2.5" stroke-dasharray="5 5"/><path d="M229 35l5-7 5 7M229 51l5 7 5-7" fill="none" stroke="#f2b90f" stroke-width="2.5"/><path d="M262 212v-44" stroke="#5a3c1f" stroke-width="6"/><path d="M255 170q-3-14 7-25 10 11 7 25z" fill="#f2b90f"/><path d="M0 208h390v22H0z" fill="#17232b"/></svg>`; },
+  pile: n => `<svg viewBox="0 0 200 300" role="img" aria-label="${n} personne${n > 1 ? 's' : ''} l’une sur l’autre">${Array.from({ length: n }, (_, i) => { const y = 292 - i * 28, x = 100 + (i % 2 ? 2 : -2) * (i > 0), c = ['#c0563f', '#4f7fa0', '#7a9a55', '#c08a2f'][i % 4]; return `<g><path d="M${x - 5} ${y}v-9M${x + 5} ${y}v-9" stroke="#2c3b44" stroke-width="5"/><path d="M${x - 9} ${y - 8}q0-11 9-11t9 11z" fill="${c}"/><path d="M${x - 8} ${y - 14}l-9 ${i % 2 ? -5 : 5}M${x + 8} ${y - 14}l9 ${i % 2 ? 5 : -5}" stroke="${c}" stroke-width="4" stroke-linecap="round"/><circle cx="${x}" cy="${y - 23}" r="5.4" fill="#d9a77c"/></g>`; }).join('')}<path d="M40 295h120" stroke="#56636a" stroke-width="4" stroke-linecap="round"/></svg>`,
   garde: () => `<svg viewBox="0 0 390 230" role="img" aria-label="Sur le rempart, la nuit, un garde dort appuyé sur sa pique"><defs><radialGradient id="lg"><stop stop-color="#f2b90f" stop-opacity=".5"/><stop offset="1" stop-color="#f2b90f" stop-opacity="0"/></radialGradient></defs><path d="M0 0h390v230H0z" fill="#101c26"/><circle cx="326" cy="46" r="19" fill="#d8d6c6"/><circle cx="334" cy="41" r="17" fill="#101c26"/><g fill="#c9d1d4"><circle cx="40" cy="34" r="1.6"/><circle cx="96" cy="62" r="1.3"/><circle cx="250" cy="28" r="1.6"/><circle cx="288" cy="92" r="1.3"/><circle cx="140" cy="22" r="1.3"/></g>
     <circle cx="82" cy="120" r="84" fill="url(#lg)"/><path d="M82 190v-64" stroke="#5a3c1f" stroke-width="7"/><path d="M72 128q-5-20 10-36 15 18 10 36z" fill="#f2b90f"/><path d="M78 128q-2-10 4-18 7 9 4 18z" fill="#fff3c4"/>
     <g transform="rotate(8 210 190)"><path d="M172 200q-2-66 24-84h26q26 18 26 84z" fill="#6b2f25"/><path d="M182 200q0-52 18-72h20q18 20 18 72z" fill="#7f8a8f"/><path d="M196 148h28M192 168h36" stroke="#5f696d" stroke-width="3"/><path d="M194 116q-2-26 16-28 18 0 18 24-4 14-18 14-12 0-16-10z" fill="#c4956f"/><path d="M212 108q5 3 9 0" fill="none" stroke="#4a2f1c" stroke-width="2.4" stroke-linecap="round"/><path d="M216 118q5-2 8 0" fill="none" stroke="#4a2f1c" stroke-width="2.4" stroke-linecap="round"/><path d="M186 100q0-30 26-32 26 2 26 32l10 6h-70z" fill="#93a0a5"/><path d="M212 66v32" stroke="#6f7b80" stroke-width="4"/><path d="M232 140q18 4 20 20" fill="none" stroke="#6b2f25" stroke-width="16" stroke-linecap="round"/><circle cx="253" cy="163" r="8" fill="#c4956f"/></g><path d="M250 214L262 30" stroke="#7a5a36" stroke-width="6"/><path d="M262 32l-9-2 11-26 7 28z" fill="#cfd8db"/><g fill="#e6ecee" font-family="sans-serif" font-weight="700"><text x="282" y="124" font-size="22">z</text><text x="300" y="104" font-size="28">z</text><text x="322" y="80" font-size="34">Z</text></g>
@@ -49,7 +55,8 @@ const chez = e => maison ? `<div class="photo${e.entier ? ' entier' : ''}"><img 
 const VUES = {
   va: e => `<div class="photo"><img src="images/${e.image}" alt="${e.alt}"></div><h1>${e.titre}</h1><p class="txt">${e.texte}</p><div class="bas">${k(e.bouton, 'suite')}</div>`,
   cherche: e => `<h2>Range ton téléphone.</h2><div class="txt">${p(e.texte)}</div>${aides(e)}${chez(e)}<div class="bas">${boutonAide(e)}${k(e.bouton, 'suite')}</div>`,
-  prouve: e => `<h2>${e.question}</h2><div class="choix">${e.choix.map(([d, t], i) => `<button data-a="choix:${i}">${d}<span>${t}</span></button>`).join('')}</div>${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}${chez(e)}`,
+  prouve: e => `<h2>${e.question}</h2><div class="choix">${e.choix.map(([d, t], i) => `<button data-a="choix:${i}">${d}<span>${t}</span></button>`).join('')}</div>${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}${e.photo ? chez(e) : ''}`,
+  pile: e => `<h2>${e.question}</h2><p>${e.consigne}</p><div class="empile"><button data-a="pile:-1" aria-label="Une de moins" ${pile < 2 ? 'disabled' : ''}>−</button><div>${DESSINS.pile(pile)}<b>${pile}</b></div><button data-a="pile:1" aria-label="Une de plus" ${pile > 9 ? 'disabled' : ''}>+</button></div>${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}<div class="bas">${k('Valider', 'mesure')}</div>`,
   coche: e => `<h2>${e.question}</h2><p>${e.consigne}</p><div class="choix betes">${e.choix.map(([d, t], i) => `<button data-a="coche:${i}" aria-pressed="${coches.includes(i)}">${d}<span>${t}</span></button>`).join('')}</div>${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}${chez(e)}<div class="bas">${k('Valider', 'valide', coches.length ? '' : 'disabled')}</div>`,
   reponse: e => `<div class="photo${e.entier ? ' entier' : ''}"><img src="images/${e.image}" alt="${e.alt}"></div><h1>${e.titre}</h1><div class="txt">${p(e.texte)}</div>${guetteur(e.guetteur)}<div class="bas">${k('Continuer', 'suite')}</div>`,
   raconte: e => `<div class="scene">${DESSINS[e.dessin]()}</div><div class="txt">${p(e.texte)}</div><div class="bas">${k(e.bouton, 'suite')}</div>`,
@@ -74,14 +81,15 @@ const VUES = {
       : `${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}<div class="faits">${e.dit.map(([q, t]) => `<div><b>${q}</b>« ${t} »</div>`).join('')}</div>${aides(e)}<div class="bas">${boutonAide(e)}</div>`}`;
   },
   garde: e => `<h2>${e.question}</h2><p id="dit" role="status">${e.consigne}</p><div id="garde"></div><div class="bas">${boutonAide(e)}</div>`,
+  lettres: e => `<h2>${e.question}</h2><p id="dit" role="status">${e.consigne}</p><div id="lettres"></div><div class="bas">${boutonAide(e)}</div>`,
   cloches: e => `<h2>${e.question}</h2><p id="dit" role="status">${e.consigne}</p><div id="cloches"></div><div class="bas">${boutonAide(e)}</div>`,
-  carnet: e => `<h1>${e.titre}</h1><div class="faits">${e.faits.map(([d, t]) => `<div><b>${d}</b>${t}</div>`).join('')}</div><h2>${e.question}</h2><p>${e.legende}</p><div class="ombres">${Object.entries(CANDIDATS).map(([c, n]) => `<button data-a="ombre" aria-pressed="${!!e.garde}" aria-label="${e.garde ? n : 'Une ombre'}"><img src="images/portraits/${c}.jpg" alt=""><span>${n}</span></button>`).join('')}</div>
+  carnet: e => `<h1>${e.titre}</h1><div class="faits">${e.faits.map(([d, t]) => `<div><b>${d}</b>${t}</div>`).join('')}</div><h2>${e.question}</h2><p>${e.legende}</p><div class="ombres">${Object.entries(CANDIDATS).map(([c, n]) => `<button data-a="ombre" ${e.ecartes?.includes(c) ? 'class="ecarte"' : ''} aria-pressed="${!!e.garde}" aria-label="${e.garde ? n : 'Une ombre'}"><img src="images/portraits/${c}.jpg" alt=""><span>${n}</span></button>`).join('')}</div>
     <details><summary>Défi en famille</summary><p>${e.famille}</p></details><details><summary>Défi pour les parents</summary><div><p>${e.parents[0]}</p><details><summary>Réponse</summary><p>${e.parents[1]}</p></details></div></details><div class="bas">${k('Continuer', 'suite')}</div>`,
   passage: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}${e.note ? `<p class="petit">${e.note}</p>` : ''}${k(e.bouton, 'suite')}`,
-  fin: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}<p class="petit">Fin de l’essai. Le septième lieu n’est pas encore construit.</p><details><summary>Ce qui est vrai, ce qui est inventé</summary><div><h3>Vrai</h3><ul>${SOURCES.vrai.map(t => `<li>${t}</li>`).join('')}</ul><h3>Inventé pour le jeu</h3><ul>${SOURCES.invente.map(t => `<li>${t}</li>`).join('')}</ul></div></details><button class="s" data-a="recommence">Recommencer</button>`,
+  fin: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}<p class="petit">Fin de l’essai. Le huitième lieu n’est pas encore construit.</p><details><summary>Ce qui est vrai, ce qui est inventé</summary><div><h3>Vrai</h3><ul>${SOURCES.vrai.map(t => `<li>${t}</li>`).join('')}</ul><h3>Inventé pour le jeu</h3><ul>${SOURCES.invente.map(t => `<li>${t}</li>`).join('')}</ul></div></details><button class="s" data-a="recommence">Recommencer</button>`,
 };
 // Les cinq gestes affichés en haut : va, cherche, prouve, écoute, avance.
-const GESTE = { va: 0, cherche: 1, prouve: 2, coche: 2, reponse: 2, raconte: 3, mot: 3, lanterne: 3, face: 3, voisins: 3, cloches: 3, garde: 3, carnet: 4, passage: 5, fin: 5 }, NOMS = ['Va', 'Cherche', 'Prouve', 'Écoute', 'Avance', 'Gagné'];
+const GESTE = { va: 0, cherche: 1, prouve: 2, coche: 2, pile: 2, reponse: 2, raconte: 3, mot: 3, lanterne: 3, face: 3, voisins: 3, cloches: 3, garde: 3, lettres: 3, carnet: 4, passage: 5, fin: 5 }, NOMS = ['Va', 'Cherche', 'Prouve', 'Écoute', 'Avance', 'Gagné'];
 
 function dessine(anime) {
   clearInterval(minuteur);
@@ -94,6 +102,7 @@ function dessine(anime) {
     const e = LIEUX[E.lieu].etapes[E.pas], g = e.geste ?? GESTE[e.type], affiche = e.type === 'fin' || e.type === 'passage';
     app.innerHTML = `<div class="haut"><button data-a="retour" aria-label="Retour">‹</button>${[0, 1, 2, 3, 4].map(i => `<i class="${i <= g ? 'ok' : ''}"></i>`).join('')}<span>${E.lieu + 1} · ${NOMS[g]}</span></div>${affiche ? `<div class="plein" style="background-image:url(images/${e.image});opacity:.45"></div>` : ''}<div class="corps ${e.type}${anime ? ' joue' : ''}" style="position:relative;z-index:1${affiche ? ';justify-content:flex-end' : ''}">${VUES[e.type](e)}</div>`;
     if (e.type === 'lanterne') jeu = lanterne(document.getElementById('lant'), { dire, pas: n => { vus = n; vibre(40); son(n < e.dit.length ? 'fuite' : 'porte'); dire(e.dit[n - 1]); }, reveil: n => { vus = n; vibre([60, 40, 60]); son('erreur', .5); dire(e.reveil); }, fini: () => { trouve = 1; clearInterval(minuteur); document.querySelector('.bas').innerHTML = k('Continuer', 'suite'); } });
+    if (e.type === 'lettres') jeu = lettres(document.getElementById('lettres'), { trouve: n => { vibre(40); dire(e.dit[n - 1]); }, faux: () => { vibre([40, 60, 40]); dire(e.faux); }, fini: () => { trouve = 1; clearInterval(minuteur); vibre([60, 40, 120]); son('clef'); dire(e.bravo); document.querySelector('.bas').innerHTML = k('Continuer', 'suite'); scrollTo(0, 0); } });
     if (e.type === 'garde') jeu = veille(document.getElementById('garde'), { dire, passe: n => { vibre(40); dire(e.dit[n - 1]); }, rate: () => { vibre([60, 40, 60]); dire(e.rate); }, fini: () => { trouve = 1; clearInterval(minuteur); vibre([60, 40, 120]); dire(e.bravo); document.querySelector('.bas').innerHTML = k('Continuer', 'suite'); scrollTo(0, 0); } });
     if (e.type === 'cloches') jeu = cloches(document.getElementById('cloches'), { mot: e.mot, dire, pas: n => { vibre(40); if (e.dit[n - 1]) dire(e.dit[n - 1]); }, faux: () => { vibre([40, 60, 40]); dire(e.faux); }, fini: () => { trouve = 1; clearInterval(minuteur); vibre([60, 40, 120]); dire(e.bravo); document.querySelector('.bas').innerHTML = k('Continuer', 'suite'); scrollTo(0, 0); } });
     if (e.aides && !trouve) minuteur = setInterval(() => { const b = app.querySelector('[data-a=aide]'); if (!b) return clearInterval(minuteur); const n = document.createElement('div'); n.innerHTML = boutonAide(e); if (n.firstChild.textContent !== b.textContent) b.replaceWith(n.firstChild); }, 1000);
@@ -103,7 +112,7 @@ function dessine(anime) {
   if (anime) scrollTo(0, 0);
 }
 function aller(x) {
-  Object.assign(E, x); aide = 0; faux = ''; saisie = []; trouve = 0; vus = 0; face = {}; clous = []; coches = []; maison = 0; debut = Date.now(); garde();
+  Object.assign(E, x); aide = 0; faux = ''; saisie = []; trouve = 0; vus = 0; face = {}; clous = []; coches = []; pile = 1; maison = 0; debut = Date.now(); garde();
   const e = E.ecran === 'film' ? OUVERTURE[E.pas] : E.ecran === 'jeu' ? LIEUX[E.lieu].etapes[E.pas] : 0;
   son(e?.son, e?.son === 'vent' ? .35 : .8); dessine(1);
 }
@@ -114,11 +123,13 @@ const FAIT = {
   retour: () => E.pas ? aller({ pas: E.pas - 1 }) : E.lieu ? aller({ lieu: E.lieu - 1, pas: LIEUX[E.lieu - 1].etapes.length - 1 }) : aller({ ecran: 'film', pas: OUVERTURE.length }),
   recommence: () => { maison = 0; aller(neuf()); }, maison: () => { maison = 1; dessine(); },
   // Dans le jeu de la lanterne, l'aide s'ajoute sans remettre la partie à zéro.
-  aide: e => { if (reste(aide)) return; aide++; if (!['lanterne', 'cloches', 'garde'].includes(e.type)) return dessine(); dire(e.aides[aide - 1]); if (aide === e.aides.length) jeu.eclaire(); const b = app.querySelector('[data-a=aide]'); b.outerHTML = boutonAide(e) || `<button class="s" data-a="eclaire">${e.encore || 'Éclaire-la encore'}</button>`; },
+  aide: e => { if (reste(aide)) return; aide++; if (!['lanterne', 'cloches', 'garde', 'lettres'].includes(e.type)) return dessine(); dire(e.aides[aide - 1]); if (aide === e.aides.length) jeu.eclaire(); const b = app.querySelector('[data-a=aide]'); b.outerHTML = boutonAide(e) || `<button class="s" data-a="eclaire">${e.encore || 'Éclaire-la encore'}</button>`; },
   eclaire: () => jeu.eclaire(),
   choix: (e, i) => { if (+i === e.bon) { vibre(60); return aller({ pas: E.pas + 1 }); } faux = e.faux; vibre([40, 60, 40]); son('erreur', .5); dessine(); },
   ombre: (e, v, b) => { b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', b.textContent); vibre(30); },
   coche: (e, i) => { i = +i; faux = ''; coches = coches.includes(i) ? coches.filter(j => j !== i) : [...coches, i]; vibre(20); dessine(); app.querySelector(`[data-a="coche:${i}"]`).focus({ preventScroll: true }); },
+  pile: (e, d) => { pile = Math.min(10, Math.max(1, pile + +d)); faux = ''; vibre(20); dessine(); (app.querySelector(`[data-a="pile:${d}"]:not(:disabled)`) || app.querySelector('[data-a=mesure]')).focus({ preventScroll: true }); },
+  mesure: e => { if (pile >= e.bon[0] && pile <= e.bon[1]) { vibre(60); return aller({ pas: E.pas + 1 }); } faux = pile < e.bon[0] ? e.bas : e.haut; vibre([40, 60, 40]); son('erreur', .5); dessine(); },
   valide: e => { if (String([...coches].sort((a, b) => a - b)) === String(e.bon)) { vibre(60); return aller({ pas: E.pas + 1 }); } faux = e.faux; vibre([40, 60, 40]); son('erreur', .5); dessine(); },
   cloue: (e, i) => {
     i = +i; faux = ''; clous = clous.includes(i) ? clous.filter(j => j !== i) : [...clous, i]; vibre(25);

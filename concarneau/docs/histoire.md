@@ -56,3 +56,8 @@ L'Inventaire du patrimoine (dossier IA29001871) a photographié deux vues depuis
 - Rempart est, entre le Fer à Cheval et la tour aux Chiens : restauration d'urgence annoncée en avril 2026 (concarneau.fr).
 - Restauration des fortifications votée jusqu'en 2032, en commençant par le nord, donc le côté de la porte au Vin (La Belle Bretagne).
 - Musée de la Pêche fermé pour travaux depuis novembre 2025. Réouverture prévue vers juin 2027 (Routard).
+
+## Porte au Vin (vérifié le 27 décembre 2026)
+- Deuxième nuit après la prise : échelles posées « entre la Porte au Vin et la tour de la Munition », trop courtes. Bois et paille apportés contre la porte pour y mettre le feu. Source : Jean Moreau, texte sur infobretagne.com/ligue-concarneau.htm.
+- Murs : 8 à 10 m de haut, 2,50 à 3 m d'épaisseur (rapport AVAP de la Ville de Concarneau). Vin d'Aquitaine débarqué ici au 15e siècle (guide de la Ville-Close).
+- **Heure du 22 janvier** : Moreau dit que Kermassonnet et un autre dormaient « parce qu'ils avaient veillé toute la nuit », et que Le Bris rentrait chez lui. La course a donc pu avoir lieu de jour. Le jeu la place la nuit et l'annonce dans « inventé ».
