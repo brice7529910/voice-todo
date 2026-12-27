@@ -5,6 +5,9 @@ const feuilles = [...Array(16)].map((_, i) => { const a = i * Math.PI / 8; retur
 const blason = milieu => `<svg viewBox="0 0 120 124" aria-hidden="true"><path d="M4 4h112v116H4z" fill="#8d8674"/><path d="M4 4h112v116H4z" fill="none" stroke="#5d5849" stroke-width="4"/><g fill="#c9c0a6" stroke="#6f6856" stroke-width="1.5">${feuilles}</g><ellipse cx="60" cy="62" rx="30" ry="36" fill="#a69e88" stroke="#6f6856" stroke-width="2"/>${milieu}</svg>`;
 const lys = (x, y) => `<path d="M${x} ${y - 11}q7 8 0 17-7-9 0-17zM${x - 2} ${y + 5}q-10 2-9-7 7-1 9 7zM${x + 2} ${y + 5}q10 2 9-7-7-1-9 7zM${x - 6} ${y + 5}h12v3h-12z" fill="#3b372c"/>`;
 
+// Le bas de l'étage en bois, avec trois bouts de poutre.
+const poutres = f => `<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M0 0h120v110H0z" fill="#d9b878"/><path d="M0 0h120v30H0z" fill="#e6cb92"/><path d="M14 0h9v30h-9zM56 0h9v30h-9zM98 0h9v30h-9z" fill="#77706a"/><path d="M0 28h120v13H0z" fill="#8a8279"/>${[22, 60, 98].map(x => `<g transform="translate(${x} 41)">${f}</g>`).join('')}<path d="M0 92h120v18H0z" fill="#3c3834"/></svg>`;
+
 export const CANDIDATS = { capitaine: 'Capitaine', servante: 'Servante', vigne: 'La Vigne', marchand: 'Marchand', domestique: 'Domestique', soldat: 'Soldat' };
 
 export const OUVERTURE = [
@@ -80,13 +83,59 @@ export const LIEUX = [{
       famille: 'Trouvez sur le cadran le chiffre de l’heure du goûter. Le premier qui le montre a gagné.',
       parents: ['S’il y a du soleil, lisez l’heure sur le cadran. Elle ne tombe pas juste avec votre montre. Pourquoi ?', 'Le cadran suit le soleil. Nos montres ont une heure d’avance sur lui l’hiver, deux l’été, et encore un quart d’heure parce que Concarneau est à l’ouest.'] },
 
-    { type: 'fin', image: 'nuit-tour.jpg', titre: 'Le premier des six t’attend',
-      guetteur: ['Le capitaine. Il devait défendre la ville.', 'Le jour de l’attaque, il n’était pas là. Viens, on va lui demander où il était.'] },
+    { type: 'passage', image: 'nuit-tour.jpg', titre: 'Le premier des six t’attend',
+      guetteur: ['Le capitaine. Il devait défendre la ville.', 'Le jour de l’attaque, il n’était pas là. Viens, on va lui demander où il était.'], bouton: 'J’y vais' },
+  ],
+}, {
+  nom: 'La maison du Gouverneur',
+  etapes: [
+    { type: 'va', image: '03-va.jpg', alt: 'Une vieille maison jaune, avec un étage en bois',
+      titre: 'Trouve cette maison', texte: 'Passe la porte et entre dans la ville. La maison est tout près, collée au rempart.', bouton: 'J’y suis' },
+
+    { type: 'cherche', texte: ['Lève la tête.', 'L’étage dépasse au-dessus de toi.', 'Regarde les bouts de bois qui le portent.'], bouton: 'Je les vois',
+      aides: ['L’étage est jaune, avec des bandes de bois. Regarde juste en dessous.', 'Ce sont de grosses poutres sombres, alignées au-dessus des grandes portes.'], photo: '03-poutres.jpg', entier: 1, legende: 'Le bas de l’étage, vu de près' },
+
+    { type: 'prouve', question: 'Quelle forme ont-ils ?',
+      choix: [
+        [poutres('<path d="M-10 0h20l-10 34z" fill="#4d463f"/>'), 'Des pointes'],
+        [poutres('<path d="M-11 0h22v14q0 17-11 17t-11-17z" fill="#4d463f"/>'), 'Des bouts ronds'],
+        [poutres('<path d="M-12 0h24l-2 22-10 12-10-12z" fill="#4d463f"/><circle cx="-5" cy="11" r="2.6" fill="#d9b878"/><circle cx="5" cy="11" r="2.6" fill="#d9b878"/><path d="M-5 21q5 5 10 0" fill="none" stroke="#d9b878" stroke-width="2.4"/>'), 'Des visages'],
+      ], bon: 1, faux: 'Non. Mets-toi juste en dessous, et regarde encore.', photo: '03-poutres.jpg', entier: 1, legende: 'Le bas de l’étage, vu de près' },
+
+    { type: 'reponse', image: '03-poutres.jpg', entier: 1, alt: 'De grosses poutres au bout arrondi', titre: 'Une maison qui ment',
+      texte: ['Elle s’appelle « maison du Gouverneur ». Pourtant, le gouverneur n’y habitait pas. Il vivait dans la grosse tour, juste à côté.', 'Et l’étage en bois a sans doute été construit après 1576.'],
+      guetteur: ['Ici, même les murs racontent des histoires.', 'Le capitaine est là. Écoute-le bien.'] },
+
+    { type: 'face', qui: 'capitaine', nom: 'Le capitaine', intro: 'Tu veux me parler ? Fais vite.',
+      questions: [
+        ['Où étais-tu le 17 ?', 'Loin d’ici, en voyage. Quand on m’a prévenu, c’était trop tard.'],
+        ['Qui gardait la porte ?', 'Dix de mes soldats, jour et nuit. J’avais tout prévu.'],
+        ['Et la nuit du 22 ?', 'Dehors, au pied du mur. On voulait reprendre la ville. Personne n’a pu monter.'],
+      ],
+      preuves: [
+        ['Les clefs', 'Kermassonnet les gardait sur lui, jour et nuit.'],
+        ['La lettre des cavaliers', '« Rendez-vous à la porte le 17. Un seul homme la garde. S’il se baisse, frappez. Ensuite, entrez tous. »'],
+        ['L’ombre', 'Elle venait des maisons. Elle n’est pas descendue du mur.'],
+      ],
+      bon: [1, 1], faux: 'Il hausse les épaules. Ta preuve ne contredit pas cette phrase. Essaie encore.',
+      aides: ['Il ne ment pas sur son voyage. Moi aussi, je sais qu’il n’était pas là.', 'Relis chaque indice. L’un d’eux parle de la porte.', 'Il parle de dix soldats. La lettre dit : un seul homme.'],
+      aveu: ['Un seul homme. Oui.', 'Je le savais. Je suis parti quand même. Et le portier en est mort.'],
+      guetteur: ['Je ne l’avais jamais vu baisser les yeux.'] },
+
+    { type: 'carnet', titre: 'Ce que tu sais', garde: 1,
+      faits: [['Le capitaine', 'Il avait laissé un seul homme à la porte. Il en a honte.'], ['La nuit du 22', 'Il dit qu’il était dehors, au pied du mur.']],
+      question: 'Il a menti. Alors, c’est lui ?', legende: 'Chacun des six cache quelque chose. À toi de comprendre pourquoi.',
+      famille: 'Chacun raconte trois choses sur sa journée. Une seule est fausse. Les autres doivent trouver laquelle.',
+      parents: ['Trois coffres, une seule clef, et une seule étiquette qui dit vrai. Le rouge : « La clef est ici. » Le vert : « La clef n’est pas ici. » Le bleu : « La clef n’est pas dans le rouge. » Où est la clef ?', 'Dans le vert. Si elle était dans le rouge, le rouge et le vert diraient vrai. Si elle était dans le bleu, le vert et le bleu diraient vrai. Dans le vert, seul le bleu dit vrai.'] },
+
+    { type: 'fin', image: 'nuit-gouverneur.jpg', titre: 'Une seule porte s’ouvrait',
+      guetteur: ['Les cavaliers avaient enfermé tout le monde. Personne n’avait le droit de sortir de chez soi.', 'Mais la nuit, dans la grande rue, une porte s’ouvrait quand même. Viens voir laquelle.'] },
   ],
 }];
 
 export const SOURCES = {
-  vrai: ['Le 17 janvier 1576, des cavaliers ont pris la ville par ruse. Le portier a été tué en ramassant des lettres. (Jean Moreau)',
+  vrai: ['Le capitaine était absent le jour de l’attaque. (Jean Moreau)', 'D’après le guide de la Ville-Close, aucun gouverneur n’a habité la maison du Gouverneur, et son étage en bois date du 17e siècle.',
+    'Le 17 janvier 1576, des cavaliers ont pris la ville par ruse. Le portier a été tué en ramassant des lettres. (Jean Moreau)',
     'La porte a été rouverte le 22 janvier. (Jean Moreau)', 'Une trentaine de cavaliers, et un chef, Kermassonnet, qui gardait les clefs. (Jean Moreau)', 'Un poste de guet se trouvait à la place du beffroi. (Guide de la Ville-Close)', 'Le cadran solaire date de 1853. (Ouest-France)', 'Le blason royal a été posé en 1819 et martelé en 1830. (Guide de la Ville-Close, office de tourisme)'],
-  invente: ['Le guetteur et ce qu’il dit.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
+  invente: ['Le guetteur et ce qu’il dit.', 'Tout ce que raconte le capitaine, et ses dix soldats.', 'La porte qui s’ouvrait la nuit, dans la grande rue.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
 };

@@ -3,7 +3,7 @@ import { lanterne } from './lanterne.js';
 
 const app = document.getElementById('app'), CLE = 'kertizi-concarneau-v2';
 const neuf = () => ({ ecran: 'accueil', lieu: 0, pas: 0 });
-let E = neuf(), aide = 0, faux = '', saisie = [], trouve = 0, debut = 0, minuteur, joues = {}, maison = 0, jeu = null, vus = 0;
+let E = neuf(), aide = 0, faux = '', saisie = [], trouve = 0, debut = 0, minuteur, joues = {}, maison = 0, jeu = null, vus = 0, face = {};
 try { E = { ...neuf(), ...JSON.parse(localStorage.getItem(CLE)) }; } catch (e) { /* pas de sauvegarde */ }
 if (E.ecran === 'jeu' && !LIEUX[E.lieu]?.etapes[E.pas]) E = neuf();
 const garde = () => { try { localStorage.setItem(CLE, JSON.stringify(E)); } catch (e) { /* navigation privée */ } };
@@ -29,7 +29,7 @@ const DESSINS = {
 };
 
 const reste = i => Math.max(0, Math.ceil(ATTENTE[i] - (Date.now() - debut) / 1000));
-const boutonAide = e => { if (aide >= e.aides.length) return ''; const r = reste(aide), n = e.type === 'mot' && aide === e.aides.length - 1 ? 'La solution' : 'Un coup de pouce'; return `<button class="s" data-a="aide" ${r ? 'disabled' : ''}>${n}${r ? ` dans ${r} s` : ''}</button>`; };
+const boutonAide = e => { if (aide >= e.aides.length) return ''; const r = reste(aide), n = (e.type === 'mot' || e.type === 'face') && aide === e.aides.length - 1 ? 'La solution' : 'Un coup de pouce'; return `<button class="s" data-a="aide" ${r ? 'disabled' : ''}>${n}${r ? ` dans ${r} s` : ''}</button>`; };
 const aides = e => `${aide ? `<div class="aide"><b>Coup de pouce</b>${p(e.aides.slice(0, aide))}</div>` : ''}`;
 const chez = e => maison ? `<div class="photo${e.entier ? ' entier' : ''}"><img src="images/${e.photo}" alt="${e.legende}"></div>` : '<button class="lien" data-a="maison">Je ne le vois pas : montre-moi la photo</button>';
 
@@ -37,20 +37,30 @@ const VUES = {
   va: e => `<div class="photo"><img src="images/${e.image}" alt="${e.alt}"></div><h1>${e.titre}</h1><p class="txt">${e.texte}</p><div class="bas">${k(e.bouton, 'suite')}</div>`,
   cherche: e => `<h2>Range ton téléphone.</h2><div class="txt">${p(e.texte)}</div>${aides(e)}${chez(e)}<div class="bas">${boutonAide(e)}${k(e.bouton, 'suite')}</div>`,
   prouve: e => `<h2>${e.question}</h2><div class="choix">${e.choix.map(([d, t], i) => `<button data-a="choix:${i}">${d}<span>${t}</span></button>`).join('')}</div>${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}${chez(e)}`,
-  reponse: e => `<div class="photo"><img src="images/${e.image}" alt="${e.alt}"></div><h1>${e.titre}</h1><div class="txt">${p(e.texte)}</div>${guetteur(e.guetteur)}<div class="bas">${k('Continuer', 'suite')}</div>`,
+  reponse: e => `<div class="photo${e.entier ? ' entier' : ''}"><img src="images/${e.image}" alt="${e.alt}"></div><h1>${e.titre}</h1><div class="txt">${p(e.texte)}</div>${guetteur(e.guetteur)}<div class="bas">${k('Continuer', 'suite')}</div>`,
   raconte: e => `<div class="scene">${DESSINS[e.dessin]()}</div><div class="txt">${p(e.texte)}</div><div class="bas">${k(e.bouton, 'suite')}</div>`,
   mot: e => `${e.lettre ? `<div class="papier">${p(e.lettre)}<p class="signe">${e.signe}</p></div>` : trouve ? `<div class="photo${e.entier ? ' entier' : ''}"><img src="images/${e.photo}" alt="${e.legende}"></div>` : ''}${trouve
     ? `<h2>${e.titre || e.mot + ' !'}</h2><div class="txt">${p(e.bravo)}</div>${e.guetteur ? guetteur(e.guetteur) : ''}<div class="bas">${k('Continuer', 'suite')}</div>`
     : `<h2>${e.question}</h2><div class="cases${faux ? ' secoue' : ''}" role="status" aria-label="${saisie.map(i => e.cases[i]).join(' ') || 'Aucune lettre'}">${[...e.mot].map((_, i) => `<b>${e.cases[saisie[i]] || ''}</b>`).join('')}</div>${faux ? `<p class="faux">${faux}</p>` : ''}
       <div class="lettres">${[...e.cases].map((l, i) => `<button data-a="lettre:${i}" ${saisie.includes(i) ? 'disabled' : ''}>${l}</button>`).join('')}</div>${aides(e)}${e.photo ? chez(e) : ''}<div class="bas"><button class="s" data-a="efface" ${saisie.length ? '' : 'disabled'}>Effacer</button>${boutonAide(e)}</div>`}`,
   lanterne: e => `<h2>${e.question}</h2><p id="dit" role="status">${trouve ? e.dit.at(-1) : vus ? e.dit[vus - 1] : e.consigne}</p><div id="lant"></div>${aides(e)}<div class="bas">${trouve ? k('Continuer', 'suite') : boutonAide(e)}</div>`,
+  // Face-à-face : on pose les trois questions, puis on choisit la phrase fausse et la preuve. Le jeu ne dit pas lequel des deux choix est mauvais.
+  face: e => {
+    const { lu = [], dernier, ment, phrase } = face, portrait = c => `<div class="visage ${c}"><img src="images/portraits/${e.qui}.jpg" alt="${e.nom}"><b>${e.nom}</b></div>`;
+    if (trouve) return `${portrait('honte')}<div class="dit">${p(e.aveu)}</div>${guetteur(e.guetteur)}<div class="bas">${k('Continuer', 'suite')}</div>`;
+    if (!ment) return `${portrait('')}<div class="dit" role="status">${p([dernier === undefined ? e.intro : e.questions[dernier][1]])}</div><div class="bas">${e.questions.map(([q], i) => `<button class="s${lu.includes(i) ? ' lu' : ''}" data-a="demande:${i}">${q}</button>`).join('')}${lu.length === e.questions.length ? k('Il ment !', 'ment') : ''}</div>`;
+    const cartes = phrase === undefined
+      ? `<h2>Quelle phrase est fausse ?</h2><div class="cartes">${e.questions.map(([, r], i) => `<button data-a="phrase:${i}">« ${r} »</button>`).join('')}</div>`
+      : `<h2>Prouve-le-lui</h2><p class="cite">« ${e.questions[phrase][1]} »</p><div class="cartes">${e.preuves.map(([t, d], i) => `<button data-a="preuve:${i}"><b>${t}</b>${d}</button>`).join('')}</div>`;
+    return `${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}${cartes}${aides(e)}<div class="bas">${phrase === undefined ? '' : '<button class="s" data-a="autre">Choisir une autre phrase</button>'}${boutonAide(e)}</div>`;
+  },
   carnet: e => `<h1>${e.titre}</h1><div class="faits">${e.faits.map(([d, t]) => `<div><b>${d}</b>${t}</div>`).join('')}</div><h2>${e.question}</h2><p>${e.legende}</p><div class="ombres">${Object.entries(CANDIDATS).map(([c, n]) => `<button data-a="ombre" aria-pressed="${!!e.garde}" aria-label="${e.garde ? n : 'Une ombre'}"><img src="images/portraits/${c}.jpg" alt=""><span>${n}</span></button>`).join('')}</div>
     <details><summary>Défi en famille</summary><p>${e.famille}</p></details><details><summary>Défi pour les parents</summary><div><p>${e.parents[0]}</p><details><summary>Réponse</summary><p>${e.parents[1]}</p></details></div></details><div class="bas">${k('Continuer', 'suite')}</div>`,
   passage: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}${k(e.bouton, 'suite')}`,
   fin: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}<p class="petit">Fin de l’essai. Dans le jeu, la partie gratuite s’arrête ici.</p><details><summary>Ce qui est vrai, ce qui est inventé</summary><div><h3>Vrai</h3><ul>${SOURCES.vrai.map(t => `<li>${t}</li>`).join('')}</ul><h3>Inventé pour le jeu</h3><ul>${SOURCES.invente.map(t => `<li>${t}</li>`).join('')}</ul></div></details><button class="s" data-a="recommence">Recommencer</button>`,
 };
 // Les cinq gestes affichés en haut : va, cherche, prouve, écoute, avance.
-const GESTE = { va: 0, cherche: 1, prouve: 2, reponse: 2, raconte: 3, mot: 3, lanterne: 3, carnet: 4, passage: 5, fin: 5 }, NOMS = ['Va', 'Cherche', 'Prouve', 'Écoute', 'Avance', 'Gagné'];
+const GESTE = { va: 0, cherche: 1, prouve: 2, reponse: 2, raconte: 3, mot: 3, lanterne: 3, face: 3, carnet: 4, passage: 5, fin: 5 }, NOMS = ['Va', 'Cherche', 'Prouve', 'Écoute', 'Avance', 'Gagné'];
 
 function dessine(anime) {
   clearInterval(minuteur);
@@ -66,11 +76,11 @@ function dessine(anime) {
     if (e.aides && !trouve) minuteur = setInterval(() => { const b = app.querySelector('[data-a=aide]'); if (!b) return clearInterval(minuteur); const n = document.createElement('div'); n.innerHTML = boutonAide(e); if (n.firstChild.textContent !== b.textContent) b.replaceWith(n.firstChild); }, 1000);
   }
   // Pas de retour à la ligne juste avant ? ! : ;
-  const w = document.createTreeWalker(app, NodeFilter.SHOW_TEXT); while (w.nextNode()) w.currentNode.data = w.currentNode.data.replace(/ ([?!:;»])/g, '\u00a0$1');
+  const w = document.createTreeWalker(app, NodeFilter.SHOW_TEXT); while (w.nextNode()) w.currentNode.data = w.currentNode.data.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
   if (anime) scrollTo(0, 0);
 }
 function aller(x) {
-  Object.assign(E, x); aide = 0; faux = ''; saisie = []; trouve = 0; vus = 0; maison = 0; debut = Date.now(); garde();
+  Object.assign(E, x); aide = 0; faux = ''; saisie = []; trouve = 0; vus = 0; face = {}; maison = 0; debut = Date.now(); garde();
   const e = E.ecran === 'film' ? OUVERTURE[E.pas] : E.ecran === 'jeu' ? LIEUX[E.lieu].etapes[E.pas] : 0;
   son(e?.son, e?.son === 'vent' ? .35 : .8); dessine(1);
 }
@@ -85,6 +95,13 @@ const FAIT = {
   eclaire: () => jeu.eclaire(),
   choix: (e, i) => { if (+i === e.bon) { vibre(60); return aller({ pas: E.pas + 1 }); } faux = e.faux; vibre([40, 60, 40]); son('erreur', .5); dessine(); },
   ombre: (e, v, b) => { b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', b.textContent); vibre(30); },
+  demande: (e, i) => { face.dernier = +i; face.lu = [...new Set([...(face.lu || []), +i])]; vibre(20); dessine(); scrollTo(0, 0); },
+  ment: () => { face.ment = 1; debut = Date.now(); dessine(); scrollTo(0, 0); },
+  phrase: (e, i) => { face.phrase = +i; faux = ''; dessine(); scrollTo(0, 0); }, autre: () => { delete face.phrase; dessine(); },
+  preuve: (e, i) => {
+    if (face.phrase === e.bon[0] && +i === e.bon[1]) { trouve = 1; faux = ''; vibre([60, 40, 120]); son('clef'); } else { delete face.phrase; faux = e.faux; vibre([40, 60, 40]); son('erreur', .5); }
+    dessine(); scrollTo(0, 0);
+  },
   efface: () => { saisie.pop(); faux = ''; dessine(); },
   lettre: (e, i) => {
     saisie.push(+i); faux = '';
