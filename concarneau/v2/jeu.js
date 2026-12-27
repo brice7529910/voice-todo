@@ -53,7 +53,7 @@ function dessine(anime) {
   else if (E.ecran === 'film') {
     const f = OUVERTURE[E.pas];
     app.innerHTML = f ? `${f.image ? `<div class="plein" style="background-image:url(images/${f.image})"></div>` : ''}<div class="film${f.image ? '' : ' seul'}">${f.t.map(t => `<h1>${t}</h1>`).join('')}${k('Continuer', 'suite')}</div>`
-      : `<div class="corps joue"><div class="photo"><img src="images/guetteur.jpg" alt="Le guetteur, sous sa capuche" style="object-position:50% 30%"></div><h2>Je suis le guetteur.</h2><div class="txt"><p>Cette nuit-là, je montais la garde. J’ai vu une ombre courir. Pas son visage.</p><p>Je cherche son nom depuis 450 ans. J’ai besoin de toi.</p></div><div class="bas">${k('Je t’aide', 'commence')}</div></div>`;
+      : `<div class="corps joue"><div class="photo"><img src="images/guetteur.jpg" alt="Le guetteur, sous sa capuche" style="object-position:50% 30%"></div><h2>Je suis le guetteur.</h2><div class="txt"><p>En 1576, je gardais cette ville. Cette nuit-là, j’ai vu une ombre courir. Pas son visage.</p><p>Elle nous a tous sauvés. Je ne quitterai pas mon poste sans lui dire merci. Aide-moi à trouver son nom.</p></div><div class="bas">${k('Je t’aide', 'commence')}</div></div>`;
   } else {
     const e = LIEUX[E.lieu].etapes[E.pas], g = GESTE[e.type];
     app.innerHTML = `<div class="haut"><button data-a="retour" aria-label="Retour">‹</button>${[0, 1, 2, 3, 4].map(i => `<i class="${i <= g ? 'ok' : ''}"></i>`).join('')}<span>${NOMS[g]}</span></div>${e.type === 'fin' ? `<div class="plein" style="background-image:url(images/${e.image});opacity:.45"></div>` : ''}<div class="corps ${e.type}${anime ? ' joue' : ''}" style="position:relative;z-index:1${e.type === 'fin' ? ';justify-content:flex-end' : ''}">${VUES[e.type](e)}</div>`;
