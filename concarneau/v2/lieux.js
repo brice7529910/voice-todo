@@ -20,14 +20,14 @@ export const LIEUX = [{
       titre: 'Trouve cette porte', texte: 'Elle est au bout du pont. Mets-toi devant, sur le côté.', bouton: 'J’y suis' },
 
     { type: 'cherche', texte: ['Lève la tête.', 'Au-dessus de la porte, il y a un blason.', 'Regarde ce qu’il y a au milieu.'], bouton: 'J’ai trouvé',
-      aides: ['Il est clair, presque blanc. Le reste du mur est gris.', 'Il est entre deux longs trous noirs, au-dessus de l’arche.'], photo: '01-blason.jpg' },
+      aides: ['Il est clair, presque blanc. Le reste du mur est gris.', 'Il est entre deux longs trous noirs, au-dessus de l’arche.'], photo: '01-blason.jpg', legende: 'Le blason, vu de près' },
 
     { type: 'prouve', question: 'Qu’est-ce qu’il y a au milieu ?',
       choix: [
         [blason('<path d="M60 40v42M48 50h24M42 68q3 16 18 16t18-16" fill="none" stroke="#3b372c" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="36" r="5" fill="none" stroke="#3b372c" stroke-width="4"/>'), 'Une ancre'],
         [blason(lys(48, 52) + lys(72, 52) + lys(60, 78)), 'Trois fleurs'],
         [blason('<path d="M42 48l10 5M66 42l8 9M48 72l12-4M68 78l9-7M55 58l8 3" stroke="#8a826d" stroke-width="2.5"/>'), 'Plus rien'],
-      ], bon: 2, faux: 'Non. Lève encore la tête, et regarde bien le milieu.', photo: '01-blason.jpg' },
+      ], bon: 2, faux: 'Non. Lève encore la tête, et regarde bien le milieu.', photo: '01-blason.jpg', legende: 'Le blason, vu de près' },
 
     { type: 'reponse', image: '01-blason.jpg', alt: 'Le blason, tout lisse au milieu', titre: 'Effacé !',
       texte: ['C’était le blason du roi. En 1830, on l’a cassé au marteau.', 'En 1576, il n’était pas encore là.'],
@@ -49,13 +49,44 @@ export const LIEUX = [{
       famille: 'Traversez la porte sans faire un seul bruit. Le premier qu’on entend a perdu.',
       parents: ['Un nouveau roi est arrivé en 1830. Lequel venait d’être chassé ?', 'Charles X, chassé en juillet 1830. C’est pour ça qu’on a cassé les blasons de sa famille.'] },
 
-    { type: 'fin', image: 'nuit-tour.jpg', titre: 'Monte la garde avec moi',
-      guetteur: ['Tu vois la tour, juste derrière ? Cette nuit-là, j’étais là-haut.', 'C’est de là que j’ai vu l’ombre.'] },
+    { type: 'passage', image: 'nuit-tour.jpg', titre: 'Monte la garde avec moi',
+      guetteur: ['Tu vois la tour avec l’horloge ? À sa place, il y avait mon poste de guet.', 'C’est de là que j’ai vu l’ombre.'], bouton: 'J’arrive' },
+  ],
+}, {
+  nom: 'Le beffroi',
+  etapes: [
+    { type: 'va', image: '02-va.jpg', alt: 'Une tour avec une horloge et un petit clocher',
+      titre: 'Trouve cette tour', texte: 'Reviens au début du pont. Regarde à gauche de la porte.', bouton: 'Je la vois' },
+
+    { type: 'cherche', texte: ['Sous l’horloge, il y a un grand cadran blanc, avec des chiffres.', 'Une phrase est écrite tout en bas.', 'Retiens son dernier mot.'], bouton: 'Je l’ai',
+      aides: ['Il est plus bas que la fenêtre, sur le mur.', 'La phrase du haut est en latin. Lis celle du bas, en français.'], photo: '02-cadran.jpg', entier: 1, legende: 'Le cadran, vu de près' },
+
+    { type: 'mot', geste: 2, mot: 'OMBRE', cases: 'RTBAEOLMSU', question: 'Le temps passe comme l’…', titre: 'Le temps passe comme l’ombre',
+      faux: 'Non. Relis la phrase du bas, jusqu’au dernier mot.', photo: '02-cadran.jpg', entier: 1, legende: 'Le cadran, vu de près',
+      aides: ['Il en faut une pour que ce cadran marche.', 'Elle te suit partout quand il y a du soleil.', 'C’est OMBRE.'],
+      bravo: ['C’est un cadran solaire, posé en 1853. Le soleil tourne, l’ombre avance, et tu lis l’heure.'],
+      guetteur: ['Une ombre qui passe… Moi aussi, j’en ai vu une.'] },
+
+    { type: 'raconte', dessin: 'clefs', son: 'vent',
+      texte: ['Une trentaine de cavaliers tenaient la ville. Personne ne pouvait plus sortir.', 'Leur chef s’appelait Kermassonnet. Il gardait les clefs sur lui, jour et nuit.', 'Et pourtant, la nuit du 22 janvier, quelqu’un les a prises.'], bouton: 'Prendre la lanterne' },
+
+    { type: 'lanterne', question: 'Retrouve l’ombre', consigne: 'Glisse ton doigt pour éclairer la ville. Touche l’ombre quand tu la vois.',
+      dit: ['Là ! Entre les maisons.', 'Il est passé sans bruit. Le garde dormait.', 'Des clefs ! Il avait des clefs à la main.', 'La porte. Il l’a ouverte.'],
+      aides: ['Cherche dans les rues, pas sur les toits.', 'Je dirige la lanterne pour toi. Regarde.'] },
+
+    { type: 'carnet', titre: 'Ce que tu sais', garde: 1,
+      faits: [['Les clefs', 'Kermassonnet les gardait sur lui, jour et nuit.'], ['L’ombre', 'Elle venait des maisons. Elle n’est pas descendue du mur.']],
+      question: 'Qui pouvait approcher Kermassonnet ?', legende: 'Regarde-les encore. As-tu déjà une idée ? Garde-la pour toi.',
+      famille: 'Trouvez sur le cadran le chiffre de l’heure du goûter. Le premier qui le montre a gagné.',
+      parents: ['S’il y a du soleil, lisez l’heure sur le cadran. Elle ne tombe pas juste avec votre montre. Pourquoi ?', 'Le cadran suit le soleil. Nos montres ont une heure d’avance sur lui l’hiver, deux l’été, et encore un quart d’heure parce que Concarneau est à l’ouest.'] },
+
+    { type: 'fin', image: 'nuit-tour.jpg', titre: 'Le premier des six t’attend',
+      guetteur: ['Le capitaine. Il devait défendre la ville.', 'Le jour de l’attaque, il n’était pas là. Viens, on va lui demander où il était.'] },
   ],
 }];
 
 export const SOURCES = {
   vrai: ['Le 17 janvier 1576, des cavaliers ont pris la ville par ruse. Le portier a été tué en ramassant des lettres. (Jean Moreau)',
-    'La porte a été rouverte le 22 janvier. (Jean Moreau)', 'Le blason royal a été posé en 1819 et martelé en 1830. (Guide de la Ville-Close, office de tourisme)'],
-  invente: ['Le guetteur et ce qu’il dit.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
+    'La porte a été rouverte le 22 janvier. (Jean Moreau)', 'Une trentaine de cavaliers, et un chef, Kermassonnet, qui gardait les clefs. (Jean Moreau)', 'Un poste de guet se trouvait à la place du beffroi. (Guide de la Ville-Close)', 'Le cadran solaire date de 1853. (Ouest-France)', 'Le blason royal a été posé en 1819 et martelé en 1830. (Guide de la Ville-Close, office de tourisme)'],
+  invente: ['Le guetteur et ce qu’il dit.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
 };

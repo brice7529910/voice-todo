@@ -1,8 +1,9 @@
 import { OUVERTURE, LIEUX, CANDIDATS, SOURCES } from './lieux.js';
+import { lanterne } from './lanterne.js';
 
 const app = document.getElementById('app'), CLE = 'kertizi-concarneau-v2';
 const neuf = () => ({ ecran: 'accueil', lieu: 0, pas: 0 });
-let E = neuf(), aide = 0, faux = '', saisie = [], trouve = 0, debut = 0, minuteur, joues = {}, maison = 0;
+let E = neuf(), aide = 0, faux = '', saisie = [], trouve = 0, debut = 0, minuteur, joues = {}, maison = 0, jeu = null, vus = 0;
 try { E = { ...neuf(), ...JSON.parse(localStorage.getItem(CLE)) }; } catch (e) { /* pas de sauvegarde */ }
 if (E.ecran === 'jeu' && !LIEUX[E.lieu]?.etapes[E.pas]) E = neuf();
 const garde = () => { try { localStorage.setItem(CLE, JSON.stringify(E)); } catch (e) { /* navigation privée */ } };
@@ -16,6 +17,9 @@ const vibre = m => { try { navigator.vibrate?.(m); } catch (e) { /* refusé */ }
 
 const papier = (x, y, r, c) => `<g class="vol" style="--x:${c}px"><g transform="translate(${x} ${y}) rotate(${r})"><path d="M-22-14h44v28h-44z" fill="#e9dfc3"/><path d="M-22-14L0 4l22-18" fill="none" stroke="#8b7748" stroke-width="2"/><circle cy="4" r="5" fill="#a52f20"/></g></g>`;
 const DESSINS = {
+  clefs: () => `<svg viewBox="0 0 390 230" role="img" aria-label="Un poing fermé sur un trousseau de clefs"><defs><radialGradient id="lc" cx=".5" cy=".62" r=".6"><stop stop-color="#96681f"/><stop offset=".55" stop-color="#33280f"/><stop offset="1" stop-color="#0d151b"/></radialGradient></defs><path d="M0 0h390v230H0z" fill="url(#lc)"/>
+    <g fill="none" stroke="#e2b23c" stroke-width="7" stroke-linecap="round"><circle cx="196" cy="112" r="30"/><g transform="rotate(24 196 142)"><circle cx="196" cy="152" r="9"/><path d="M196 161v50M196 211h14M196 198h11"/></g><g transform="rotate(-3 196 142)"><circle cx="196" cy="154" r="9"/><path d="M196 163v52M196 215h15v-8M196 200h12"/></g><g transform="rotate(-30 196 142)"><circle cx="196" cy="152" r="9"/><path d="M196 161v46M196 207h-13M196 195h-10"/></g></g>
+    <path d="M390 14q-80 0-146 26l12 56q64-20 134-18z" fill="#4a1f1b"/><path d="M244 40l12 56-14 4-13-56z" fill="#cfc6b2"/><path d="M232 46q-28-8-50 4-14 10-14 28 0 16 14 24 10 7 24 5 22-2 34-10z" fill="#c4956f"/><path d="M170 70q14-4 26 2M168 84q14-4 28 1M176 97q12-4 22 0M184 50q-4 14 14 16 16 0 26-6" fill="none" stroke="#6b4a2c" stroke-width="2.5" stroke-linecap="round"/></svg>`,
   // Au ras du sol : les pattes du cheval, la botte du cavalier, et la main du portier vers les lettres.
   lettres: () => `<svg viewBox="0 0 390 250" role="img" aria-label="Des lettres tombent aux pieds d’un cheval. Une main se tend pour les ramasser."><defs><radialGradient id="lu" cx=".6" cy=".7" r=".75"><stop stop-color="#96681f"/><stop offset=".55" stop-color="#33280f"/><stop offset="1" stop-color="#0d151b"/></radialGradient></defs><path d="M0 0h390v250H0z" fill="url(#lu)"/><path d="M0 168h390v82H0z" fill="#0d1318" opacity=".72"/>
     <g fill="none" stroke="#2c3538" stroke-width="2">${[178, 194, 214, 238].map((y, j) => `<path d="M0 ${y}h390"/>` + [...Array(9)].map((_, i) => `<path d="M${i * 48 + (j % 2) * 24} ${y}v${[16, 20, 24, 14][j]}"/>`).join('')).join('')}</g>
@@ -27,7 +31,7 @@ const DESSINS = {
 const reste = i => Math.max(0, Math.ceil(ATTENTE[i] - (Date.now() - debut) / 1000));
 const boutonAide = e => { if (aide >= e.aides.length) return ''; const r = reste(aide), n = e.type === 'mot' && aide === e.aides.length - 1 ? 'La solution' : 'Un coup de pouce'; return `<button class="s" data-a="aide" ${r ? 'disabled' : ''}>${n}${r ? ` dans ${r} s` : ''}</button>`; };
 const aides = e => `${aide ? `<div class="aide"><b>Coup de pouce</b>${p(e.aides.slice(0, aide))}</div>` : ''}`;
-const chez = e => maison ? `<div class="photo"><img src="images/${e.photo}" alt="Le blason, vu de près"></div>` : '<button class="lien" data-a="maison">J’essaie depuis chez moi : montre-moi la photo</button>';
+const chez = e => maison ? `<div class="photo${e.entier ? ' entier' : ''}"><img src="images/${e.photo}" alt="${e.legende}"></div>` : '<button class="lien" data-a="maison">Je ne le vois pas : montre-moi la photo</button>';
 
 const VUES = {
   va: e => `<div class="photo"><img src="images/${e.image}" alt="${e.alt}"></div><h1>${e.titre}</h1><p class="txt">${e.texte}</p><div class="bas">${k(e.bouton, 'suite')}</div>`,
@@ -35,16 +39,18 @@ const VUES = {
   prouve: e => `<h2>${e.question}</h2><div class="choix">${e.choix.map(([d, t], i) => `<button data-a="choix:${i}">${d}<span>${t}</span></button>`).join('')}</div>${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}${chez(e)}`,
   reponse: e => `<div class="photo"><img src="images/${e.image}" alt="${e.alt}"></div><h1>${e.titre}</h1><div class="txt">${p(e.texte)}</div>${guetteur(e.guetteur)}<div class="bas">${k('Continuer', 'suite')}</div>`,
   raconte: e => `<div class="scene">${DESSINS[e.dessin]()}</div><div class="txt">${p(e.texte)}</div><div class="bas">${k(e.bouton, 'suite')}</div>`,
-  mot: e => `<div class="papier">${p(e.lettre)}<p class="signe">${e.signe}</p></div>${trouve
-    ? `<h2>${e.mot} !</h2><div class="txt">${p(e.bravo)}</div><div class="bas">${k('Continuer', 'suite')}</div>`
+  mot: e => `${e.lettre ? `<div class="papier">${p(e.lettre)}<p class="signe">${e.signe}</p></div>` : trouve ? `<div class="photo${e.entier ? ' entier' : ''}"><img src="images/${e.photo}" alt="${e.legende}"></div>` : ''}${trouve
+    ? `<h2>${e.titre || e.mot + ' !'}</h2><div class="txt">${p(e.bravo)}</div>${e.guetteur ? guetteur(e.guetteur) : ''}<div class="bas">${k('Continuer', 'suite')}</div>`
     : `<h2>${e.question}</h2><div class="cases${faux ? ' secoue' : ''}" role="status" aria-label="${saisie.map(i => e.cases[i]).join(' ') || 'Aucune lettre'}">${[...e.mot].map((_, i) => `<b>${e.cases[saisie[i]] || ''}</b>`).join('')}</div>${faux ? `<p class="faux">${faux}</p>` : ''}
-      <div class="lettres">${[...e.cases].map((l, i) => `<button data-a="lettre:${i}" ${saisie.includes(i) ? 'disabled' : ''}>${l}</button>`).join('')}</div>${aides(e)}<div class="bas"><button class="s" data-a="efface" ${saisie.length ? '' : 'disabled'}>Effacer</button>${boutonAide(e)}</div>`}`,
-  carnet: e => `<h1>${e.titre}</h1><div class="faits">${e.faits.map(([d, t]) => `<div><b>${d}</b>${t}</div>`).join('')}</div><h2>${e.question}</h2><p>${e.legende}</p><div class="ombres">${Object.entries(CANDIDATS).map(([c, n]) => `<button data-a="ombre" aria-pressed="false" aria-label="Une ombre"><img src="images/portraits/${c}.jpg" alt=""><span>${n}</span></button>`).join('')}</div>
-    <details><summary>Défi en famille</summary><p>${e.famille}</p></details><details><summary>Défi pour les parents</summary><div><p>${e.parents[0]}</p><details><summary>Réponse</summary><p>${e.parents[1]}</p></details></div></details><div class="bas">${k('Lieu suivant', 'suite')}</div>`,
-  fin: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}<p class="petit">Fin de l’essai. Le deuxième lieu commence ici.</p><details><summary>Ce qui est vrai, ce qui est inventé</summary><div><h3>Vrai</h3><ul>${SOURCES.vrai.map(t => `<li>${t}</li>`).join('')}</ul><h3>Inventé pour le jeu</h3><ul>${SOURCES.invente.map(t => `<li>${t}</li>`).join('')}</ul></div></details><button class="s" data-a="recommence">Recommencer</button>`,
+      <div class="lettres">${[...e.cases].map((l, i) => `<button data-a="lettre:${i}" ${saisie.includes(i) ? 'disabled' : ''}>${l}</button>`).join('')}</div>${aides(e)}${e.photo ? chez(e) : ''}<div class="bas"><button class="s" data-a="efface" ${saisie.length ? '' : 'disabled'}>Effacer</button>${boutonAide(e)}</div>`}`,
+  lanterne: e => `<h2>${e.question}</h2><p id="dit" role="status">${trouve ? e.dit.at(-1) : vus ? e.dit[vus - 1] : e.consigne}</p><div id="lant"></div>${aides(e)}<div class="bas">${trouve ? k('Continuer', 'suite') : boutonAide(e)}</div>`,
+  carnet: e => `<h1>${e.titre}</h1><div class="faits">${e.faits.map(([d, t]) => `<div><b>${d}</b>${t}</div>`).join('')}</div><h2>${e.question}</h2><p>${e.legende}</p><div class="ombres">${Object.entries(CANDIDATS).map(([c, n]) => `<button data-a="ombre" aria-pressed="${!!e.garde}" aria-label="${e.garde ? n : 'Une ombre'}"><img src="images/portraits/${c}.jpg" alt=""><span>${n}</span></button>`).join('')}</div>
+    <details><summary>Défi en famille</summary><p>${e.famille}</p></details><details><summary>Défi pour les parents</summary><div><p>${e.parents[0]}</p><details><summary>Réponse</summary><p>${e.parents[1]}</p></details></div></details><div class="bas">${k('Continuer', 'suite')}</div>`,
+  passage: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}${k(e.bouton, 'suite')}`,
+  fin: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}<p class="petit">Fin de l’essai. Dans le jeu, la partie gratuite s’arrête ici.</p><details><summary>Ce qui est vrai, ce qui est inventé</summary><div><h3>Vrai</h3><ul>${SOURCES.vrai.map(t => `<li>${t}</li>`).join('')}</ul><h3>Inventé pour le jeu</h3><ul>${SOURCES.invente.map(t => `<li>${t}</li>`).join('')}</ul></div></details><button class="s" data-a="recommence">Recommencer</button>`,
 };
 // Les cinq gestes affichés en haut : va, cherche, prouve, écoute, avance.
-const GESTE = { va: 0, cherche: 1, prouve: 2, reponse: 2, raconte: 3, mot: 3, carnet: 4, fin: 5 }, NOMS = ['Va', 'Cherche', 'Prouve', 'Écoute', 'Avance', 'Gagné'];
+const GESTE = { va: 0, cherche: 1, prouve: 2, reponse: 2, raconte: 3, mot: 3, lanterne: 3, carnet: 4, passage: 5, fin: 5 }, NOMS = ['Va', 'Cherche', 'Prouve', 'Écoute', 'Avance', 'Gagné'];
 
 function dessine(anime) {
   clearInterval(minuteur);
@@ -54,22 +60,29 @@ function dessine(anime) {
     app.innerHTML = f ? `${f.image ? `<div class="plein" style="background-image:url(images/${f.image})"></div>` : ''}<div class="film${f.image ? '' : ' seul'}">${f.t.map(t => `<h1>${t}</h1>`).join('')}${k('Continuer', 'suite')}</div>`
       : `<div class="corps joue"><img class="heros" src="images/portraits/guetteur.jpg" alt="Le guetteur, sous sa capuche, une lanterne à la main"><h2>Je suis le guetteur.</h2><div class="txt"><p>En 1576, je gardais cette ville. Cette nuit-là, j’ai vu une ombre courir. Pas son visage.</p><p>Elle nous a tous sauvés. Je ne quitterai pas mon poste sans lui dire merci. Aide-moi à trouver son nom.</p></div><div class="bas">${k('Je t’aide', 'commence')}</div></div>`;
   } else {
-    const e = LIEUX[E.lieu].etapes[E.pas], g = GESTE[e.type];
-    app.innerHTML = `<div class="haut"><button data-a="retour" aria-label="Retour">‹</button>${[0, 1, 2, 3, 4].map(i => `<i class="${i <= g ? 'ok' : ''}"></i>`).join('')}<span>${NOMS[g]}</span></div>${e.type === 'fin' ? `<div class="plein" style="background-image:url(images/${e.image});opacity:.45"></div>` : ''}<div class="corps ${e.type}${anime ? ' joue' : ''}" style="position:relative;z-index:1${e.type === 'fin' ? ';justify-content:flex-end' : ''}">${VUES[e.type](e)}</div>`;
+    const e = LIEUX[E.lieu].etapes[E.pas], g = e.geste ?? GESTE[e.type], affiche = e.type === 'fin' || e.type === 'passage';
+    app.innerHTML = `<div class="haut"><button data-a="retour" aria-label="Retour">‹</button>${[0, 1, 2, 3, 4].map(i => `<i class="${i <= g ? 'ok' : ''}"></i>`).join('')}<span>${E.lieu + 1} · ${NOMS[g]}</span></div>${affiche ? `<div class="plein" style="background-image:url(images/${e.image});opacity:.45"></div>` : ''}<div class="corps ${e.type}${anime ? ' joue' : ''}" style="position:relative;z-index:1${affiche ? ';justify-content:flex-end' : ''}">${VUES[e.type](e)}</div>`;
+    if (e.type === 'lanterne') jeu = lanterne(document.getElementById('lant'), { dire, pas: n => { vus = n; vibre(40); son(n < e.dit.length ? 'fuite' : 'porte'); dire(e.dit[n - 1]); }, fini: () => { trouve = 1; clearInterval(minuteur); document.querySelector('.bas').innerHTML = k('Continuer', 'suite'); } });
     if (e.aides && !trouve) minuteur = setInterval(() => { const b = app.querySelector('[data-a=aide]'); if (!b) return clearInterval(minuteur); const n = document.createElement('div'); n.innerHTML = boutonAide(e); if (n.firstChild.textContent !== b.textContent) b.replaceWith(n.firstChild); }, 1000);
   }
+  // Pas de retour à la ligne juste avant ? ! : ;
+  const w = document.createTreeWalker(app, NodeFilter.SHOW_TEXT); while (w.nextNode()) w.currentNode.data = w.currentNode.data.replace(/ ([?!:;»])/g, '\u00a0$1');
   if (anime) scrollTo(0, 0);
 }
 function aller(x) {
-  Object.assign(E, x); aide = 0; faux = ''; saisie = []; trouve = 0; debut = Date.now(); garde();
+  Object.assign(E, x); aide = 0; faux = ''; saisie = []; trouve = 0; vus = 0; maison = 0; debut = Date.now(); garde();
   const e = E.ecran === 'film' ? OUVERTURE[E.pas] : E.ecran === 'jeu' ? LIEUX[E.lieu].etapes[E.pas] : 0;
   son(e?.son, e?.son === 'vent' ? .35 : .8); dessine(1);
 }
+const dire = t => { const d = document.getElementById('dit'); if (d) d.textContent = t; };
 const FAIT = {
   ouvre: () => aller({ ecran: 'film', pas: 0 }), commence: () => aller({ ecran: 'jeu', lieu: 0, pas: 0 }),
-  suite: () => aller({ pas: E.pas + 1 }), retour: () => E.pas ? aller({ pas: E.pas - 1 }) : aller({ ecran: 'film', pas: OUVERTURE.length }),
+  suite: () => E.ecran === 'jeu' && !LIEUX[E.lieu].etapes[E.pas + 1] ? aller({ lieu: E.lieu + 1, pas: 0 }) : aller({ pas: E.pas + 1 }),
+  retour: () => E.pas ? aller({ pas: E.pas - 1 }) : E.lieu ? aller({ lieu: E.lieu - 1, pas: LIEUX[E.lieu - 1].etapes.length - 1 }) : aller({ ecran: 'film', pas: OUVERTURE.length }),
   recommence: () => { maison = 0; aller(neuf()); }, maison: () => { maison = 1; dessine(); },
-  aide: e => { if (!reste(aide)) { aide++; dessine(); } },
+  // Dans le jeu de la lanterne, l'aide s'ajoute sans remettre la partie à zéro.
+  aide: e => { if (reste(aide)) return; aide++; if (e.type !== 'lanterne') return dessine(); dire(e.aides[aide - 1]); if (aide === e.aides.length) jeu.eclaire(); const b = app.querySelector('[data-a=aide]'); b.outerHTML = boutonAide(e) || '<button class="s" data-a="eclaire">Éclaire-la encore</button>'; },
+  eclaire: () => jeu.eclaire(),
   choix: (e, i) => { if (+i === e.bon) { vibre(60); return aller({ pas: E.pas + 1 }); } faux = e.faux; vibre([40, 60, 40]); son('erreur', .5); dessine(); },
   ombre: (e, v, b) => { b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', b.textContent); vibre(30); },
   efface: () => { saisie.pop(); faux = ''; dessine(); },

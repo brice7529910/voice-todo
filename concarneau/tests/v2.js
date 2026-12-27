@@ -1,4 +1,4 @@
-// Version 2, premier lieu, joué au clic. node tests/v2.js [dossier de captures]
+// Version 2, deux premiers lieux, joué au clic. node tests/v2.js [dossier de captures]
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert');
 const W = path.join(__dirname, '../www-v2'), cap = process.argv[2];
@@ -22,7 +22,14 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   const tape = async m => { for (const l of m) await p.locator('.lettres button:not(:disabled)', { hasText: l }).first().click(); };
   await tape('MOTS'); assert.match(await texte(), /Relis la dernière phrase/); await vu(); await tape('RUSE'); assert.match(await texte(), /piège/);
   await p.reload(); assert.match(await texte(), /mot de passe/); await tape('RUSE'); await clic('Continuer');
-  const o = p.locator('.ombres button'); assert.equal(await o.count(), 6); await vu(); for (let i = 0; i < 6; i++) await o.nth(i).click(); assert.equal(await p.locator('.ombres [aria-pressed=true]').count(), 6); await p.waitForTimeout(50); await p.clock.runFor(1500); await p.waitForTimeout(900); await clic('Lieu suivant'); await p.getByText('Ce qui est vrai').click(); await vu();
+  const o = p.locator('.ombres button'); assert.equal(await o.count(), 6); await vu(); for (let i = 0; i < 6; i++) await o.nth(i).click(); assert.equal(await p.locator('.ombres [aria-pressed=true]').count(), 6); await p.waitForTimeout(50); await p.clock.runFor(1500); await p.waitForTimeout(900); await clic('Continuer'); await clic('J’arrive');
+  // Deuxième lieu : le mot lu sur le cadran, puis l'ombre suivie à la lanterne.
+  await clic('Je la vois'); await clic('Je l’ai'); await tape('TABLE'); assert.match(await texte(), /jusqu’au dernier mot/); await tape('OMBRE'); assert.match(await texte(), /1853/); await clic('Continuer'); await clic('Prendre la lanterne'); await vu();
+  const tap = async (x, y) => { const r = await p.locator('.lant').boundingBox(); await p.mouse.move(r.x + x / 390 * r.width, r.y + y / 500 * r.height); await p.mouse.down(); await p.mouse.up(); };
+  await p.locator('.lnoir').waitFor(); await tap(330, 246); assert.match(await texte(), /dort debout/); await tap(262, 356); assert.ok(!/Des clefs/.test(await texte()), 'dans l’ordre'); await tap(292, 136); assert.match(await texte(), /Entre les maisons/); await vu();
+  await p.clock.runFor(61000); await p.getByRole('button', { name: 'Un coup de pouce' }).click(); assert.match(await texte(), /pas sur les toits/); await p.clock.runFor(61000); await p.getByRole('button', { name: 'Un coup de pouce' }).click(); await vu();
+  await tap(112, 246); await tap(262, 356); assert.match(await texte(), /Des clefs/); await tap(196, 440); assert.match(await texte(), /Il l’a ouverte/); await clic('Continuer');
+  assert.equal(await p.locator('.ombres [aria-pressed=true]').count(), 6); await clic('Continuer'); await p.reload(); assert.match(await texte(), /premier des six/i); await p.getByText('Ce qui est vrai').click(); await vu();
   await p.getByRole('button', { name: 'Recommencer' }).click(); assert.match(await texte(), /Retrouve-le/i);
-  assert.deepEqual(err, []); await b.close(); srv.close(); console.log('v2 : premier lieu OK');
+  assert.deepEqual(err, []); await b.close(); srv.close(); console.log('v2 : deux lieux OK');
 })().catch(e => { console.error(e); process.exit(1); });
