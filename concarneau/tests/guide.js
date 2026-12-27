@@ -33,7 +33,9 @@ const W = path.join(__dirname, '../www'), cap = process.argv[2];
   assert.equal(await nuit(), 1); await act('av:0'); assert.equal(await nuit(), 0); await act('ph:1'); assert.match(await vuePh(), /01-entree-detail/); await act('av:1');
   await act('ph:0');
   await act('sol'); await act('et'); assert.equal(await p.locator('.gain .portrait').count(), 1);
-  await act('dep:portier'); assert.equal(await p.locator('#d .portrait').count(), 1); await act('dx');
+  // Le portier est mort : c'est le guetteur qu'on interroge.
+  assert.match(await texte(), /Demander au guetteur/i); assert.ok(!/Lui parler/i.test(await texte()));
+  await act('dep:portier'); assert.match(await p.locator('#d').innerText(), /Il est mort. Le guetteur répond/i); assert.equal(await p.locator('#d .portrait').count(), 1); if (cap) await p.screenshot({ path: path.join(cap, 'portier.png') }); await act('dx');
   // Repérage : on se place au lieu 2 et on enregistre
   await act('go:photos'); await p.getByText('Repérage GPS').click();
   await p.locator('[data-gps="ici:1"]').click(); await p.waitForFunction(() => /Enregistré, à/.test(document.getElementById('rep1').textContent));

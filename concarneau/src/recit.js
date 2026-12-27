@@ -13,7 +13,7 @@ export const LIEUX = [
 { s: ["Tu vois cette porte ? En 1576, il n'y avait qu'un gars pour la garder. Le portier. Je le connaissais bien, un brave homme.",
     "Le 17 janvier, un cavalier arrive. Il s'arrête là, juste où tu es, et il fait tomber son courrier. Le portier se baisse pour l'aider. Normal, tu aurais fait pareil.",
     "Eh ben l'autre l'a poignardé. Comme ça. J'étais là-haut, j'ai tout vu, et j'ai rien pu faire."],
-  g: "Tiens, il est toujours là, le pauvre. Depuis ce jour-là, il ne dit plus un mot. Demande-moi ce que tu veux, je réponds pour lui.",
+  g: "Tu vois cette ombre, près de la porte ? C'est lui, le portier. Il est mort ce jour-là, et il n'a plus jamais dit un mot. Mais moi, j'ai tout vu de là-haut. Demande-moi, je te raconte.",
   y: ["Une de leurs lettres est restée par terre. Lis-la. Je veux savoir comment ils ont préparé leur coup."], yp: ["Avant de chercher qui a ouvert, il faut savoir combien de temps on est restés enfermés. Tu comptes avec moi ?"],
   v: ["Lève la tête, côté pont. Au-dessus de la porte, il y a un blason. Qu'est-ce qu'il a de bizarre ?", "Il est tout abîmé, et c'est fait exprès ! C'était le blason du roi, posé en 1819. En 1830, on l'a cassé à coups de marteau.", "Guide de la Ville-Close, office de tourisme"],
   f: "Ils sont entrés par ruse. Le portier a été tué tout de suite, le 17 janvier.",
@@ -204,7 +204,7 @@ export const QUESTIONS = [
 const SUSPECTS = { portier: "Il gardait la porte.", capitaine: "Il devait défendre la ville.", marchand: "Il héberge des cavaliers chez lui.", vigne: "Un des chefs des cavaliers.", domestique: "Il travaille pour La Vigne.", soldat: "Il monte la garde pour les cavaliers." };
 // Interrogatoires : l'ordre des réponses compte, la fausse reste à la même place que dans le jeu.
 const PAROLES = {
-portier: [["Il faisait quoi, quand c'est arrivé ?", "Il ramassait des lettres. Il rendait service, c'est tout."], ["Il est mort quand ?", "Le 17. Les cavaliers n'étaient même pas encore tous entrés."], ["Il était seul pour garder la porte ?", "Tout seul. Un homme pour toute une ville, tu imagines ?"]],
+portier: [["Il faisait quoi, quand c'est arrivé ?", "Il ramassait les lettres du cavalier. Il rendait service, c'est tout."], ["Il est mort quand ?", "Le 17, tout de suite. Les cavaliers n'étaient même pas encore tous entrés."], ["Il était seul pour garder la porte ?", "Tout seul. Un homme pour toute une ville, tu imagines ?"]],
 capitaine: [["Tu étais où, le 17 ?", "En déplacement ! Ça arrive à tout le monde, non ?"], ["Et tes clefs, qui les a ?", "Ceux qui ont pris la ville, évidemment. Moi, j'étais loin, je te dis."], ["Elle était bien gardée, la ville ?", "Très bien gardée ! J'avais tout prévu. Rien à me reprocher."]],
 marchand: [["Pourquoi tu n'es pas enfermé, toi ?", "Oh, moi, j'héberge du monde. Je rends service, voilà."], ["Tu héberges qui ?", "Des cavaliers. Des gens simples. Personne d'important, vraiment."], ["Et la nuit, tu fais quoi ?", "J'écoute les alertes, comme tout le monde. Avec ce bruit, qui peut dormir ?"]],
 vigne: [["Tu es qui, toi ?", "La Vigne ! Un des chefs. Tu n'as jamais entendu parler de moi ?"], ["C'est toi qui as les clefs ?", "Non. C'est Kermassonnet. Il dort avec, si tu veux savoir."], ["Et si la ville est reprise ?", "Je me battrai jusqu'au bout. Me cacher, moi ? Tu veux rire."]],
@@ -262,7 +262,7 @@ export function recit(J) {
   const ok = A.ok;
   A.ok = () => { const s = S(), u = U(); if (s.v !== 'lieu' || s.i !== 9 || s.ok[9] || u.c !== L[9].a) return ok(); u.cle = 1; u.no = 0; J.draw(); scrollTo(0, 0); };
   Object.assign(SUS, { vigne: "La Vigne", domestique: "Le domestique de La Vigne" });
-  DEP.portier.v = '';
+  DEP.portier.v = ''; DEP.portier.l = 'Il est mort. Le guetteur répond pour lui';
   DEP.vigne.v = "On sait qu'il était dans la ville. Le croiser sur cette place est un choix du jeu."; DEP.domestique.v = "Le croiser ici est un choix du jeu.";
   DEP.capitaine.v = "On ignore où il logeait. Le croiser ici est un choix du jeu."; DEP.marchand.v = "On ignore où était sa maison. Le croiser dans cette rue est un choix du jeu.";
   DEP.capitaine.l = "À la maison du Gouverneur";
@@ -301,7 +301,7 @@ export function recit(J) {
     }
     return `<div class="p${a} suite"><div class="veille"><img src="${IMG.garde}" alt=""><div><b class="j">Le guetteur</b>
       <p>« Hé, n'aie pas peur ! Moi, c'est le guetteur. Cette nuit-là, j'étais de garde.</p></div></div>
-      <div class="voix"><p>On est restés coincés ici, moi et tous ceux qu'on a soupçonnés. Tant que personne ne dit qui a ouvert, on ne peut pas partir.</p><p>Moi, j'ai promis de ne rien dire. Mais toi, tu peux trouver. Allez, viens marcher avec moi. Je te raconte, et tu vas les croiser en chemin.&nbsp;»</p></div>
+      <div class="voix"><p>Oui, je suis mort depuis 450 ans. Ça surprend, au début. On est restés coincés ici, moi et tous ceux qu'on a soupçonnés : des ombres. Tant que personne ne dit qui a ouvert, on ne peut pas partir.</p><p>Moi, j'ai promis de ne rien dire. Mais toi, tu peux trouver. Allez, viens marcher avec moi. Je te raconte, et tu vas les croiser en chemin.&nbsp;»</p></div>
       <div class="carte"><b class="j">Ton enquête</b><p>Celui que tu cherches, c'est celui qui répond aux trois questions. Chaque lieu te donne un morceau de réponse.</p><ul class="q3">${QUESTIONS.map(([q]) => `<li><b>${q}</b></li>`).join('')}</ul></div>
       <h2>Comment veux-tu jouer ?</h2>
       <button class="mode" data-a="debut:1"><b>Enquête</b><span>Des codes à trouver. C'est toi qui élimines les suspects.</span></button>
@@ -372,13 +372,13 @@ export function recit(J) {
 
   // Étapes après une bonne réponse : une idée par écran.
   function etapes(i) {
-    const s = S(), l = J.G(i), e = [], su = Object.keys(DEP).find(k => DEP[k].i === i);
+    const s = S(), l = J.G(i), e = [], su = Object.keys(DEP).find(k => DEP[k].i === i), muet = su === 'portier';
     e.push(() => i < 10
       ? `<div class="gain">${J.clef(...(i < 9 ? J.CL[i] : J.CL[6]))}<h1>${i === 9 ? "La porte s'ouvre" : 'Clef gagnée'}</h1><p class="g">${J.sceau(i)} sceau${J.sceau(i) > 1 ? 'x' : ''} sur 3. Une erreur ou une aide coûte un sceau.</p></div>${U().rep ? `<p>${U().rep}</p>` : ''}
         <div class="carte"><b class="j">Ce qu'on vient d'apprendre</b><p>${l.f}</p>${l.k ? `<p><b>Une marque de la vraie clef.</b> ${l.k}</p>` : ''}</div><p class="g">Ça aide à répondre à : <b class="j">${QUESTIONS.find(q => q[1].includes(i))[0]}</b></p><p class="pense">${LIEUX[i].p}</p>`
       : `<div class="gain"><b class="j">${l.dl}</b><h1 class="date">${l.d}</h1></div>${U().rep ? `<p>${U().rep}</p>` : ''}<p style="text-align:center">Cette date rejoint ton carnet.</p>`);
-    if (su) e.push(() => `<div class="gain">${carteSuspect(su, SUS[su], { texte: SUSPECTS[su], plus: 'grande' })}<b class="j">Tu croises quelqu'un</b></div>
-      <div class="gd voix"><img src="${IMG.face}" alt="Le guetteur"><div><p>${LIEUX[i].g}</p></div></div>${s.me[su] ? `<p class="j">Tu l'as eu : il mentait.</p>` : ''}${K(s.vu[su] ? 'Revoir ses réponses' : 'Lui parler', 'dep:' + su, 's w')}${DEP[su].v ? `<p class="g">${DEP[su].v}</p>` : ''}`);
+    if (su) e.push(() => `<div class="gain">${carteSuspect(su, SUS[su], { texte: SUSPECTS[su], plus: 'grande' })}<b class="j">${muet ? "L'ombre du portier" : "Tu croises quelqu'un"}</b></div>
+      <div class="gd voix"><img src="${IMG.face}" alt="Le guetteur"><div><p>${LIEUX[i].g}</p></div></div>${s.me[su] ? `<p class="j">Tu l'as eu : il mentait.</p>` : ''}${K(muet ? (s.vu[su] ? 'Revoir ses réponses' : 'Demander au guetteur') : s.vu[su] ? 'Revoir ses réponses' : 'Lui parler', 'dep:' + su, 's w')}${DEP[su].v ? `<p class="g">${DEP[su].v}</p>` : ''}`);
     // En Promenade, le jeu écarte les suspects tout seul : on le montre.
     const hors = s.m ? [] : (L[i].x || []).filter(croise);
     if (hors.length) e.push(() => `<div class="gain"><b class="j">On avance</b><h1>${hors.length > 1 ? 'Eux, on les écarte' : 'Lui, on l\'écarte'}</h1></div><div class="cartes">${hors.map(k => carteSuspect(k, SUS[k], { eteint: 1, plus: 'souffle' })).join('')}</div><p class="pense">${hors.length > 1 ? 'Leurs lanternes s\'éteignent.' : 'Sa lanterne s\'éteint.'} Il ${reste() > 1 ? `reste ${reste()} suspects` : 'ne reste qu\'un suspect'}.</p>`);
