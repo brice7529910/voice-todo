@@ -1,4 +1,4 @@
-// Version 2, cinq premiers lieux, joué au clic. node tests/v2.js [dossier de captures]
+// Version 2, six premiers lieux, joué au clic. node tests/v2.js [dossier de captures]
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert');
 const W = path.join(__dirname, '../www-v2'), cap = process.argv[2];
@@ -62,7 +62,17 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   for (const i of [0, 1, 2, 3]) await p.locator(`[data-a="demande:${i}"]`).click(); assert.match(await texte(), /ment deux fois/); await clic('Il ment !');
   const paire = async (x, y) => { await p.locator(`[data-a="phrase:${x}"]`).click(); await p.locator(`[data-a="preuve:${y}"]`).click(); };
   await paire(3, 0); assert.match(await texte(), /ne contredit pas/); await paire(2, 1); assert.match(await texte(), /encore une fois/); assert.ok(await p.locator('[data-a="phrase:2"]').isDisabled()); await vu(); await paire(1, 3); assert.match(await texte(), /Des centaines, oui/); await clic('Continuer');
-  await clic('Continuer'); assert.match(await texte(), /ne dormaient plus/i); await p.getByText('Ce qui est vrai').click(); await vu();
+  await clic('Continuer'); assert.match(await texte(), /ne dormaient plus/i); await clic('J’y vais');
+  // Sixième lieu : la gargouille, les quatre alertes de la garde, puis le soldat.
+  await clic('J’y suis'); await clic('J’ai trouvé'); await p.locator('[data-a="choix:0"]').click(); assert.match(await texte(), /sous le toit/); await vu(); await p.locator('[data-a="choix:1"]').click(); assert.match(await texte(), /53 tonneaux/); await clic('Continuer'); await clic('Monter la garde');
+  await p.evaluate(() => { window.feux = []; new MutationObserver(m => m.forEach(x => { if (x.target.dataset.t && x.target.classList.contains('allume') && !document.getElementById('garde').dataset.pret) window.feux.push(+x.target.dataset.t); })).observe(document.querySelector('.tours'), { subtree: true, attributes: true, attributeFilter: ['class'] }); });
+  const alerte = async n => { for (let i = 0; i < 80; i++) { if ((await p.locator('#garde').getAttribute('data-pret')) === String(n)) return p.evaluate(() => window.feux.splice(0)); await p.clock.runFor(100); await p.waitForTimeout(5); } assert.fail('alerte ' + n); };
+  const tours = async l => { for (const t of l) { await p.locator(`[data-t="${t}"]`).click(); await p.clock.runFor(250); } };
+  await p.getByRole('button', { name: 'Monter au poste' }).click(); let f = await alerte(0); assert.equal(f.length, 3); await tours([(f[0] + 1) % 4]); assert.match(await texte(), /mauvais côté/); await p.evaluate(() => { window.feux = []; });
+  for (const [i, l] of [3, 4, 5, 6].entries()) { f = await alerte(i); assert.equal(f.length, l); if (i === 2) await vu(); await p.evaluate(() => { document.getElementById('garde').dataset.pret = 'x'; }); await tours(f); await p.evaluate(() => { window.feux = []; }); }
+  assert.match(await texte(), /miettes de pain/); await clic('Continuer');
+  for (const i of [0, 1, 2, 3]) await p.locator(`[data-a="demande:${i}"]`).click(); await clic('Il ment !'); await paire(2, 1); assert.match(await texte(), /ne contredit pas/); await paire(1, 1); await paire(2, 3); assert.match(await texte(), /avec un panier/); await clic('Continuer');
+  await clic('Continuer'); assert.match(await texte(), /pas pour rire/i); await p.getByText('Ce qui est vrai').click(); await vu();
   await p.getByRole('button', { name: 'Recommencer' }).click(); assert.match(await texte(), /Retrouve-le/i);
-  assert.deepEqual(err, []); await b.close(); srv.close(); console.log('v2 : cinq lieux OK');
+  assert.deepEqual(err, []); await b.close(); srv.close(); console.log('v2 : six lieux OK');
 })().catch(e => { console.error(e); process.exit(1); });

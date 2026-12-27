@@ -3,9 +3,10 @@
 const GRILLE = ['ABCDE', 'FGHIJ', 'KLMNO', 'PQRST', 'UVXYZ'];
 const cloche = c => `<svg class="${c}" viewBox="0 0 60 64" aria-hidden="true"><path d="M30 4v6" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M12 48q6-6 6-20 0-18 12-18t12 18q0 14 6 20z" fill="currentColor"/><circle cx="30" cy="54" r="6" fill="currentColor"/></svg>`;
 let audio, tampons;
-const charge = async () => {
+export const charge = async () => {
   try { audio ??= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); tampons ??= Promise.all(['cloche', 'clochette'].map(n => fetch(`sons/${n}.wav`).then(r => r.arrayBuffer()).then(b => audio.decodeAudioData(b)))); return await tampons; } catch (e) { return null; /* sans son */ }
 };
+export const coup = (t, vitesse = 1) => { const s = audio.createBufferSource(); s.buffer = t; s.playbackRate.value = vitesse; s.connect(audio.destination); s.start(); };
 
 export function cloches(Z, { mot, dire, pas, faux, fini }) {
   let n = 0, tour = 0;
@@ -19,7 +20,7 @@ export function cloches(Z, { mot, dire, pas, faux, fini }) {
     for (const [k, fois, pause] of [[0, r + 1, 620], [1, c + 1, 480]]) {
       for (let i = 0; i < fois; i++) {
         if (moi !== tour || !Z.isConnected) return;
-        if (sons) { const s = audio.createBufferSource(); s.buffer = sons[k]; s.connect(audio.destination); s.start(); }
+        if (sons) coup(sons[k]);
         const v = Z.querySelector(k ? '.petite' : '.grosse'); v.classList.add('sonne'); await attend(pause * .5); v.classList.remove('sonne'); await attend(pause * .5);
       }
       await attend(500);

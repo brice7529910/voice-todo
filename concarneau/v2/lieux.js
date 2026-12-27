@@ -12,6 +12,8 @@ const saint = f => `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M0 0h
 
 const bete = f => `<svg viewBox="0 0 100 80" aria-hidden="true"><g fill="#8fb0a0" stroke="#8fb0a0" stroke-linecap="round" stroke-linejoin="round">${f}</g></svg>`, oeil = (x, y) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#0b1116" stroke="none"/>`;
 
+const tuyau = f => `<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M0 0h120v110H0z" fill="#8fa9bd"/><path d="M58 0h62v110H58z" fill="#a99b80"/><path d="M58 30h62M58 62h62M58 94h62M88 0v30M78 30v32M100 62v32" stroke="#857962" stroke-width="2.5"/><path d="M50 0h70v12H50z" fill="#39434a"/>${f}</svg>`;
+
 export const CANDIDATS = { capitaine: 'Capitaine', servante: 'Servante', vigne: 'La Vigne', marchand: 'Marchand', domestique: 'Domestique', soldat: 'Soldat' };
 
 export const OUVERTURE = [
@@ -248,16 +250,72 @@ export const LIEUX = [{
       famille: 'Chacun choisit un animal de la fontaine et prend la même pose. Aux autres de deviner lequel.',
       parents: ['Sur combien de pattes se tiennent les quatre animaux de la fontaine, tous ensemble ?', 'Douze. Quatre pour le crocodile, quatre pour la tortue, quatre pour la loutre, et aucune pour le poisson.'] },
 
-    { type: 'fin', image: 'nuit-chemin.jpg', titre: 'Ils ne dormaient plus',
-      guetteur: ['Trente cavaliers, et des centaines de gens dehors. Il fallait monter la garde sans arrêt.', 'Une nuit, un garde a vu passer quelqu’un. Il n’a rien dit à ses chefs. À toi, il le dira peut-être.'] },
+    { type: 'passage', image: 'nuit-chemin.jpg', titre: 'Ils ne dormaient plus',
+      guetteur: ['Trente cavaliers, et des centaines de gens dehors. Il fallait monter la garde sans arrêt.', 'Une nuit, un garde a vu passer quelqu’un. Il n’a rien dit à ses chefs. À toi, il le dira peut-être.'], bouton: 'J’y vais' },
+  ],
+}, {
+  nom: 'La poudrière',
+  etapes: [
+    { type: 'va', image: '06-va.jpg', alt: 'Un grand bâtiment de pierre, avec une porte et une fenêtre aux volets rouges',
+      titre: 'Trouve ce bâtiment', texte: 'Quitte la place et marche vers le bout de la ville. Cherche les volets rouges.', bouton: 'J’y suis' },
+
+    { type: 'cherche', texte: ['Imagine qu’il pleut. L’eau coule sur le toit.', 'Par où sort-elle ?', 'Va voir sur le côté, tout en haut du mur.'], bouton: 'J’ai trouvé',
+      aides: ['Cherche quelque chose qui dépasse, juste sous le toit.', 'Il y en a plusieurs, en pierre. On appelle ça des gargouilles.'], photo: '06-gargouille.jpg', entier: 1, legende: 'Le haut du mur, vu du côté' },
+
+    { type: 'prouve', question: 'Par où sort l’eau ?',
+      choix: [
+        [tuyau('<path d="M60 34H40l-12-8-4 8-10 2 4 8-4 6 14 2q6 10 32 8z" fill="#6f675a"/><circle cx="30" cy="36" r="2.6" fill="#f2b90f"/><path d="M14 46l4 3 3-3 4 3" fill="none" stroke="#e8dfcf" stroke-width="2.4"/>'), 'Un monstre'],
+        [tuyau('<path d="M60 34H24v22h36z" fill="#6f675a"/><ellipse cx="24" cy="45" rx="6" ry="11" fill="#8b8272"/><ellipse cx="24" cy="45" rx="3" ry="6" fill="#26231f"/>'), 'Un tuyau rond'],
+        [tuyau('<path d="M60 36H22q-6 0-6-6v-4M60 50H30q-22 0-22-22" fill="none" stroke="#6f675a" stroke-width="4"/><path d="M58 38H26q-12-2-14-12l-4 2q2 20 20 20h30z" fill="#6f675a"/>'), 'Une corne'],
+      ], bon: 1, faux: 'Non. Va sur le côté du bâtiment, et regarde juste sous le toit.', photo: '06-gargouille.jpg', entier: 1, legende: 'Le haut du mur, vu du côté' },
+
+    { type: 'reponse', image: '06-gargouille.jpg', entier: 1, alt: 'Un tuyau de pierre sort du mur, sous le toit', titre: 'Garder la poudre au sec',
+      texte: ['Ce bâtiment date de 1835. On y rangeait la poudre à canon, jusqu’à 53 tonneaux.', 'Mouillée, elle ne servait plus à rien. Alors on faisait tomber la pluie loin du mur.'],
+      guetteur: ['La poudre a un ennemi : l’eau.', 'Les gardes aussi en avaient un. Le sommeil.'] },
+
+    { type: 'raconte', dessin: 'garde', son: 'vent',
+      texte: ['Chaque nuit, les gens du dehors faisaient semblant d’attaquer. Des cris, du bruit, puis plus rien.', 'Les gardes couraient d’une tour à l’autre. Pour rien.', 'Au bout de cinq nuits, ils ne tenaient plus debout. Essaie, pour voir.'], bouton: 'Monter la garde' },
+
+    { type: 'garde', question: 'Suis les alertes', consigne: 'Des feux vont s’allumer sur les tours. Retiens le chemin, puis refais-le.',
+      dit: ['Bien vu. La suivante est plus longue.', 'Encore une alerte ! Ils vont plus vite.', 'La dernière. Tiens bon !'], rate: 'Raté ! Tu cours du mauvais côté. Regarde, ça recommence.', encore: 'Plus lentement',
+      aides: ['Dis le nom des tours à voix haute. À deux, c’est plus facile.', 'Je ralentis les feux pour toi.'],
+      bravo: 'Le jour se lève. Au pied de ton mur, tu trouves des miettes de pain. Quelqu’un est passé.' },
+
+    { type: 'face', qui: 'soldat', nom: 'Le soldat', intro: 'Tu ne vas rien répéter à mes chefs ?', mensonges: 'Attention, il ment deux fois.',
+      questions: [
+        ['Pourquoi étais-tu ici ?', 'On me payait. Moi, je n’avais rien contre cette ville.'],
+        ['Tu étais fatigué ?', 'Moi ? J’étais en pleine forme, comme au premier jour.'],
+        ['Qui passait devant toi, la nuit ?', 'Personne. Pas un chat.'],
+        ['Et la nuit du 22 ?', 'J’ai entendu courir. J’ai sauté du mur, et j’ai couru vers la porte.'],
+      ],
+      preuves: [
+        ['Les clefs', 'Kermassonnet les gardait sur lui, jour et nuit.'],
+        ['Les fausses alertes', 'Pendant cinq nuits, les gardes ont couru sans dormir.'],
+        ['L’ombre', 'Le 22, elle courait vers la porte, des clefs à la main.'],
+        ['Les miettes de pain', 'Le garde n’avait plus rien à manger. Pourtant, il y en avait au pied de son mur.'],
+      ],
+      bon: [[1, 1], [2, 3]], touche: 'Touché ! Il se frotte les yeux. Mais il ment encore une fois.', faux: 'Il secoue la tête. Ta preuve ne contredit pas cette phrase. Essaie encore.',
+      aides: ['Ce qu’il raconte sur le 22 est vrai. On l’a vu sauter.', 'Tu as pris sa place cette nuit. Comment te sentais-tu ? Et qu’as-tu trouvé le matin ?', 'Il était épuisé : les fausses alertes le prouvent. Et quelqu’un passait : il a laissé des miettes de pain.'],
+      aveu: ['Une femme passait, avec un panier. Elle me donnait du pain, et moi, je me taisais.', 'Le 22 aussi. Elle était devant moi quand j’ai entendu courir, là-bas, vers la porte.'],
+      guetteur: ['Moi, d’en haut, je n’ai vu qu’une seule ombre.'] },
+
+    { type: 'carnet', titre: 'Ce que tu sais', garde: 1,
+      faits: [['Le soldat', 'Le 22, il a sauté du mur et couru vers la porte.'], ['La femme au panier', 'Le 22, elle était ici, à l’autre bout de la ville.']],
+      question: 'Pourquoi courait-il ?', legende: 'Pour ouvrir la porte ? Ou pour rattraper quelqu’un ?',
+      famille: 'Trouvez le cadre vide sur la façade. Une plaque a disparu ! Chacun invente ce qu’il y avait d’écrit dessus.',
+      parents: ['Les murs ont de toutes petites fentes. À quoi servaient-elles ?', 'À faire passer l’air, pour que la poudre reste sèche.'] },
+
+    { type: 'fin', image: 'nuit-passage.jpg', titre: 'Cette fois, ce n’était pas pour rire',
+      guetteur: ['Dehors, les échelles étaient prêtes. Une nuit, ils ont attaqué pour de vrai.', 'Viens au pied du mur. Tu vas voir ce qui n’allait pas.'] },
   ],
 }];
 
 export const SOURCES = {
-  vrai: ['La fontaine date de 1856. Elle était d’abord sur le quai Pénéroff. (Ville de Concarneau)', 'Son crocodile est un gavial du Gange. (Le Télégramme)', 'Des centaines de gens sont venus au secours de la ville. (Jean Moreau)',
+  vrai: ['La poudrière date de 1835 et pouvait contenir 53 tonneaux. (Guide de la Ville-Close ; Ouest-France)', 'La nuit, les gens du dehors faisaient de fausses attaques, et un soldat a sauté du mur pour courir vers la porte. (Jean Moreau)',
+    'La fontaine date de 1856. Elle était d’abord sur le quai Pénéroff. (Ville de Concarneau)', 'Son crocodile est un gavial du Gange. (Le Télégramme)', 'Des centaines de gens sont venus au secours de la ville. (Jean Moreau)',
     'La façade de la chapelle de l’hôpital date du 16e siècle, et sa statue de saint Guénolé de 1954. (Diocèse de Quimper)', 'Les habitants étaient enfermés, sauf ceux qui logeaient des cavaliers. Le marchand Le Bris en logeait. (Jean Moreau)', 'Les marins séchaient leurs filets dans les greniers. (Guide de la Ville-Close)',
     'Le capitaine était absent le jour de l’attaque. (Jean Moreau)', 'D’après le guide de la Ville-Close, aucun gouverneur n’a habité la maison du Gouverneur, et son étage en bois date du 17e siècle.',
     'Le 17 janvier 1576, des cavaliers ont pris la ville par ruse. Le portier a été tué en ramassant des lettres. (Jean Moreau)',
     'La porte a été rouverte le 22 janvier. (Jean Moreau)', 'Une trentaine de cavaliers, et un chef, Kermassonnet, qui gardait les clefs. (Jean Moreau)', 'Un poste de guet se trouvait à la place du beffroi. (Guide de la Ville-Close)', 'Le cadran solaire date de 1853. (Ouest-France)', 'Le blason royal a été posé en 1819 et martelé en 1830. (Guide de la Ville-Close, office de tourisme)'],
-  invente: ['Le code des cloches.', 'Ce que raconte La Vigne. Lui a vraiment existé.', 'Le guetteur et ce qu’il dit.', 'Tout ce que raconte le capitaine, et ses dix soldats.', 'Les trois voisins, et la porte qui s’ouvrait la nuit.', 'L’endroit où habitait le marchand, et ce qu’il raconte.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
+  invente: ['Le pain, les miettes et la femme au panier.', 'Ce que raconte le soldat.', 'Le code des cloches.', 'Ce que raconte La Vigne. Lui a vraiment existé.', 'Le guetteur et ce qu’il dit.', 'Tout ce que raconte le capitaine, et ses dix soldats.', 'Les trois voisins, et la porte qui s’ouvrait la nuit.', 'L’endroit où habitait le marchand, et ce qu’il raconte.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
 };
