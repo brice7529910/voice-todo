@@ -73,7 +73,7 @@ const DESSINS = {
 };
 
 const reste = i => Math.max(0, Math.ceil(ATTENTE[i] - (Date.now() - debut) / 1000));
-const boutonAide = e => { if (aide >= e.aides.length) return ''; const r = reste(aide), n = ['mot', 'tri'].includes(e.type) && aide === e.aides.length - 1 ? 'La solution' : 'Un coup de pouce'; return `<button class="s" data-a="aide" ${r ? 'disabled' : ''}>${n}${r ? ` dans ${r} s` : ''}</button>`; };
+const boutonAide = e => { if (aide >= e.aides.length) return ''; const r = reste(aide), n = e.type === 'mot' && aide === e.aides.length - 1 ? 'La solution' : 'Un coup de pouce'; return `<button class="s" data-a="aide" ${r ? 'disabled' : ''}>${n}${r ? ` dans ${r} s` : ''}</button>`; };
 const aides = e => `${aide ? `<div class="aide"><b>Coup de pouce</b>${p(e.aides.slice(0, aide))}</div>` : ''}`;
 const chez = e => maison ? `<div class="photo${e.entier ? ' entier' : ''}"><img src="images/${e.photo}" alt="${e.legende}"></div>` : '<button class="lien" data-a="maison">Je ne le vois pas : montre-moi la photo</button>';
 
@@ -104,7 +104,10 @@ const VUES = {
   carnet: e => `<h1>${e.titre}</h1><div class="faits">${e.faits.map(([d, t]) => `<div><b>${d}</b>${t}</div>`).join('')}</div><h2>${e.question}</h2><p>${e.legende}</p><div class="ombres">${Object.entries(CANDIDATS).map(([c, n]) => `<button data-a="ombre" ${e.ecartes?.includes(c) ? 'class="ecarte"' : ''} aria-pressed="${!!e.garde}" aria-label="${e.garde ? n : 'Une ombre'}"><img src="images/portraits/${c}.jpg" alt=""><span>${n}</span></button>`).join('')}</div>
     <details><summary>L’histoire depuis le début</summary><div>${p(HISTOIRE.map(h => h.join(' ')))}<h3>Ce que tu as découvert</h3><ul>${LIEUX.slice(0, E.lieu + 1).flatMap(l => l.etapes.find(x => x.type === 'carnet')?.faits || []).map(([d, t]) => `<li><b>${d}.</b> ${t}</li>`).join('')}</ul></div></details><details><summary>Défi en famille</summary><p>${e.famille}</p></details><details><summary>Défi pour les parents</summary><div><p>${e.parents[0]}</p><details><summary>Réponse</summary><p>${e.parents[1]}</p></details></div></details><div class="bas">${k('Continuer', 'suite')}</div>`,
   passage: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}${e.note ? `<p class="petit">${e.note}</p>` : ''}${k(e.bouton, 'suite')}`,
-  tri: e => `<h2>${e.question}</h2><p>${e.consigne}</p><div class="tamis"><i></i>${e.noms.map(c => `<span><img src="images/portraits/${c}.jpg" alt="">${CANDIDATS[c]}</span>`).join('')}${e.cols.map((t, q) => `<b>${t}</b>${e.noms.map(c => `<button data-a="pointe:${c}${q}" aria-pressed="${coches.includes(c + q)}" aria-label="${CANDIDATS[c]} : ${t}"></button>`).join('')}`).join('')}</div>${aides(e)}<div class="bas">${boutonAide(e)}${k(e.bouton, 'suite', coches.length ? '' : 'disabled')}</div>`,
+  tri: e => {
+    const l = e.lignes[vus], fait = e.lignes.slice(0, vus + 1);
+    return `<h2>${e.question}</h2><p id="dit" class="txt">${l ? l.consigne : e.lignes.at(-1).bravo}</p><div class="tamis"><i></i>${e.noms.map(c => `<span><img src="images/portraits/${c}.jpg" alt="">${CANDIDATS[c]}</span>`).join('')}${fait.map((x, q) => `<b>${x.titre}</b>${e.noms.map(c => `<button ${q < vus ? 'disabled' : `data-a="pointe:${c}"`} aria-pressed="${(q < vus ? x.bon : coches).includes(c)}" aria-label="${CANDIDATS[c]} : ${x.titre}"></button>`).join('')}`).join('')}</div>${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}${l && maison ? guetteur([l.rappel]) : l && vus && !coches.length ? guetteur([e.lignes[vus - 1].bravo]) : ''}<div class="bas">${l ? `${maison ? '' : '<button class="s" data-a="maison">Rappelle-moi les indices</button>'}${k('Vérifier', 'verifie', coches.length ? '' : 'disabled')}` : k(e.bouton, 'suite')}</div>`;
+  },
   nomme: e => `<h2>${e.question}</h2><p>${e.consigne}</p><div class="choix">${e.noms.map(c => `<button data-a="vise:${c}" aria-pressed="${face.nom === c}"><img src="images/portraits/${c}.jpg" alt=""><span>${CANDIDATS[c]}</span></button>`).join('')}</div>${faux ? `<div role="status">${guetteur([faux, 'Cherche encore.'])}</div>` : ''}<div class="bas">${k(e.bouton, 'nomme', face.nom ? '' : 'disabled')}</div>`,
   aveu: e => `<div class="visage"><img src="images/portraits/${e.qui}.jpg" alt=""><b>${e.nom}</b></div><div class="dit">${p(e.dit)}</div>${guetteur(e.guetteur)}<div class="bas">${k('Continuer', 'suite')}</div>`,
   course: e => {
@@ -162,7 +165,8 @@ const FAIT = {
   ombre: (e, v, b) => { b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', b.textContent); vibre(30); },
   coche: (e, i) => { i = +i; faux = ''; coches = coches.includes(i) ? coches.filter(j => j !== i) : [...coches, i]; vibre(20); dessine(); app.querySelector(`[data-a="coche:${i}"]`).focus({ preventScroll: true }); },
   pile: (e, d) => { pile = Math.min(10, Math.max(1, pile + +d)); faux = ''; vibre(20); dessine(); (app.querySelector(`[data-a="pile:${d}"]:not(:disabled)`) || app.querySelector('[data-a=mesure]')).focus({ preventScroll: true }); },
-  pointe: (e, c) => { coches = coches.includes(c) ? coches.filter(j => j !== c) : [...coches, c]; vibre(20); dessine(); app.querySelector(`[data-a="pointe:${c}"]`).focus({ preventScroll: true }); },
+  pointe: (e, c) => { faux = ''; coches = coches.includes(c) ? coches.filter(j => j !== c) : [...coches, c]; vibre(20); dessine(); app.querySelector(`[data-a="pointe:${c}"]`).focus({ preventScroll: true }); },
+  verifie: e => { if (String([...coches].sort()) === String([...e.lignes[vus].bon].sort())) { vus++; coches = []; maison = 0; faux = ''; vibre([60, 40, 120]); son('clef'); } else { faux = e.faux; maison = 1; vibre([40, 60, 40]); son('erreur', .5); } dessine(); scrollTo(0, 0); },
   vise: (e, c) => { face.nom = c; faux = ''; vibre(20); dessine(); app.querySelector(`[data-a="vise:${c}"]`).focus({ preventScroll: true }); },
   nomme: e => { if (face.nom === e.bon) { vibre([60, 40, 120]); son('clef'); return aller({ pas: E.pas + 1 }); } faux = e.non[face.nom]; delete face.nom; vibre([40, 60, 40]); dessine(); },
   avance: e => { vus++; vibre(20); if (e.pas[vus].son) son(e.pas[vus].son); dessine(); },

@@ -17,8 +17,11 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   await ouvre(); assert.equal(await ok(), 1); assert.match(await texte(), /Encore deux/); await p.locator('.cadran').blur(); await vu();
   await p.clock.runFor(46000); assert.match(await texte(), /rattrapé/); assert.equal(await ok(), 0); await vu();
   await p.locator('.cadran').focus(); await ouvre(); await ouvre(); assert.equal(await ok(), 2); await ouvre(); assert.match(await texte(), /première clef/); await clic('Continuer');
-  assert.ok(await p.getByRole('button', { name: 'J’ai un nom' }).isDisabled());
-  for (const c of ['servante0', 'servante1', 'marchand0', 'marchand1', 'marchand2', 'soldat0']) await a('pointe:' + c).click(); assert.equal(await p.locator('.tamis [aria-pressed=true]').count(), 6); await clic('J’ai un nom');
+  // Le tableau : trois questions, une à la fois, corrigées. Le rappel des indices est là tout de suite, et s'ouvre après une erreur.
+  const coche = async l => { for (const c of l) await a('pointe:' + c).click(); await vu(); await clic('Vérifier'); };
+  assert.ok(await p.getByRole('button', { name: 'Vérifier' }).isDisabled()); await clic('Rappelle-moi les indices'); assert.match(await texte(), /portait du pain/); await coche(['servante', 'marchand', 'soldat']); assert.match(await texte(), /tous les trois/);
+  await coche(['servante', 'soldat']); assert.match(await texte(), /Pas tout à fait/); assert.match(await texte(), /chez Le Bris/); await coche(['soldat', 'marchand']); assert.match(await texte(), /vivait ailleurs/);
+  await coche(['marchand']); assert.match(await texte(), /Une seule personne/); assert.equal(await p.locator('.tamis [aria-pressed=true]').count(), 6); await clic('J’ai un nom');
   for (const [c, r] of [['servante', /de l’autre côté/], ['soldat', /pour l’arrêter/]]) { await a('vise:' + c).click(); await p.getByRole('button', { name: 'C’est mon héros' }).click(); assert.match(await texte(), r); await vu(); }
   await a('vise:marchand').click(); await clic('C’est mon héros'); assert.match(await texte(), /C’était moi/); await clic('Continuer');
   for (let i = 0; i < 6; i++) await clic('Continuer');

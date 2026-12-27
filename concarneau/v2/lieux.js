@@ -488,9 +488,16 @@ export const LIEUX = [{
       aides: ['Tourne lentement. Plus tu approches, plus la serrure brille.', 'Le garde a trébuché. Et la serrure devient plus facile.'],
       bravo: 'Elle tourne ! Le pont tombe d’un coup. En 1576, la toute première clef essayée était la bonne.' },
 
-    { type: 'tri', question: 'Avant de dire un nom', consigne: 'Ils ne sont plus que trois. Touche les cases quand c’est vrai.',
-      noms: ['servante', 'marchand', 'soldat'], cols: ['Pouvait sortir la nuit', 'Vivait avec le chef', 'Personne ne l’a vu, le 22'],
-      aides: ['Le chef des cavaliers dormait chez Le Bris. Qui d’autre y vivait ?', 'Le 22, le garde a regardé passer la servante. Ils se sont vus tous les deux.', 'Une seule personne remplit ses trois cases. Elle a dit : « J’étais dans mon lit. »'], bouton: 'J’ai un nom' },
+    { type: 'tri', question: 'Qui a pu le faire ?', noms: ['servante', 'marchand', 'soldat'], bouton: 'J’ai un nom',
+      // Une question à la fois. « bon » : la réponse. Le rappel s'ouvre à la demande, ou après une erreur.
+      lignes: [
+        { titre: 'Pouvait sortir', consigne: 'Qui pouvait être dehors, la nuit ? Touche tous ceux qui le pouvaient.', bon: ['servante', 'marchand', 'soldat'],
+          rappel: 'La servante portait du pain. La porte du marchand n’était pas clouée. Le garde surveillait le mur.', bravo: 'Oui, tous les trois. Il faut chercher plus loin.' },
+        { titre: 'Même maison que le chef', consigne: 'Qui vivait dans la maison où dormait le chef, avec les clefs ?', bon: ['servante', 'marchand'],
+          rappel: 'Le chef dormait chez Le Bris, le marchand. La servante t’a dit où elle habitait.', bravo: 'Oui, la servante et le marchand. Le garde, lui, vivait ailleurs.' },
+        { titre: 'Personne ne l’a vu', consigne: 'La nuit du 22, qui n’a été vu par personne ?', bon: ['marchand'],
+          rappel: 'Le garde a vu passer la servante, et elle l’a vu aussi. Le marchand dit qu’il dormait. Qui peut le prouver ?', bravo: 'Regarde le tableau. Une seule personne a ses trois cases.' },
+      ], faux: 'Pas tout à fait. Relis les indices.' },
 
     { type: 'nomme', question: 'Qui a rouvert la porte ?', consigne: 'Mettez-vous d’accord. Puis touche son visage.', noms: ['servante', 'marchand', 'soldat'], bon: 'marchand', bouton: 'C’est mon héros',
       non: { servante: 'Elle a eu beaucoup de courage. Mais le 22, le garde l’a vue partir de l’autre côté, vers le bout de la ville.', soldat: 'Il courait, oui. Mais derrière notre héros, pour l’arrêter. Il n’a jamais eu les clefs.' } },
