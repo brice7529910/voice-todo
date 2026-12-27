@@ -19,7 +19,7 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   await p.locator('.cadran').focus(); await ouvre(); await ouvre(); assert.equal(await ok(), 2); await ouvre(); assert.match(await texte(), /première clef/); await clic('Continuer');
   assert.ok(await p.getByRole('button', { name: 'J’ai un nom' }).isDisabled());
   for (const c of ['servante0', 'servante1', 'marchand0', 'marchand1', 'marchand2', 'soldat0']) await a('pointe:' + c).click(); assert.equal(await p.locator('.tamis [aria-pressed=true]').count(), 6); await clic('J’ai un nom');
-  for (const [c, r] of [['servante', /autre bout/], ['soldat', /pour l’arrêter/]]) { await a('vise:' + c).click(); await p.getByRole('button', { name: 'C’est mon héros' }).click(); assert.match(await texte(), r); await vu(); }
+  for (const [c, r] of [['servante', /de l’autre côté/], ['soldat', /pour l’arrêter/]]) { await a('vise:' + c).click(); await p.getByRole('button', { name: 'C’est mon héros' }).click(); assert.match(await texte(), r); await vu(); }
   await a('vise:marchand').click(); await clic('C’est mon héros'); assert.match(await texte(), /C’était moi/); await clic('Continuer');
   for (let i = 0; i < 6; i++) await clic('Continuer');
   assert.match(await texte(), /Dis-lui merci/i); await clic('C’est fait');

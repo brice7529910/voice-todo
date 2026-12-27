@@ -79,3 +79,6 @@ L'Inventaire du patrimoine (dossier IA29001871) a photographié deux vues depuis
 - Le Bris ne connaissait pas la bonne clef : la première essayée a tourné, le pont-levis est tombé, le soldat avait sauté du mur et le suivait l'épée à la main (Jean Moreau, infobretagne.com/ligue-concarneau.htm). Il était jeune, marchand, né à Quimper, prénommé Charles.
 - Fentes de chaque côté de la porte : les flèches du pont-levis y pivotaient ; il a disparu au début du 20e siècle (guide de la Ville-Close). Porte refaite entre 1692 et 1699 (sites-vauban.org), donc fentes sans doute postérieures à 1576 : le jeu dit « la porte a changé depuis ».
 - Inventé : l'aveu de Le Bris et sa raison de mentir (protéger sa servante).
+
+## Réécriture du récit (27 décembre 2026)
+Retour de Fabrice : « je comprends toujours pas l'histoire ». Règles gardées depuis : le guetteur raconte tout dans l'ordre avant de jouer (`HISTOIRE`) ; on explique que les amis sont dehors, donc qu'ouvrir la porte sauve la ville ; chaque lieu affiche sa question (`but`) ; trois mots fixes : « les cavaliers » (ennemis), « nos amis » (dehors), « le garde » (payé par les ennemis). Le garde est de nouveau près de la porte le 22, comme chez Jean Moreau.
