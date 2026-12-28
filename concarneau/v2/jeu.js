@@ -195,7 +195,7 @@ async function charge() {
   let l; try { l = await (await fetch('fichiers.json')).json(); } catch (e) { return; }
   const file = [...l], un = async u => {
     for (let essai = 0; essai < 3; essai++) try {
-      if (/\.jpg$/.test(u)) { const i = new Image(); i.src = u; await i.decode(); reserve.push(i); } else { const b = await (await fetch(u)).blob(), n = u.match(/sons\/(\w+)/)[1]; if (!joues[n]) joues[n] = new Audio(URL.createObjectURL(b)); }
+      if (/\.jpg$/.test(u)) { const i = new Image(); await new Promise((ok, non) => { i.onload = ok; i.onerror = non; i.src = u; }); reserve.push(i); } else { const b = await (await fetch(u)).blob(), n = u.match(/sons\/(\w+)/)[1]; if (!joues[n]) joues[n] = new Audio(URL.createObjectURL(b)); }
       prets++; return jauge(l.length);
     } catch (e) { await new Promise(r => setTimeout(r, 1500)); }
   };

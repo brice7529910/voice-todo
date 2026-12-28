@@ -92,9 +92,9 @@ export const LIEUX = [{
     { type: 'raconte', dessin: 'clefs', son: 'vent',
       texte: ['La nuit du 22, j’étais là-haut. Kermassonnet, le chef des cavaliers, gardait les clefs sur lui.', 'Et soudain, quelque chose a bougé entre les maisons.'], bouton: 'Prendre la lanterne' },
 
-    { type: 'lanterne', question: 'Retrouve l’ombre', consigne: 'Éclaire la ville avec ton doigt. Touche l’ombre. Mais ne réveille pas les gardes !', reveil: 'Le garde s’est réveillé ! L’ombre s’est cachée. Éloigne vite la lumière.',
+    { type: 'lanterne', question: 'Retrouve l’ombre', consigne: 'Glisse ton doigt : la lumière est juste au-dessus. Garde l’ombre dedans, sans réveiller les gardes !', reveil: 'Le garde s’est réveillé ! L’ombre s’est cachée. Éloigne vite la lumière.',
       dit: ['Là ! Entre les maisons.', 'Il est passé sans bruit. Le garde dormait.', 'Des clefs ! Il avait des clefs à la main.', 'La porte ! Il l’a ouverte, et nos amis sont entrés.'],
-      aides: ['Elle va et vient dans une rue. Attends-la. Si la lumière devient rouge, un garde est tout près.', 'Je dirige la lanterne pour toi. Regarde.'] },
+      aides: ['Elle va et vient dans une rue. Attends-la. Si la lumière devient rouge, un garde est tout près.', 'Je te montre où elle est. Regarde, puis suis-la.'] },
 
     { type: 'carnet', image: 'nuit-tour.jpg', titre: 'Le premier des six t’attend', garde: 1, bouton: 'J’y vais',
       faits: [['Les clefs', 'Leur chef les gardait sur lui, jour et nuit.'], ['L’ombre', 'Elle venait des maisons, pas du mur.']],
@@ -367,7 +367,7 @@ export const LIEUX = [{
           ['Il paraît que tu as sauvé la ville ?', 'Parfaitement ! Et on m’a bien récompensé.']] },
         { type: 'parle', q: 'Les bateaux arrivent quand ?', dit: 'Demain. Le vent est très bon.', aide: 'Tu viens de tenir la barre. Il soufflait comment, ce vent ?', choix: [
           ['Super, j’attends avec toi.', 'C’est ça. Assieds-toi. Ça peut être long.'], ['Tu vois déjà des voiles ?', 'Là-bas ! Ah non. C’est une mouette.'], ['Le vent les repousse.', 'Bon. Ils ne viendront pas. Mais j’ai quand même sauvé la ville !', 1]] },
-        { type: 'detail', q: 'Montre-moi ta récompense.', dit: 'Ma récompense ? Heu… je l’ai laissée chez moi.', regle: 'Il la cache sur lui. Promène ta lanterne, et touche ce qui brille.', ou: [.385, .62], moi: 'Et ça, à ton cou ?', aide: 'Il a remonté son col. Regarde de plus près.',
+        { type: 'detail', q: 'Montre-moi ta récompense.', dit: 'Ma récompense ? Heu… je l’ai laissée chez moi.', regle: 'Il la cache sur lui. Glisse ton doigt, et lâche sur ce qui brille.', ou: [.385, .62], moi: 'Et ça, à ton cou ?', aide: 'Il a remonté son col. Regarde de plus près.',
           zones: [[0, .5, .16, 1, 'Ça, c’est ma lanterne.'], [.16, 0, .75, .24, 'Mes cheveux ? Il y a encore du foin dedans.'], [.35, .24, .72, .53, 'Quoi ? J’ai quelque chose sur le nez ?'], [.16, .56, 1, 1, 'Ma veste ? Elle est vieille. Rien à voir.'], [0, 0, 1, 1, 'C’est un mur. Tu interroges les murs ?']],
           pris: 'Cette chaîne en or ? C’est… un cadeau.' },
         { type: 'parle', aide: 'Je t’ai déjà parlé d’une grosse chaîne d’or. Qui la portait, sur le mur ?', choix: [

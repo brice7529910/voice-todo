@@ -34,11 +34,12 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   // Deuxième lieu : le mot lu sur le cadran, puis l'ombre suivie à la lanterne.
   await clic('Je la vois'); await clic('Je l’ai'); await tape('TABLE'); assert.match(await texte(), /jusqu’au dernier mot/); await tape('OMBRE'); assert.match(await texte(), /1853/); await clic('Continuer'); await clic('Prendre la lanterne'); await vu();
   const tap = async (x, y) => { const r = await p.locator('.lant').boundingBox(); await p.mouse.move(r.x + x / 390 * r.width, r.y + y / 500 * r.height); await p.mouse.down(); await p.mouse.up(); };
-  await p.locator('.lnoir').waitFor(); await tap(262, 356); assert.ok(!/Des clefs/.test(await texte()), 'dans l’ordre'); await tap(292, 136); assert.match(await texte(), /Entre les maisons/); await vu();
+  const prend = async () => { const [x, y] = await p.evaluate(() => document.querySelector('.lombre g').getAttribute('transform').match(/\((\S+) (\S+)\)/).slice(1).map(Number)); await tap(x, y - 22); };
+  await p.locator('.lnoir').waitFor(); await tap(262, 356); assert.ok(!/Des clefs/.test(await texte()), 'dans l’ordre'); await prend(); assert.match(await texte(), /Entre les maisons/); await vu();
   // Un garde éclairé trop longtemps se réveille : on perd une étape.
-  await tap(214, 246); for (let i = 0; i < 40 && !/réveillé/.test(await texte()); i++) await p.clock.runFor(50); assert.match(await texte(), /réveillé/); await vu(); await tap(112, 246); assert.ok(!/sans bruit/.test(await texte())); await tap(292, 136); assert.match(await texte(), /Entre les maisons/);
+  await tap(214, 246); for (let i = 0; i < 40 && !/réveillé/.test(await texte()); i++) await p.clock.runFor(50); assert.match(await texte(), /réveillé/); await vu(); await tap(112, 246); assert.ok(!/sans bruit/.test(await texte())); await prend(); assert.match(await texte(), /Entre les maisons/);
   await tap(20, 200); await p.clock.runFor(61000); await p.getByRole('button', { name: 'Un coup de pouce' }).click(); assert.match(await texte(), /va et vient/); await p.clock.runFor(61000); await p.getByRole('button', { name: 'Un coup de pouce' }).click(); await vu();
-  await tap(112, 246); await tap(262, 356); assert.match(await texte(), /Des clefs/); await tap(196, 440); assert.match(await texte(), /Il l’a ouverte/); await clic('Continuer');
+  await prend(); await prend(); assert.match(await texte(), /Des clefs/); await prend(); assert.match(await texte(), /Il l’a ouverte/); await clic('Continuer');
   await p.reload(); assert.match(await texte(), /tous te mentir/); await clic('J’y vais');
   // Troisième lieu : la forme des poutres, puis le face-à-face avec le capitaine.
   await clic('J’y suis'); await clic('Je les vois'); await p.locator('[data-a="choix:0"]').click(); assert.match(await texte(), /juste en dessous/); await vu(); await p.locator('[data-a="choix:1"]').click(); assert.match(await texte(), /qui ment/i); await clic('Continuer');

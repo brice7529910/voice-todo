@@ -10,7 +10,8 @@ const { chromium } = require('playwright'), http = require('http'), fs = require
   }, photo = (p, n) => process.argv[2] && p.screenshot({ path: path.join(process.argv[2], n + '.png') });
   const chaine = async () => {
     const p = await joue(7, ['Et la nuit du 22 ?', 'Il paraît que tu as sauvé la ville ?', 'Les bateaux arrivent quand ?', 'Le vent les repousse.', 'Montre-moi ta récompense.']), r = await p.locator('.itr-lampe').boundingBox();
-    await p.touchscreen.tap(r.x + .6 * r.width, r.y + .8 * r.height); await p.getByText('Elle est vieille').waitFor(); await photo(p, 'chaine'); await p.touchscreen.tap(r.x + .39 * r.width, r.y + .62 * r.height); await p.getByText('Cette chaîne en or').waitFor();
+    await p.touchscreen.tap(r.x + .6 * r.width, r.y + .8 * r.height); await p.getByText('Elle est vieille').waitFor(); await photo(p, 'chaine'); // On glisse : la lumière est 70 px au-dessus du doigt, et c'est elle qui compte.
+    const c = await p.context().newCDPSession(p), d = (type, x, y) => c.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] }), X = r.x + .39 * r.width, Y = r.y + .62 * r.height + 70; await d('touchStart', X + 60, Y - 60); await d('touchMove', X + 30, Y - 20); await d('touchMove', X, Y); await photo(p, 'chaine-doigt'); await d('touchEnd'); await p.getByText('Cette chaîne en or').waitFor();
   };
   const silence = async () => {
     const p = await joue(5, ['Et la nuit du 22 ?', 'Pourquoi étais-tu ici ?', 'Tu étais fatigué ?', 'Après cinq nuits sans dormir ?', 'Qui passait devant toi, la nuit ?', 'Les miettes']), d = await p.locator('.itr-tais').boundingBox(), c = await p.context().newCDPSession(p);

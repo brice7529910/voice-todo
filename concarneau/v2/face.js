@@ -59,13 +59,14 @@ export function interroge(Z, e, { vibre, son, propre, ecrit, bouton }) {
     },
     // La lanterne suit le doigt sur le portrait. On touche ce qui le trahit.
     detail: t => {
-      let faux = 0, x = .7, y = .25; acte(`<p class="itr-regle">${t.regle}</p>`); tete.classList.add('itr-cherche'); tete.insertAdjacentHTML('beforeend', '<svg class="itr-or" viewBox="0 0 320 400" aria-hidden="true"><path d="M117 222q0 28 12 51" fill="none" stroke="#f2b90f" stroke-width="4" stroke-dasharray="1 5.2" stroke-linecap="round"/></svg><button class="itr-lampe" aria-label="Promener la lanterne sur lui"></button>');
-      const L = q('.itr-lampe'), bouge = () => { tete.style.setProperty('--x', x * 100 + '%'); tete.style.setProperty('--y', y * 100 + '%'); }, lit = v => { const r = L.getBoundingClientRect(); x = Math.min(1, Math.max(0, (v.clientX - r.left) / r.width)); y = Math.min(1, Math.max(0, (v.clientY - r.top) / r.height)); bouge(); };
+      let faux = 0, x = .7, y = .25, dep = [0, 0], loin = false; // En glissant, la lumière passe au-dessus du doigt.
+      acte(`<p class="itr-regle">${t.regle}</p>`); tete.classList.add('itr-cherche'); tete.insertAdjacentHTML('beforeend', '<svg class="itr-or" viewBox="0 0 320 400" aria-hidden="true"><path d="M117 222q0 28 12 51" fill="none" stroke="#f2b90f" stroke-width="4" stroke-dasharray="1 5.2" stroke-linecap="round"/></svg><button class="itr-lampe" aria-label="Promener la lanterne sur lui"></button>');
+      const L = q('.itr-lampe'), bouge = () => { tete.style.setProperty('--x', x * 100 + '%'); tete.style.setProperty('--y', y * 100 + '%'); }, glisse = v => v.pointerType !== 'mouse' && (loin ||= Math.hypot(v.clientX - dep[0], v.clientY - dep[1]) > 10), lit = v => { const r = L.getBoundingClientRect(), haut = glisse(v) ? 70 : 0; x = Math.min(1, Math.max(0, (v.clientX - r.left) / r.width)); y = Math.min(1, Math.max(0, (v.clientY - haut - r.top) / r.height)); bouge(); };
       const juge = () => {
         if (Math.hypot((x - t.ou[0]) * .8, y - t.ou[1]) < .085) { L.remove(); tete.classList.remove('itr-cherche'); tete.classList.add('itr-trouve'); touche(); dit(t.pris, t.moi); return suite(); }
         rate(); dit(t.zones.find(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d)[4]); if (++faux === 3) aide(t.aide); if (faux > 5) tete.classList.add('itr-brille');
       };
-      bouge(); L.onpointerdown = v => { v.preventDefault(); L.setPointerCapture(v.pointerId); lit(v); }; L.onpointermove = v => { if (v.buttons || v.pointerType === 'mouse') lit(v); }; L.onpointerup = v => { lit(v); juge(); };
+      bouge(); L.onpointerdown = v => { v.preventDefault(); L.setPointerCapture(v.pointerId); dep = [v.clientX, v.clientY]; loin = false; lit(v); }; L.onpointermove = v => { if (v.buttons || v.pointerType === 'mouse') lit(v); }; L.onpointerup = v => { lit(v); juge(); };
       L.onkeydown = v => { const d = { ArrowLeft: [-.05, 0], ArrowRight: [.05, 0], ArrowUp: [0, -.05], ArrowDown: [0, .05] }[v.key]; if (d) { x = Math.min(1, Math.max(0, x + d[0])); y = Math.min(1, Math.max(0, y + d[1])); bouge(); v.preventDefault(); } else if (v.key === 'Enter' || v.key === ' ') { v.preventDefault(); juge(); } };
     },
     // Deux récits de la même nuit, côte à côte. Une ligne ne colle pas.
