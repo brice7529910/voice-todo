@@ -38,6 +38,11 @@ export const OUVERTURE = [
   { guetteur: 1, titre: 'Mais qui était-ce ?', t: ['Il faisait nuit. Moi, je n’ai vu qu’une ombre.', 'Six personnes ont pu le faire. Elles sont encore là, et toi, tu peux leur parler.', 'Aide-moi à trouver notre héros. Je voudrais lui dire merci.'], bouton: 'Je t’aide' },
 ];
 
+// Petits dessins des trouvailles, à faire en marchant d'un lieu à l'autre.
+const icone = d => `<svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="#d8cfb4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`;
+const chiffre = n => `<svg viewBox="0 0 120 100" aria-hidden="true"><g fill="#d8cfb4">${({ 2: [[42, 50], [78, 50]], 3: [[60, 28], [38, 66], [82, 66]], 5: [[36, 26], [84, 26], [60, 50], [36, 74], [84, 74]] })[n].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11"/>`).join('')}</g></svg>`;
+const dessinFer = icone('<path d="M36 84q-14-66 24-66t24 66" stroke-width="13"/>'), dessinCanon = icone('<path d="M22 58l66-26 8 18-66 26q-12 2-14-8t6-10z"/><circle cx="48" cy="76" r="13"/>'), dessinTonneau = icone('<path d="M38 18h44q14 32 0 64H38q-14-32 0-64zM32 38h56M32 62h56"/>'), dessinPoisson = icone('<path d="M20 50q30-34 62 0-32 34-62 0zM82 50l20-16v32z"/><path d="M38 46v1"/>'), dessinSac = icone('<path d="M50 34q-28 16-24 40 34 16 68 0 4-24-24-40zM46 18l8 16h12l8-16"/>'), dessinAncre = icone('<path d="M60 32v52M42 44h36M32 62q4 22 28 22t28-22"/><circle cx="60" cy="22" r="9"/>'), dessinOiseau = icone('<path d="M24 66q10-32 40-32 6-14 20-12l12 10-14 6q0 32-34 34zM52 72v14M66 70v16"/>');
+
 export const LIEUX = [{
   nom: 'La porte',
   etapes: [
@@ -71,8 +76,9 @@ export const LIEUX = [{
     { type: 'carnet', image: 'nuit-tour.jpg', titre: 'L’un de ces six est notre héros', ombres: 1, bouton: 'J’arrive',
       faits: [],
       guetteur: ['Touche une ombre pour voir son visage.', 'Puis viens voir d’où je gardais la ville : la tour avec l’horloge.'],
-      famille: 'Traversez la porte sans faire un seul bruit. Le premier qu’on entend a perdu.',
       parents: ['Un nouveau roi est arrivé en 1830. Lequel venait d’être chassé ?', 'Charles X, chassé en juillet 1830. C’est pour ça qu’on a cassé les blasons de sa famille.'] },
+
+    { type: 'chemin', titre: 'Combien de pas ?', texte: ['Chacun annonce son nombre de pas jusqu’au bout du pont.', 'Comptez en marchant. Le plus proche a gagné.'], bouton: 'C’est fait' },
   ],
 }, {
   nom: 'Le beffroi',
@@ -101,6 +107,8 @@ export const LIEUX = [{
       guetteur: ['C’est le capitaine. Il a perdu la ville : il a pu vouloir se racheter.', 'Attention, les six vont tous te mentir.'],
       famille: 'Trouvez sur le cadran le chiffre de l’heure du goûter. Le premier qui le montre a gagné.',
       parents: ['S’il y a du soleil, lisez l’heure sur le cadran. Elle ne tombe pas juste avec votre montre. Pourquoi ?', 'Le cadran suit le soleil. Nos montres ont une heure d’avance sur lui l’hiver, deux l’été, et encore un quart d’heure parce que Concarneau est à l’ouest.'] },
+
+    { type: 'chemin', titre: 'Pas un bruit', texte: ['Traversez la porte sans faire un seul bruit, comme notre héros.', 'Le premier qu’on entend a perdu.'], bouton: 'C’est fait' },
   ],
 }, {
   nom: 'La maison du Gouverneur',
@@ -141,8 +149,9 @@ export const LIEUX = [{
     { type: 'carnet', image: 'nuit-gouverneur.jpg', titre: 'Une seule porte s’ouvrait', garde: 1, note: 'Dans le jeu, la partie gratuite s’arrête ici.', bouton: 'Je continue',
       faits: [['Le capitaine', 'Il avait laissé un seul homme à la porte. Il en a honte.'], ['La nuit du 22', 'Il dit qu’il était dehors.']],
       guetteur: ['Il a menti, mais ça ne prouve rien.', 'L’ombre venait des maisons. Or toutes les portes étaient clouées, sauf une. Viens la trouver.'],
-      famille: 'Chacun raconte trois choses sur sa journée. Une seule est fausse. Les autres doivent trouver laquelle.',
       parents: ['Trois coffres, une seule clef, et une seule étiquette qui dit vrai. Le rouge : « La clef est ici. » Le vert : « La clef n’est pas ici. » Le bleu : « La clef n’est pas dans le rouge. » Où est la clef ?', 'Dans le vert. Si elle était dans le rouge, le rouge et le vert diraient vrai. Si elle était dans le bleu, le vert et le bleu diraient vrai. Dans le vert, seul le bleu dit vrai.'] },
+
+    { type: 'chemin', titre: 'Qui ment ?', texte: ['Chacun raconte trois choses sur sa journée. Une seule est fausse.', 'Les autres doivent la trouver avant la prochaine étape.'], bouton: 'C’est fait' },
   ],
 }, {
   nom: 'La rue Vauban',
@@ -193,8 +202,9 @@ export const LIEUX = [{
     { type: 'carnet', image: 'nuit-rue.jpg', titre: 'Et si c’était un ennemi ?', garde: 1, bouton: 'J’y vais',
       faits: [['Le marchand', 'Il pouvait sortir : sa porte n’était pas clouée.'], ['La nuit', 'Quelqu’un sortait de chez lui. Il refuse de dire qui.']],
       guetteur: ['Un cavalier a pu ouvrir la porte pour se rendre, parce qu’il avait peur.', 'Peur de quoi ? Viens sur la place.'],
-      famille: 'Marchez jusqu’à la place sans jamais poser le pied sur les petits pavés du milieu.',
       parents: ['Tout en haut des vieilles maisons, il y a de toutes petites ouvertures. À quoi servaient-elles ?', 'À faire passer le vent. Les marins mettaient leurs filets à sécher dans le grenier.'] },
+
+    { type: 'chemin', titre: 'Attention où tu marches', texte: ['Allez jusqu’à la place sans poser le pied sur les petits pavés du milieu.', 'Celui qui en touche un recule de trois pas.'], bouton: 'C’est fait' },
   ],
 }, {
   nom: 'La fontaine',
@@ -254,6 +264,8 @@ export const LIEUX = [{
       guetteur: ['Le 22, un garde payé par les ennemis a sauté du mur, puis il a couru.', 'Pour ouvrir la porte ? Viens lui demander.'],
       famille: 'Chacun choisit un animal de la fontaine et prend la même pose. Aux autres de deviner lequel.',
       parents: ['Sur combien de pattes se tiennent les quatre animaux de la fontaine, tous ensemble ?', 'Douze. Quatre pour le crocodile, quatre pour la tortue, quatre pour la loutre, et aucune pour le poisson.'] },
+
+    { type: 'chemin', titre: 'Trouve le clocher rond', texte: ['Cherche une tour ronde, au-dessus d’une façade claire.', 'Compte les grandes arches bouchées, en bas.'], photo: '05-eglise.jpg', legende: 'La façade claire et son clocher rond', question: 'Combien d’arches ?', choix: [[chiffre(2), 'Deux'], [chiffre(3), 'Trois'], [chiffre(5), 'Cinq']], bon: 1, faux: 'Recompte. Un arbre en cache peut-être une.', gagne: 'Une église sans église', bravo: ['Passe sur le côté : derrière ce mur, il n’y a plus d’église.', 'On a construit l’église en 1830. On n’a gardé que l’avant.'] },
   ],
 }, {
   nom: 'La poudrière',
@@ -303,6 +315,8 @@ export const LIEUX = [{
       guetteur: ['Nos amis avaient des échelles. Si l’un d’eux a passé le mur, notre héros venait de dehors.', 'Viens vérifier.'],
       famille: 'Trouvez le cadre vide sur la façade. Une plaque a disparu ! Chacun invente ce qu’il y avait d’écrit dessus.',
       parents: ['Les murs ont de toutes petites fentes. À quoi servaient-elles ?', 'À faire passer l’air, pour que la poudre reste sèche.'] },
+
+    { type: 'chemin', titre: 'Trouve le Fer à Cheval', texte: ['C’est une énorme tour ronde, au bout de la ville, au-dessus de l’eau.', 'Reste derrière les barrières.'], question: 'À quoi servait-elle ?', choix: [[dessinFer, 'Aux chevaux'], [dessinCanon, 'Aux canons'], [dessinTonneau, 'Au vin']], bon: 1, faux: 'Non. Regarde ce qu’elle surveille.', gagne: 'Pas un seul cheval', bravo: ['Elle avait trois étages de canons. Ceux du bas tiraient au ras de l’eau.', 'On l’appelle Fer à Cheval à cause de sa forme.'] },
   ],
 }, {
   nom: 'La porte au Vin',
@@ -335,6 +349,8 @@ export const LIEUX = [{
       guetteur: ['Un homme se vante d’avoir sauvé la ville : le domestique de La Vigne.', 'Il est tout au bout, il regarde la mer.'],
       famille: 'Avec la même astuce du pouce, combien de fois le plus grand de la famille tient-il dans la hauteur de la porte ?',
       parents: ['Une échelle a 20 barreaux, un tous les 30 centimètres. Le mur fait 9 mètres. Combien de barreaux manque-t-il ?', 'Dix. L’échelle monte à 6 mètres. Il manque 3 mètres, donc 10 barreaux. Les mesures de l’échelle sont inventées.'] },
+
+    { type: 'chemin', titre: 'Trouve les boulets', texte: ['Des boulets de métal sont coincés dans le mur, près de la tour au Vin.', 'Cherche-les bien, et compte.'], question: 'Combien de boulets ?', choix: [[chiffre(2), 'Deux'], [chiffre(3), 'Trois'], [chiffre(5), 'Cinq']], bon: 1, faux: 'Pas tout à fait. Regarde encore le mur.', gagne: 'Trois boulets, et un piège', bravo: ['Ils ne sont pas de notre histoire.', 'Ils datent du 19e siècle, 300 ans après la nuit du 22.'] },
   ],
 }, {
   nom: 'La cale',
@@ -386,8 +402,9 @@ export const LIEUX = [{
     { type: 'carnet', image: 'nuit-chenal.jpg', titre: 'Il en reste trois', garde: 1, ombres: 1, ecartes: ['capitaine', 'vigne', 'domestique'], bouton: 'J’y vais',
       faits: [['La Vigne et son domestique', 'Le 22, ils se cachaient dans le foin.']],
       guetteur: ['Cette nuit-là, le chef s’est endormi, les clefs attachées au bras.', 'Mais dans quelle maison ? Viens, je vais te montrer.'],
-      famille: 'Tout près, cherchez une petite porte dans le mur : la porte des Larrons. Seuls les voleurs condamnés passaient dessous. On disait que ça portait malheur. Qui ose ?',
       parents: ['Avec un bon vent, il fallait 24 heures entre Concarneau et La Rochelle. Un messager part le 17 au soir. Quand les secours peuvent-ils arriver, au plus tôt ?', 'Le 19 au soir : un jour pour aller, un jour pour revenir. C’est trois jours avant la fin. Le vent aussi a sauvé la ville.'] },
+
+    { type: 'chemin', titre: 'Trouve ce panneau', texte: ['Il est écrit « Carré des Larrons ».', 'Tout près, une petite porte perce le mur.'], photo: '08-larrons.jpg', legende: 'Le panneau du Carré des Larrons', question: 'Un larron, c’est quoi ?', choix: [[dessinPoisson, 'Un poisson'], [dessinSac, 'Un voleur'], [dessinAncre, 'Un marin']], bon: 1, faux: 'Non. C’est quelqu’un qu’on n’invite pas chez soi.', gagne: 'La porte qui porte malheur', bravo: ['Seuls les voleurs condamnés passaient par cette porte. Une barque les attendait.', 'On disait que passer dessous portait malheur. Qui ose ?'] },
   ],
 }, {
   nom: 'La cour au puits',
@@ -435,6 +452,8 @@ export const LIEUX = [{
       guetteur: ['Retourne là où tout a commencé. C’est l’heure de donner un nom.'],
       famille: 'Le puits a trois sortes de pierres. Le premier qui touche une grise, une rose et une noire a gagné.',
       parents: ['Pourquoi un château a-t-il donné son puits à la ville ?', 'Son propriétaire voulait lui vendre le château. Il espérait que le puits donnerait envie. Raté.'] },
+
+    { type: 'chemin', titre: 'Trouve les trous', texte: ['Il y a des trous dans le mur, juste à côté du puits.', 'Ce n’est pas un hasard.'], question: 'À quoi servaient-ils ?', choix: [[dessinOiseau, 'Aux oiseaux'], [dessinPoisson, 'Aux sardines'], [dessinCanon, 'Aux canons']], bon: 1, faux: 'Non. Pense à ce qu’on pêche ici.', gagne: 'Écrasées !', bravo: ['On y coinçait une grosse poutre. Elle écrasait les sardines dans un tonneau.', 'L’huile qui coulait servait à s’éclairer.'] },
   ],
 }, {
   nom: 'Retour à la porte',
@@ -509,6 +528,7 @@ export const SOURCES = {
     'La façade de la chapelle de l’hôpital date du 16e siècle, et sa statue de saint Guénolé de 1954. (Diocèse de Quimper)', 'Les habitants étaient enfermés, sauf ceux qui logeaient des cavaliers. Le marchand Le Bris en logeait. (Jean Moreau)', 'Les marins séchaient leurs filets dans les greniers. (Guide de la Ville-Close)',
     'Le capitaine était absent le jour de l’attaque. (Jean Moreau)', 'D’après le guide de la Ville-Close, aucun gouverneur n’a habité la maison du Gouverneur, et son étage en bois date du 17e siècle.',
     'Le 17 janvier 1576, des cavaliers ont pris la ville par ruse. Le portier a été tué en ramassant des lettres. (Jean Moreau)',
-    'La porte a été rouverte le 22 janvier. (Jean Moreau)', 'Une trentaine de cavaliers, et un chef, Kermassonnet, qui gardait les clefs. (Jean Moreau)', 'Un poste de guet se trouvait à la place du beffroi. (Guide de la Ville-Close)', 'Le cadran solaire date de 1853. (Ouest-France)', 'Le blason royal a été posé en 1819 et martelé en 1830. (Guide de la Ville-Close, office de tourisme)'],
+    'La porte a été rouverte le 22 janvier. (Jean Moreau)', 'Une trentaine de cavaliers, et un chef, Kermassonnet, qui gardait les clefs. (Jean Moreau)', 'Un poste de guet se trouvait à la place du beffroi. (Guide de la Ville-Close)', 'Le cadran solaire date de 1853. (Ouest-France)', 'Le blason royal a été posé en 1819 et martelé en 1830. (Guide de la Ville-Close, office de tourisme)',
+    'Il ne reste que l’avant de l’église de 1830. Le reste a été démoli. (Guide de la Ville-Close)', 'Le Fer à Cheval avait trois étages de canons. (Guide de la Ville-Close)', 'Trois boulets du 19e siècle sont fichés dans le mur, près de la tour au Vin. (Guide de la Ville-Close)', 'La porte des Larrons servait aux condamnés à mort. (Guide de la Ville-Close)', 'Les trous près du puits tenaient les presses à sardines. (Guide de la Ville-Close, circuit des conserveries)'],
   invente: ['Tous les interrogatoires. Personne n’a écrit ce que ces gens ont répondu.', 'Les aveux de Le Bris, et la raison de son mensonge.', 'L’endroit de la maison du marchand, et tout ce que raconte la servante.', 'La course en pleine nuit. D’après Jean Moreau, les cavaliers veillaient la nuit et dormaient le jour : la porte a sans doute été rouverte de jour.', 'Ce que raconte le domestique, et sa cachette dans le foin avec son maître.', 'La carte du bateau et ses rochers.', 'Le pain, les miettes et la femme au panier.', 'Ce que raconte le soldat.', 'Le code des cloches.', 'Ce que raconte La Vigne. Lui a vraiment existé.', 'Le guetteur et ce qu’il dit.', 'Tout ce que raconte le capitaine, et ses dix soldats.', 'Les trois voisins, et la porte qui s’ouvrait la nuit.', 'L’endroit où habitait le marchand, et ce qu’il raconte.', 'Le chemin de l’ombre dans la ville.', 'La lettre et son mot de passe.', 'La servante, l’une des six ombres.', 'Tous les visages. Ce sont des images créées par IA.'],
 };

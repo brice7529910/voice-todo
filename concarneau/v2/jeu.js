@@ -10,7 +10,7 @@ import { interroge } from './face.js';
 import { maison as facade } from './voisins.js';
 
 const app = document.getElementById('app'), CLE = 'kertizi-concarneau-v2';
-const neuf = () => ({ ecran: 'accueil', lieu: 0, pas: 0 });
+const neuf = () => ({ ecran: 'accueil', lieu: 0, pas: 0, trouvailles: [], temps: [] });
 let E = neuf(), aide = 0, faux = '', saisie = [], trouve = 0, debut = 0, minuteur, joues = {}, maison = 0, jeu = null, vus = 0, face = {}, clous = [], coches = [], pile = 1;
 try { E = { ...neuf(), ...JSON.parse(localStorage.getItem(CLE)) }; } catch (e) { /* pas de sauvegarde */ }
 if (E.ecran === 'jeu') { const l = LIEUX[E.lieu]; if (l) E.pas = Math.min(E.pas, l.etapes.length - 1); else E = neuf(); }
@@ -77,6 +77,9 @@ const boutonAide = e => { if (aide >= e.aides.length) return ''; const r = reste
 const aides = e => `${aide ? `<div class="aide"><b>Coup de pouce</b>${p(e.aides.slice(0, aide))}</div>` : ''}`;
 const chez = e => maison ? `<div class="photo${e.entier ? ' entier' : ''}"><img src="images/${e.photo}" alt="${e.legende}"></div>` : '<button class="lien" data-a="maison">Je ne le vois pas : montre-moi la photo</button>';
 
+const TROUVAILLES = LIEUX.flatMap(l => l.etapes).filter(e => e.type === 'chemin' && e.choix).length;
+const duree = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`, minutes = (a, b) => Math.max(1, Math.round((b - a) / 60000));
+
 const VUES = {
   va: e => `<div class="photo"><img src="images/${e.image}" alt="${e.alt}"></div><p class="but"><b>Ce qu’on cherche ici</b>${e.but}</p><h1>${e.titre}</h1><p class="txt">${e.texte}</p><div class="bas">${k(e.bouton, 'suite')}</div>`,
   cherche: e => `<h2>Range ton téléphone.</h2><div class="txt">${p(e.texte)}</div>${aides(e)}${chez(e)}<div class="bas">${boutonAide(e)}${k(e.bouton, 'suite')}</div>`,
@@ -102,7 +105,10 @@ const VUES = {
   bateau: e => `<h2>${e.question}</h2><p id="dit" role="status">${e.consigne}</p><div id="bateau"></div><div class="bas">${boutonAide(e)}</div>`,
   cloches: e => `<h2>${e.question}</h2><p id="dit" role="status">${e.consigne}</p><div id="cloches"></div><div class="bas">${boutonAide(e)}</div>`,
   // Fin de lieu, sur un seul écran : ce qu'on sait, qui reste, et où l'on va. Le reste est rangé dans le carnet.
-  carnet: e => `<h1>${e.titre}</h1>${e.ombres ? `<div class="ombres">${Object.entries(CANDIDATS).map(([c, n]) => `<button data-a="ombre" ${e.ecartes?.includes(c) ? 'class="ecarte"' : ''} aria-pressed="${!!e.garde}" aria-label="${e.garde ? n : 'Une ombre'}"><img src="images/portraits/${c}.jpg" alt=""><span>${n}</span></button>`).join('')}</div>` : ''}${e.faits.length ? `<div class="faits">${e.faits.map(([d, t]) => `<div><b>${d}</b>${t}</div>`).join('')}</div>` : ''}${guetteur(e.guetteur)}${e.note ? `<p class="petit">${e.note}</p>` : ''}<div class="bas">${k(e.bouton, 'suite')}</div><details><summary>Carnet et défis</summary><div><h3>Défi en famille</h3><p>${e.famille}</p><h3>Défi pour les parents</h3><p>${e.parents[0]}</p><details><summary>Réponse</summary><p>${e.parents[1]}</p></details><h3>L’histoire depuis le début</h3>${p(HISTOIRE.map(h => h.join(' ')))}<ul>${LIEUX.slice(0, E.lieu + 1).flatMap(l => l.etapes.find(x => x.type === 'carnet')?.faits || []).map(([d, t]) => `<li><b>${d}.</b> ${t}</li>`).join('')}</ul></div></details>`,
+  carnet: e => `<h1>${e.titre}</h1>${e.ombres ? `<div class="ombres">${Object.entries(CANDIDATS).map(([c, n]) => `<button data-a="ombre" ${e.ecartes?.includes(c) ? 'class="ecarte"' : ''} aria-pressed="${!!e.garde}" aria-label="${e.garde ? n : 'Une ombre'}"><img src="images/portraits/${c}.jpg" alt=""><span>${n}</span></button>`).join('')}</div>` : ''}${e.faits.length ? `<div class="faits">${e.faits.map(([d, t]) => `<div><b>${d}</b>${t}</div>`).join('')}</div>` : ''}${guetteur(e.guetteur)}${e.note ? `<p class="petit">${e.note}</p>` : ''}<div class="bas">${k(e.bouton, 'suite')}</div><details><summary>Carnet et défis</summary><div>${e.famille ? `<h3>Défi en famille</h3><p>${e.famille}</p>` : ''}<h3>Défi pour les parents</h3><p>${e.parents[0]}</p><details><summary>Réponse</summary><p>${e.parents[1]}</p></details><h3>L’histoire depuis le début</h3>${p(HISTOIRE.map(h => h.join(' ')))}<ul>${LIEUX.slice(0, E.lieu + 1).flatMap(l => l.etapes.find(x => x.type === 'carnet')?.faits || []).map(([d, t]) => `<li><b>${d}.</b> ${t}</li>`).join('')}</ul></div></details>`,
+  // Entre deux lieux : une trouvaille à repérer ou un défi à faire en marchant. On peut toujours passer.
+  chemin: e => trouve ? `<h1>${e.gagne}</h1><div class="txt">${p(e.bravo)}</div><p class="petit">Trouvailles : ${E.trouvailles.length} sur ${TROUVAILLES}</p><div class="bas">${k('On avance', 'suite')}</div>`
+    : `<h1>${e.titre}</h1><div class="txt">${p(e.texte)}</div>${e.photo ? chez(e) : ''}${e.choix ? `<h2>${e.question}</h2><div class="choix">${e.choix.map(([d, t], i) => `<button data-a="repere:${i}">${d}<span>${t}</span></button>`).join('')}</div>${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}<div class="bas"><button class="s" data-a="suite">On passe, on avance</button></div>` : `<div class="bas">${k(e.bouton, 'suite')}<button class="s" data-a="suite">On passe</button></div>`}`,
   passage: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}${e.note ? `<p class="petit">${e.note}</p>` : ''}${k(e.bouton, 'suite')}`,
   tri: e => {
     const l = e.lignes[vus], fait = e.lignes.slice(0, vus + 1);
@@ -116,10 +122,10 @@ const VUES = {
       ${Object.entries(ou).map(([c, [x, y]]) => `<g transform="translate(${x} ${y})" ${d.qui[c] ? '' : 'opacity=".62"'}><image href="images/portraits/${c}.jpg" x="-46" y="-36" width="92" height="115" clip-path="url(#rond)"/><circle r="25" fill="none" stroke="${c === 'marchand' ? '#f2b90f' : '#f4f2ea'}" stroke-width="3"/></g>`).join('')}</svg></div><p id="dit" role="status">${d.t}</p><div class="bas">${k('Continuer', vus < e.pas.length - 1 ? 'avance' : 'suite')}</div>`;
   },
   serrure: e => `<h2>${e.question}</h2><p id="dit" role="status">${e.consigne}</p><div id="serrure"></div><div class="bas">${boutonAide(e)}</div>`,
-  fin: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}<label class="equipe">Votre nom d’équipe<input id="equipe" maxlength="24" autocomplete="off" enterkeyhint="done"></label><div class="diplome"><small>Ville-Close de Concarneau</small><b id="nom">Notre équipe</b><span>a retrouvé le nom oublié :</span><strong>Charles Le Bris</strong><small>${new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</small></div><p class="petit">Fais une capture d’écran pour garder ton diplôme. Le nom reste sur ce téléphone.</p><details><summary>Ce qui est vrai, ce qui est inventé</summary><div><h3>Vrai</h3><ul>${SOURCES.vrai.map(t => `<li>${t}</li>`).join('')}</ul><h3>Inventé pour le jeu</h3><ul>${SOURCES.invente.map(t => `<li>${t}</li>`).join('')}</ul></div></details><button class="s" data-a="recommence">Recommencer</button>`,
+  fin: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}<label class="equipe">Votre nom d’équipe<input id="equipe" maxlength="24" autocomplete="off" enterkeyhint="done"></label><div class="diplome"><small>Ville-Close de Concarneau</small><b id="nom">Notre équipe</b><span>a retrouvé le nom oublié :</span><strong>Charles Le Bris</strong><small>${new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</small></div><p class="petit">Fais une capture d’écran pour garder ton diplôme. Le nom reste sur ce téléphone.</p><p class="petit">${E.trouvailles.length} trouvaille${E.trouvailles.length > 1 ? 's' : ''} sur ${TROUVAILLES}${E.temps[0] && E.temps[LIEUX.length] ? `, en ${duree(minutes(E.temps[0], E.temps[LIEUX.length]))}` : ''}.</p><details><summary>Notre temps, lieu par lieu</summary><ul>${LIEUX.map((l, i) => E.temps[i] && E.temps[i + 1] ? `<li>${l.nom} : ${duree(minutes(E.temps[i], E.temps[i + 1]))}</li>` : '').join('')}</ul></details><details><summary>Ce qui est vrai, ce qui est inventé</summary><div><h3>Vrai</h3><ul>${SOURCES.vrai.map(t => `<li>${t}</li>`).join('')}</ul><h3>Inventé pour le jeu</h3><ul>${SOURCES.invente.map(t => `<li>${t}</li>`).join('')}</ul></div></details><button class="s" data-a="recommence">Recommencer</button>`,
 };
 // Les cinq gestes affichés en haut : va, cherche, prouve, écoute, avance.
-const GESTE = { va: 0, cherche: 1, prouve: 2, coche: 2, pile: 2, reponse: 2, raconte: 3, mot: 3, lanterne: 3, face: 3, voisins: 3, cloches: 3, garde: 3, lettres: 3, bateau: 3, noeuds: 3, serrure: 3, tri: 4, nomme: 4, aveu: 4, course: 4, carnet: 5, passage: 5, fin: 5 }, NOMS = ['Va', 'Cherche', 'Prouve', 'Écoute', 'Avance', 'Gagné'];
+const GESTE = { va: 0, cherche: 1, prouve: 2, coche: 2, pile: 2, reponse: 2, raconte: 3, mot: 3, lanterne: 3, face: 3, voisins: 3, cloches: 3, garde: 3, lettres: 3, bateau: 3, noeuds: 3, serrure: 3, tri: 4, nomme: 4, aveu: 4, course: 4, carnet: 5, chemin: 6, passage: 5, fin: 5 }, NOMS = ['Va', 'Cherche', 'Prouve', 'Écoute', 'Avance', 'Gagné', 'En chemin'];
 
 // Pas de retour à la ligne juste avant ? ! : ;
 function propre(x) { const w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const a = w.currentNode.data, b = a.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); if (a !== b) w.currentNode.data = b; } }
@@ -148,7 +154,7 @@ function dessine(anime) {
   if (anime) scrollTo(0, 0);
 }
 function aller(x) {
-  Object.assign(E, x); aide = 0; faux = ''; saisie = []; trouve = 0; vus = 0; face = {}; clous = []; coches = []; pile = 1; maison = 0; debut = Date.now(); garde();
+  Object.assign(E, x); aide = 0; faux = ''; saisie = []; trouve = 0; vus = 0; face = {}; clous = []; coches = []; pile = 1; maison = 0; debut = Date.now(); if (E.ecran === 'jeu') { E.temps[E.lieu] ??= debut; if (LIEUX[E.lieu].etapes[E.pas].type === 'fin') E.temps[LIEUX.length] ??= debut; } garde();
   const e = E.ecran === 'film' ? OUVERTURE[E.pas] : E.ecran === 'jeu' ? LIEUX[E.lieu].etapes[E.pas] : 0;
   son(e?.son, e?.son === 'vent' ? .35 : .8); dessine(1);
 }
@@ -162,6 +168,7 @@ const FAIT = {
   aide: e => { if (reste(aide)) return; aide++; if (!['lanterne', 'cloches', 'garde', 'lettres', 'bateau', 'noeuds', 'serrure'].includes(e.type)) return dessine(); dire(e.aides[aide - 1]); if (aide === e.aides.length) jeu.eclaire(); const b = app.querySelector('[data-a=aide]'); b.outerHTML = boutonAide(e) || `<button class="s" data-a="eclaire">${e.encore || 'Éclaire-la encore'}</button>`; },
   eclaire: () => jeu.eclaire(),
   choix: (e, i) => { if (+i === e.bon) { vibre(60); return aller({ pas: E.pas + 1 }); } faux = e.faux; vibre([40, 60, 40]); son('erreur', .5); dessine(); },
+  repere: (e, i) => { if (+i === e.bon) { trouve = 1; if (!E.trouvailles.includes(E.lieu)) E.trouvailles.push(E.lieu); garde(); vibre([60, 40, 120]); son('clef'); dessine(); return scrollTo(0, 0); } faux = e.faux; vibre([40, 60, 40]); son('erreur', .5); dessine(); },
   ombre: (e, v, b) => { b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', b.textContent); vibre(30); },
   coche: (e, i) => { i = +i; faux = ''; coches = coches.includes(i) ? coches.filter(j => j !== i) : [...coches, i]; vibre(20); dessine(); app.querySelector(`[data-a="coche:${i}"]`).focus({ preventScroll: true }); },
   pile: (e, d) => { pile = Math.min(10, Math.max(1, pile + +d)); faux = ''; vibre(20); dessine(); (app.querySelector(`[data-a="pile:${d}"]:not(:disabled)`) || app.querySelector('[data-a=mesure]')).focus({ preventScroll: true }); },

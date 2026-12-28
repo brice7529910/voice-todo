@@ -90,3 +90,13 @@ Retour de Fabrice : « je comprends toujours pas l'histoire ». Règles gardées
 
 ## Allègement (27 décembre 2026)
 Fin de lieu sur un seul écran (`carnet`), récit raccourci d'environ 40 %, sons en mp3, photos recompressées. Hors réseau : tout est chargé au départ (`fichiers.json`), et `sw.js` garde le jeu dans le téléphone sur un vrai site (le lien d'essai le refuse).
+
+## Entre les lieux (28 décembre 2026)
+
+Demande de Fabrice : tenir entre 1 h 30 et 2 h. Une étape « en chemin » sépare chaque lieu du suivant : quatre défis en marchant, puis cinq trouvailles facultatives. Le jeu mesure le temps de chaque lieu et l'affiche à la fin.
+
+À confirmer sur place :
+- Fer à Cheval : le voit-on bien depuis le chemin, et les travaux du rempart est ferment-ils l'accès ?
+- Boulets (« côté tour Neuve », dit le guide) : de quel côté du mur les voit-on ? La porte au Vin était fermée le 27 décembre 2026.
+- Porte des Larrons : est-elle bien tout près du panneau ? Peut-on passer dessous ?
+- Trous de presse, à côté du puits : les voit-on sans monter ?

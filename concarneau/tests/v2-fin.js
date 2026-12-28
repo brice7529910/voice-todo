@@ -27,6 +27,6 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   for (let i = 0; i < 6; i++) await clic('Continuer');
   assert.match(await texte(), /Dis-lui merci/i); await clic('C’est fait');
   await p.locator('#equipe').fill('Les <b>Crabes</b> malins'); assert.equal(await p.locator('#nom').innerText(), 'Les <b>Crabes</b> malins'); await p.reload(); assert.equal(await p.locator('#nom').innerText(), 'Les <b>Crabes</b> malins'); await vu();
-  await p.getByText('Ce qui est vrai').click(); await vu(); await p.getByRole('button', { name: 'Recommencer' }).click(); assert.match(await texte(), /Retrouve-le/i);
+  assert.match(await texte(), /trouvailles? sur 5/); await p.getByText('Notre temps, lieu par lieu').click(); assert.match(await texte(), /Retour à la porte\s: \d+ min/); await p.getByText('Ce qui est vrai').click(); await vu(); await p.getByRole('button', { name: 'Recommencer' }).click(); assert.match(await texte(), /Retrouve-le/i);
   assert.deepEqual(err, []); await b.close(); srv.close(); console.log('v2 : la fin OK');
 })().catch(e => { console.error(e); process.exit(1); });
