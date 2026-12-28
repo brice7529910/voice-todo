@@ -1,5 +1,5 @@
 // Les interrogatoires. Un seul échange à l'écran : l'enfant parle, le suspect répond, et son calme baisse jusqu'à ce qu'il craque.
-// Six temps possibles : demande, parle, accuse, montre, silence, detail, versions. Chaque suspect a son mélange, écrit dans lieux.js.
+// Temps possibles : demande, parle, accuse, vante, montre, silence, detail, versions. Chaque suspect a son mélange, écrit dans lieux.js.
 const ico = (t, d) => `<svg viewBox="0 0 80 64" aria-hidden="true">${d}</svg><span>${t}</span>`;
 export const OBJETS = {
   lettre: ico('La lettre', '<path d="M14 12l50-4 4 46-50 4z" fill="#efe3c0"/><path d="M23 21l34-3M24 30l34-3M25 39l20-2" stroke="#5b4a35" stroke-width="3"/><circle cx="55" cy="45" r="7" fill="#a8321f"/>'),
@@ -33,15 +33,18 @@ export function interroge(Z, e, { vibre, son, propre, ecrit, bouton }) {
     demande: t => { const lu = new Set(), pose = () => { acte(`<div class="itr-liste">${t.questions.map(([x], i) => lu.has(i) ? '' : `<button class="itr-c" data-n="${i}">${x}</button>`).join('')}</div>`); clic('.itr-c', i => { lu.add(i); vibre(20); dit(t.questions[i][1], t.questions[i][0]); if (lu.size === t.questions.length) suite(); else pose(); }); }; pose(); },
     parle: t => liste('itr-liste', t.choix.map(([m, r]) => ({ vue: m, moi: m, rep: r })), i => t.choix[i][2], t.aide),
     montre: t => liste('itr-sac', t.objets.map(([o, r]) => ({ vue: OBJETS[o], moi: '', rep: r })), i => t.objets[i][0] === t.bon, t.aide),
-    // Il déroule ses phrases. Une seule est fausse. « vite » : elles défilent toutes seules.
+    // Il déroule ses phrases, une à la fois. Une seule est fausse : on l'arrête à ce moment-là.
     accuse: t => {
       let i = 0, tours = 0, pause = 0;
-      const phrase = () => { dit(t.phrases[i]); if (t.vite) anime(q('.itr-file'), 'itr-coule'); };
-      const apres = () => { i = (i + 1) % t.phrases.length; if (!i && ++tours === 1) aide(t.aide); phrase(); };
-      acte(`${t.vite ? `<div class="itr-file" style="--t:${t.vite}ms"></div>` : ''}<p class="itr-regle">${t.regle}</p><button class="k itr-menteur">${T.menteur}</button>${t.vite ? '' : '<button class="s itr-ecoute">Continue, je t’écoute</button>'}`);
-      phrase(); clic('.itr-ecoute', () => { vibre(20); if (pause) { pause = 0; return phrase(); } apres(); });
+      const phrase = () => dit(t.phrases[i]);
+      acte(`<p class="itr-regle">${t.regle}</p><button class="k itr-menteur">${T.menteur}</button><button class="s itr-ecoute">Continue, je t’écoute</button>`);
+      phrase(); clic('.itr-ecoute', () => { vibre(20); if (pause) { pause = 0; return phrase(); } i = (i + 1) % t.phrases.length; if (!i && ++tours === 1) aide(t.aide); phrase(); });
       clic('.itr-menteur', () => { if (pause) return; if (i === t.faux) { touche(); dit(t.pris, T.menteur); return suite(); } rate(); dit(t.non); pause = 1; });
-      if (t.vite) { let depuis = Date.now(), vieux = 0; horloge = setInterval(() => { if (!A.isConnected) return clearInterval(horloge); if (pause && !vieux) { depuis = Date.now(); } vieux = pause; if (Date.now() - depuis < (pause ? 2600 : t.vite)) return; depuis = Date.now(); if (pause) { pause = vieux = 0; phrase(); } else apres(); }, 100); }
+    },
+    // Il se vante d'un trait. Toutes ses phrases restent affichées : on touche celle qui est fausse.
+    vante: t => {
+      let faux = 0; acte(`<p class="itr-regle">${t.regle}</p><div class="itr-liste">${t.phrases.map(([l]) => `<button class="itr-c">« ${l} »</button>`).join('')}</div>`);
+      clic('.itr-c', (i, b) => { if (i === t.faux) { touche(); dit(t.pris, T.menteur); return suite(); } rate(); b.disabled = true; dit(t.phrases[i][1]); if (++faux === 1) aide(t.aide); });
     },
     // On garde le doigt posé et on se tait. Il ne supporte pas le silence. Si on lâche, il se reprend d'un cran.
     silence: t => {

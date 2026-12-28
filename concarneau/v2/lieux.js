@@ -234,9 +234,13 @@ export const LIEUX = [{
         { type: 'demande', questions: [
           ['Vous étiez combien ?', 'Trente. Et trente cavaliers valent bien une armée.'],
           ['Et la nuit du 22 ?', 'J’étais à mon poste, l’épée à la main.']] },
-        { type: 'accuse', q: 'Raconte ta victoire.', vite: 5000, regle: 'Il se vante, et il ne s’arrête plus. Coupe-le quand il ment.', faux: 2,
-          phrases: ['Notre ruse à la porte ? Parfaite !', 'Et les habitants, enfermés chez eux. Pas un bruit.', 'Dehors ? Personne. Deux ou trois paysans, peut-être.', 'Avec Kermassonnet, nous étions les maîtres de la ville !'],
-          non: 'Ne me coupe pas. Tout ça est vrai !', pris: 'On ne me parle pas comme ça ! Tu as une preuve ?', aide: 'Pense à ce que tu viens d’entendre sur la place. Qui était de l’autre côté de l’eau ?' },
+        { type: 'vante', q: 'Raconte ta victoire.', dit: 'Avec plaisir ! Écoute bien.', regle: 'Une seule phrase est fausse. Touche-la.', faux: 2,
+          phrases: [
+            ['Notre ruse à la porte ? Parfaite !', 'Bien sûr que c’est vrai. Nous sommes entrés, non ?'],
+            ['J’ai enfermé les habitants.', 'C’est vrai. J’ai même fait clouer leurs portes.'],
+            ['Dehors, il n’y avait personne.', ''],
+            ['Mes hommes gardaient les murs.', 'C’est vrai. Jour et nuit. Les pauvres.']],
+          pris: 'Bon. Deux ou trois paysans, peut-être. Tu as une preuve ?', aide: 'Pense à ce que tu viens d’entendre sur la place. Qui était de l’autre côté de l’eau ?' },
         { type: 'montre', bon: 'cloche', aide: 'Qu’est-ce qui a appelé les gens de tous les villages ?', objets: [
           ['cloche', 'Bon, d’accord. Ils étaient des centaines. Et alors ? Moi, j’avais les clefs !'], ['lettre', 'Notre lettre ! Belle ruse. Mais quel rapport ?'], ['panier', 'Un panier ? Tu m’apportes à manger ?']] },
         { type: 'parle', aide: 'Les clefs, un seul homme les gardait sur lui. Tu te rappelles qui ?', choix: [
