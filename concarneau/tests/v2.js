@@ -56,8 +56,8 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   await rep('Et la nuit du 22 ?', /bougie soufflée/); await rep('Pourquoi n’étais-tu pas enfermé ?', /logeaient chez moi/); await rep('Ta porte s’ouvrait, la nuit ?', /Jamais/); await rep('Tu ronflais trop fort pour entendre ?', /ne ronfle pas/); await rep('Trois voisins l’ont entendue.', /le vent/); await rep('Le vent, deux nuits de suite ?', /ne te regarde pas/); await rep('C’est toi qui as sauvé la ville !', /Pas héros/); await rep('Tu protèges quelqu’un ?', /je ne te dirai pas qui/); await clic('Continuer');
   assert.match(await texte(), /si c’était un ennemi/i); await clic('J’y vais'); await clic('On passe');
   // Cinquième lieu : quatre animaux, le code des cloches, puis La Vigne qui ment deux fois.
-  await clic('J’y suis'); await clic('On a bien cherché'); const coche = async l => { for (const i of l) await p.locator(`[data-a="coche:${i}"]`).click(); };
-  await coche([0, 2, 4]); await clic('Valider'); assert.match(await texte(), /3 sur 4\. Il manque celui qui a des poils/); await coche([1, 6]); await clic('Valider'); assert.match(await texte(), /4 sur 4\. Un en trop/); await coche([1]); await clic('Valider');
+  await clic('J’y suis'); await clic('J’ai vu'); const coche = async l => { for (const i of l) await p.locator(`[data-a="coche:${i}"]`).click(); };
+  await clic('Un crabe'); assert.match(await texte(), /dépasse de sa gueule/); await clic('Un poisson');
   // La loupe : un faux toucher, un coup de pouce qui entoure, puis les cinq morceaux.
   { const P = p.locator('.lp-p'), touche = async (x, y) => { const b = await P.boundingBox(); await P.click({ position: { x: b.width * x, y: b.height * y } }); };
     await touche(.9, .1); assert.match(await texte(), /Pas là/); await vu(); let n = 0;

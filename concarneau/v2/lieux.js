@@ -156,11 +156,11 @@ export const LIEUX = [{
 }, {
   nom: 'La rue Vauban',
   etapes: [
-    { type: 'va', image: '04-va.jpg', alt: 'Une longue rue pavée, avec des maisons des deux côtés',
-      but: 'Qui pouvait sortir de chez soi ?', titre: 'Remonte cette rue', texte: 'C’est la grande rue. Avance doucement et regarde les murs.', bouton: 'J’y suis' },
+    { type: 'va', image: '04-panneau.jpg', cadre: 8, alt: 'Un panneau : La chapelle de l’hôpital',
+      but: 'Qui pouvait sortir de chez soi ?', titre: 'Trouve ce panneau', texte: 'Remonte la grande rue. Il est écrit « La chapelle de l’hôpital ».', bouton: 'J’y suis' },
 
-    { type: 'cherche', texte: ['Quelqu’un t’observe depuis un mur. Il est tout petit, en pierre, près d’une vieille porte.', 'Que tient-il dans sa main ?'], bouton: 'Je l’ai trouvé',
-      aides: ['Il est assis dans un creux, avec une petite arche au-dessus de lui.', 'Le mur est en vieille pierre. C’est la façade d’une ancienne chapelle.'], photo: '04-statue.jpg', entier: 1, legende: 'Le petit personnage, vu de près' },
+    { type: 'cherche', texte: ['Tout près du panneau, il y a une grande porte sculptée.', 'À droite de la porte, un petit bonhomme en pierre t’observe.', 'Que tient-il dans sa main ?'], bouton: 'Je l’ai trouvé',
+      aides: ['Lève la tête. Il est dans un creux du mur, avec une petite arche au-dessus de lui.', 'Il y a une lanterne accrochée tout près de lui.'], photo: '04-niche.jpg', entier: 1, legende: 'Le petit personnage, vu de près' },
 
     { type: 'prouve', question: 'Que tient-il dans sa main ?',
       choix: [
@@ -212,20 +212,15 @@ export const LIEUX = [{
     { type: 'va', image: '05-va.jpg', cadre: 48, alt: 'Une fontaine en métal, avec des animaux sculptés',
       but: 'Un ennemi a-t-il ouvert la porte ?', titre: 'Trouve cette fontaine', texte: 'Continue jusqu’à la place. Quelqu’un est en train de manger, là-haut.', bouton: 'J’y suis' },
 
-    { type: 'cherche', texte: ['Quatre animaux se cachent sur la fontaine. Fais le tour, en haut et en bas.', 'N’oublie pas celui qui se fait manger.'], bouton: 'On a bien cherché',
-      aides: ['Il y a un long museau, une carapace, des nageoires, et un corps poilu.', 'À Noël, des cloches rouges cachent la tête du plus grand. Regarde dessous.', 'Tu en as deux ou trois ? Avance. Le jeu t’aidera à trouver les autres.'], photo: '05-loupe.jpg', entier: 1, legende: 'La fontaine, vue de près' },
+    { type: 'cherche', texte: ['Tout en haut, un animal est en train de manger.', 'Qu’a-t-il dans la gueule ?'], bouton: 'J’ai vu',
+      aides: ['Il a un très long museau et des écailles.', 'À Noël, des cloches rouges cachent sa tête. Regarde juste dessous.'], photo: '05-loupe.jpg', entier: 1, legende: 'La fontaine, vue de près' },
 
-    { type: 'coche', question: 'Quels animaux as-tu vus ?', consigne: 'Il y en a quatre. Touche-les, puis valide.',
+    { type: 'prouve', question: 'Qui se fait manger ?',
       choix: [
-        [bete('<path d="M20 48q0-26 27-26t29 26z"/><path d="M76 42q14-8 18 2-2 8-18 6z" stroke-width="2"/><path d="M28 50l-6 12M66 50l6 12M20 46l-9 5" stroke-width="9" fill="none"/><path d="M34 46l6-18M48 46V24M62 46l-6-18" stroke="#0b1116" stroke-width="2.4"/>' + oeil(88, 43)), 'Tortue'],
-        [bete('<ellipse cx="50" cy="44" rx="22" ry="15"/><path d="M30 38L14 28M70 38l16-10M32 54L20 66M68 54l12 12M42 58l-6 12M58 58l6 12" fill="none" stroke-width="5"/><path d="M14 30q-10-14 4-20l-2 9 8-4q2 14-10 15zM86 30q10-14-4-20l2 9-8-4q-2 14 10 15z"/>' + oeil(43, 38) + oeil(57, 38)), 'Crabe'],
-        [bete('<path d="M12 40Q38 12 66 38L88 22v36L66 44Q38 68 12 40z"/><path d="M40 26l10-12 8 16z"/><path d="M34 32q6 8 0 17" fill="none" stroke="#0b1116" stroke-width="2.4"/>' + oeil(25, 37)), 'Poisson'],
-        [bete('<path d="M12 64q-4-14 12-14t16-12 18-12 16-10" fill="none" stroke-width="10"/><path d="M70 10q16-6 18 5-4 10-18 7z"/><path d="M88 16l8-1M88 16l7 4" stroke-width="2" fill="none"/>' + oeil(80, 13)), 'Serpent'],
-        [bete('<path d="M4 50q14-18 34-16 14-10 26 0l32 3v5l-32 2q-10 8-26 8Q18 46 4 50z"/><path d="M34 48l-6 14h9M54 48l4 14h9" fill="none" stroke-width="6"/><path d="M68 42h26" stroke="#0b1116" stroke-width="2" stroke-dasharray="2 3"/><path d="M26 34l4-6 5 5 5-7 5 5" fill="none" stroke-width="3"/>' + oeil(60, 34)), 'Crocodile'],
-        [bete('<path d="M20 50Q36 28 60 34q14-18 26-6l10 4-12 4Q74 58 46 58z"/><path d="M20 50L6 56l14 4zM44 58l-4 14M54 57l2 15" stroke-width="4"/><path d="M34 46q12 4 24-2" fill="none" stroke="#0b1116" stroke-width="2.4"/>' + oeil(80, 30)), 'Mouette'],
-        [bete('<path d="M22 66q-2-26 18-34 4-20 22-18 12 0 18 10l-2 8-14 2q-4 6-2 14l6 12-8 2-10-10q-2 8 2 14z"/><path d="M26 62Q10 66 4 54" fill="none" stroke-width="7"/><circle cx="58" cy="14" r="4"/><path d="M76 27l12-3M76 29l12 2" stroke-width="1.6"/>' + oeil(69, 22)), 'Loutre'],
-        [bete('<path d="M32 38q-4-30 18-30t18 30z"/><path d="M34 36q-4 16-18 16-8 0-6 8M42 38q0 20-12 24-6 4-2 10M58 38q0 20 12 24 6 4 2 10M66 36q4 16 18 16 8 0 6 8M50 38v30" fill="none" stroke-width="7"/>' + oeil(43, 26) + oeil(57, 26)), 'Pieuvre'],
-      ], bon: [0, 2, 4, 6], indices: { 0: 'une carapace', 2: 'des nageoires', 4: 'un long museau', 6: 'des poils et une longue queue' }, photo: '05-loupe.jpg', entier: 1, legende: 'La fontaine, vue de près' },
+        [bete('<ellipse cx="50" cy="44" rx="22" ry="15"/><path d="M30 38L14 28M70 38l16-10M32 54L20 66M68 54l12 12M42 58l-6 12M58 58l6 12" fill="none" stroke-width="5"/><path d="M14 30q-10-14 4-20l-2 9 8-4q2 14-10 15zM86 30q10-14-4-20l2 9-8-4q-2 14 10 15z"/>' + oeil(43, 38) + oeil(57, 38)), 'Un crabe'],
+        [bete('<path d="M12 40Q38 12 66 38L88 22v36L66 44Q38 68 12 40z"/><path d="M40 26l10-12 8 16z"/><path d="M34 32q6 8 0 17" fill="none" stroke="#0b1116" stroke-width="2.4"/>' + oeil(25, 37)), 'Un poisson'],
+        [bete('<path d="M20 50Q36 28 60 34q14-18 26-6l10 4-12 4Q74 58 46 58z"/><path d="M20 50L6 56l14 4zM44 58l-4 14M54 57l2 15" stroke-width="4"/><path d="M34 46q12 4 24-2" fill="none" stroke="#0b1116" stroke-width="2.4"/>' + oeil(80, 30)), 'Une mouette'],
+      ], bon: 1, faux: 'Non. Regarde bien ce qui dépasse de sa gueule.', photo: '05-loupe.jpg', entier: 1, legende: 'La fontaine, vue de près' },
 
     { type: 'loupe', question: 'L’œil du guetteur', consigne: 'Regarde ce morceau dans la loupe. Touche-le sur la photo.', photo: '05-loupe.jpg', legende: 'La fontaine, avec ses animaux sculptés',
       points: [[.333, .889], [.338, .409], [.316, .517], [.194, .598], [.417, .194]], faux: 'Pas là. Regarde bien les formes, en haut et en bas.',
@@ -234,7 +229,7 @@ export const LIEUX = [{
       bravo: 'Des écailles : c’est le poisson ! Il est coincé dans la gueule du crocodile.' },
 
     { type: 'reponse', image: '05-fontaine.jpg', cadre: 45, entier: 1, alt: 'Un crocodile tient un poisson dans sa gueule', titre: 'Attrapé, mais pas avalé',
-      texte: ['Tortue, loutre, poisson et crocodile. Avant, la fontaine était au port : les marins y prenaient leur eau.'],
+      texte: ['Avant, cette fontaine était au port. Les marins y prenaient leur eau.', 'Une tortue et une loutre se cachent sous le crocodile. Tu les vois ?'],
       guetteur: ['Le poisson, c’était nous : attrapés, mais pas encore avalés.'] },
 
     { type: 'raconte', dessin: 'foule', son: 'vent',
@@ -268,8 +263,8 @@ export const LIEUX = [{
     { type: 'carnet', image: 'nuit-chemin.jpg', titre: 'Un garde a couru vers la porte', garde: 1, bouton: 'J’y vais',
       faits: [['La Vigne', 'Il avait peur. Mais il n’a jamais eu les clefs.'], ['La nuit du 22', 'Il dit qu’il était à son poste.']],
       guetteur: ['Le 22, un garde payé par les ennemis a sauté du mur, puis il a couru.', 'Pour ouvrir la porte ? Viens lui demander.'],
-      famille: 'Chacun choisit un animal de la fontaine et prend la même pose. Aux autres de deviner lequel.',
-      parents: ['Sur combien de pattes se tiennent les quatre animaux de la fontaine, tous ensemble ?', 'Douze. Quatre pour le crocodile, quatre pour la tortue, quatre pour la loutre, et aucune pour le poisson.'] },
+      famille: 'Qui trouve le plus d’animaux sur la fontaine ? Des enfants en ont compté six. Ensuite, chacun prend la pose d’un animal, et les autres devinent lequel.',
+      parents: ['Le crocodile, la tortue, la loutre et le poisson : combien de pattes ont-ils, tous ensemble ?', 'Douze. Quatre pour le crocodile, quatre pour la tortue, quatre pour la loutre, et aucune pour le poisson.'] },
 
     { type: 'chemin', titre: 'Trouve le clocher rond', texte: ['Cherche une tour ronde, au-dessus d’une façade claire.', 'Compte les grandes arches bouchées, en bas.'], photo: '05-eglise.jpg', legende: 'La façade claire et son clocher rond', question: 'Combien d’arches ?', choix: [[chiffre(2), 'Deux'], [chiffre(3), 'Trois'], [chiffre(5), 'Cinq']], bon: 1, faux: 'Recompte. Un arbre en cache peut-être une.', gagne: 'Une église sans église', bravo: ['Passe sur le côté : derrière ce mur, il n’y a plus d’église.', 'On a construit l’église en 1830. On n’a gardé que l’avant.'] },
   ],

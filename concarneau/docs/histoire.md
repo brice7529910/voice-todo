@@ -40,7 +40,7 @@ Contrôle fait avec le plan du guide officiel (« Focus La Ville-Close », 2024)
 
 À vérifier sur place : que chaque curiosité est bien visible depuis l'arrêt où le jeu la range, en particulier la façade de l'église, le Musée de la Pêche, les trous de presse et les tours du sud.
 La phrase du cadran vient d'un blog (trace-ta-route.com) : la relire sur le mur.
-Animaux de la fontaine : quatre, un gavial, un poisson dans sa gueule, une tortue et une loutre (Société archéologique du Finistère ; Ouest-France, 12/09/2023 ; Le Télégramme, 17/05/2025). Un blog cite une panthère et une grenouille : isolé, écarté. À confirmer d'un coup d'œil sur place.
+Animaux de la fontaine : quatre, un gavial, un poisson dans sa gueule, une tortue et une loutre (Société archéologique du Finistère ; Ouest-France, 12/09/2023 ; Le Télégramme, 17/05/2025). Un blog cite une panthère et une grenouille : isolé, écarté. Le 29/12/2026, deux enfants en ont compté six sur place : le blog a peut-être raison, lesquels reste à confirmer. Le jeu ne donne plus de nombre.
 Fontaine en fonte de 1856, d'abord quai Pénéroff, déplacée place Saint-Guénolé au 20e siècle, cassée en novembre 2019, remise en place le 12 juin 2024 (concarneau.fr).
 Photos libres : Wikimedia Commons, « Bretagne Finistere Concarneau 08017.jpg », S. Möller, 2005, domaine public. Deux autres de Moreau.henri, 2012, CC BY-SA 3.0 : auteur et licence à citer, partage à l'identique. Toutes datent d'avant la restauration.
 
