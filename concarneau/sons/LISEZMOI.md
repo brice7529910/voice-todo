@@ -33,3 +33,5 @@ sous licence CC0 (usage commercial permis, sans mention obligatoire). Extraits r
 `pas.wav` et `fuite.wav` : enregistrés sur place par l'auteur du jeu, le 27/12/2026. `fuite` = les mêmes pas, accélérés.
 
 `v2/sons/cloche.wav` et `clochette.wav` : tirés de `mensonge.wav` (même source, CC0). Un coup, puis le même en plus aigu.
+
+V2 : `v2/sons/pas.mp3` et `v2/sons/toc.mp3` sont tirés de `pas.wav` (`toc` = un seul pas, assourdi).

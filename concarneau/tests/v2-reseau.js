@@ -11,7 +11,7 @@ const W = path.join(__dirname, '../www-v2'), T = { '.js': 'text/javascript', '.c
     const casse = await p.evaluate(async () => { const l = (await fetch('data:application/json,[]').then(r => r.json())), m = await import('./lieux.js'), u = new Set(JSON.stringify([m.LIEUX, m.CANDIDATS]).match(/[\w/-]+\.jpg/g).map(x => 'images/' + x.replace(/^images\//, ''))); Object.keys(m.CANDIDATS).forEach(x => u.add(`images/portraits/${x}.jpg`)); u.add('images/portraits/guetteur.jpg');
       for (const x of u) { const d = document.createElement('div'); d.innerHTML = `<img src="${x}">`; document.body.append(d); try { await d.firstChild.decode(); } catch (e) { l.push(x); } d.remove(); } return { l, n: u.size }; });
     assert.ok(casse.n > 25); assert.deepEqual(casse.l, []);
-    const clic = t => p.getByRole('button', { name: t, exact: true }).click(); await clic('Retrouve-le'); await clic('Raconte'); for (let i = 0; i < 5; i++) await clic('Continuer'); await clic('Je t’aide'); await clic('J’y suis'); await clic('J’ai trouvé'); await p.locator('[data-a="choix:2"]').click(); assert.ok(await p.locator('.photo img').evaluate(i => i.complete && i.naturalWidth > 0)); await p.waitForTimeout(200);
+    const clic = t => p.getByRole('button', { name: t, exact: true }).click(); await clic('Retrouve-le'); await p.locator('[data-a="niveau:"]').click(); await clic('Raconte'); for (let i = 0; i < 5; i++) await clic('Continuer'); await clic('Je t’aide'); await clic('J’y suis'); await clic('J’ai trouvé'); await p.locator('[data-a="choix:2"]').click(); assert.ok(await p.locator('.photo img').evaluate(i => i.complete && i.naturalWidth > 0)); await p.waitForTimeout(200);
     assert.deepEqual(rate.filter(x => /\.(jpg|mp3)/.test(x)), []); return casse.n;
   };
   // Les cloches doivent sonner : on compte les sons vraiment lancés après la coupure.
@@ -22,7 +22,7 @@ const W = path.join(__dirname, '../www-v2'), T = { '.js': 'text/javascript', '.c
   };
   const site = async () => {
     const c = await b.newContext({ viewport: { width: 360, height: 740 } }), p = await c.newPage(); await p.goto(url); await p.getByText('Tout est chargé').waitFor({ timeout: 20000 }); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(() => navigator.serviceWorker.controller);
-    await p.getByRole('button', { name: 'Retrouve-le' }).click(); await p.getByRole('button', { name: 'Raconte' }).click(); await c.setOffline(true); await p.close(); const r = await c.newPage(); await r.goto(url); await r.getByRole('button', { name: 'Retrouve-le' }).click(); await r.getByRole('button', { name: 'Raconte' }).click(); await r.getByText('janvier 1576').waitFor();
+    await p.getByRole('button', { name: 'Retrouve-le' }).click(); await p.locator('[data-a="niveau:"]').click(); await p.getByRole('button', { name: 'Raconte' }).click(); await c.setOffline(true); await p.close(); const r = await c.newPage(); await r.goto(url); await r.getByRole('button', { name: 'Retrouve-le' }).click(); await r.locator('[data-a="niveau:"]').click(); await r.getByRole('button', { name: 'Raconte' }).click(); await r.getByText('janvier 1576').waitFor();
     assert.equal(await r.evaluate(async () => (await fetch('sons/cloche.mp3')).status), 200);
   };
   const [n] = await Promise.all([essai(), site(), cloches()]); await b.close(); srv.close(); console.log(`v2 : sans réseau OK (${n} images)`);

@@ -19,7 +19,7 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   // Interrogatoires : chaque mauvaise réplique reçoit une réponse, l'aide du guetteur arrive, et on finit toujours par l'aveu.
   const depasse = {}, tient = async () => { const [d, q] = await p.evaluate(() => [document.documentElement.scrollHeight - innerHeight, document.querySelector('.itr-tete:not(.itr-cherche) b')?.textContent + ' : ' + document.querySelector('.itr-dit')?.textContent]); if (d > 0 && !q.startsWith('undefined')) depasse[q] = d; };
   const rep = async (t, r) => { await vu(); await tient(); await p.locator('.itr-acte').getByRole('button', { name: t, exact: true }).click(); if (r) assert.match(await texte(), r); }, calme = () => p.locator('.itr-calme u').evaluate(u => parseFloat(u.style.width || 100));
-  await clic('Retrouve-le'); await clic('Raconte'); assert.match(await texte(), /janvier 1576/); for (let i = 0; i < 5; i++) await clic('Continuer');
+  await clic('Retrouve-le'); await p.locator('[data-a="niveau:"]').click(); await clic('Raconte'); assert.match(await texte(), /janvier 1576/); for (let i = 0; i < 5; i++) await clic('Continuer');
   await clic('Je t’aide'); await clic('J’y suis');
   // Pas d'aide avant une minute, puis une deuxième plus tard.
   assert.ok(await p.locator('[data-a=aide]').isDisabled()); await p.clock.runFor(61000); await clic('Un coup de pouce'); assert.match(await texte(), /presque blanc/); assert.ok(await p.locator('[data-a=aide]').isDisabled());

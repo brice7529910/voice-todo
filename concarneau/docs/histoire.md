@@ -100,3 +100,6 @@ Demande de Fabrice : tenir entre 1 h 30 et 2 h. Une étape « en chemin » sépa
 - Boulets (« côté tour Neuve », dit le guide) : de quel côté du mur les voit-on ? La porte au Vin était fermée le 27 décembre 2026.
 - Porte des Larrons : est-elle bien tout près du panneau ? Peut-on passer dessous ?
 - Trous de presse, à côté du puits : les voit-on sans monter ?
+
+## Niveaux (29/12/2026)
+`v2/petits.js` : « Petit guetteur » (5-8 ans, 5 lieux, 3 personnages) et « Un grand et un petit » (l'enquête complète, plus une mission par lieu). Même histoire, mêmes alibis que l'enquête : le garde courait derrière l'ombre, la servante portait du pain. Toute modification d'un alibi dans `lieux.js` est à reporter dans `petits.js`. Durée de 45 minutes : estimée, jamais mesurée.

@@ -4,8 +4,9 @@ const { chromium } = require('playwright'), http = require('http'), fs = require
 const W = path.join(__dirname, '../www-v2'), T = { js: 'text/javascript', css: 'text/css', html: 'text/html', json: 'application/json', jpg: 'image/jpeg' }, D = process.argv[2];
 (async () => {
   const srv = http.createServer((q, r) => { const f = path.join(W, q.url === '/' ? 'index.html' : q.url); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.setHeader('Content-Type', T[f.split('.').pop()] || 'x/x'); r.end(fs.readFileSync(f)); }).listen(0);
-  const { LIEUX, OUVERTURE } = await import('file://' + path.join(__dirname, '../v2/lieux.js'));
-  const L = [{ ecran: 'accueil' }, ...OUVERTURE.map((_, pas) => ({ ecran: 'film', pas })), ...LIEUX.flatMap((l, lieu) => l.etapes.map((_, pas) => ({ ecran: 'jeu', lieu, pas })))];
+  const { LIEUX, OUVERTURE } = await import('file://' + path.join(__dirname, '../v2/lieux.js')), { PETITS, DUO, OUVERTURE_PETITS } = await import('file://' + path.join(__dirname, '../v2/petits.js'));
+  const ecrans = (film, l, niveau) => [...film.map((_, pas) => ({ niveau, ecran: 'film', pas })), ...l.flatMap((x, lieu) => x.etapes.map((e, pas) => ({ niveau, ecran: 'jeu', lieu, pas, duo: e.duo })))];
+  const L = [{ ecran: 'accueil' }, { ecran: 'niveau' }, ...ecrans(OUVERTURE, LIEUX, ''), ...ecrans(OUVERTURE_PETITS, PETITS, 'petit'), ...ecrans([], DUO, 'duo').filter(x => x.duo)];
   const b = await chromium.launch(), rates = []; let n = 0;
   if (D) fs.mkdirSync(D, { recursive: true });
   await Promise.all([0, 1, 2, 3].map(async () => {
@@ -13,7 +14,7 @@ const W = path.join(__dirname, '../www-v2'), T = { js: 'text/javascript', css: '
     while (n < L.length) {
       const i = n++, x = L[i], p = await c.newPage(), ou = JSON.stringify(x); p.on('pageerror', e => rates.push(ou + ' ' + e.message));
       await p.addInitScript(e => localStorage.setItem('kertizi-concarneau-v2', JSON.stringify(e)), { lieu: 0, pas: 0, trouvailles: [], temps: [], ...x });
-      await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForLoadState('load'); if (x.ecran === 'jeu') await p.getByRole('button', { name: /^Reprendre/ }).click(); if (x.ecran === 'film') for (let j = 0; j <= x.pas; j++) await p.locator('.k').click(); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(250);
+      await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForLoadState('load'); if (x.ecran === 'jeu') await p.getByRole('button', { name: /^Reprendre/ }).click(); if (x.ecran === 'niveau') await p.locator('.k').click(); if (x.ecran === 'film') { await p.locator('.k').click(); await p.locator(`[data-a="niveau:${x.niveau}"]`).click(); for (let j = 0; j < x.pas; j++) await p.locator('.k').click(); } await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(250);
       rates.push(...(await p.evaluate(() => {
         const r = [], k = document.querySelector('.corps>.bas>.k'), h = k?.getBoundingClientRect().top;
         for (const i of document.querySelectorAll('#app img')) if (!i.naturalWidth) r.push('image absente : ' + i.src);
