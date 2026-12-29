@@ -3,6 +3,7 @@ import { serrure } from './serrure.js';
 import { lanterne, scene as ville } from './lanterne.js';
 import { garde as veille } from './garde.js';
 import { noeuds } from './noeuds.js';
+import { loupe } from './loupe.js';
 import { bateau } from './bateau.js';
 import { lettres } from './lettres.js';
 import { cloches } from './cloches.js';
@@ -102,6 +103,7 @@ const VUES = {
   garde: e => `<h2>${e.question}</h2><p id="dit" role="status">${e.consigne}</p><div id="garde"></div><div class="bas">${boutonAide(e)}</div>`,
   lettres: e => `<h2>${e.question}</h2><p id="dit" role="status">${e.consigne}</p><div id="lettres"></div><div class="bas">${boutonAide(e)}</div>`,
   noeuds: e => `<h2>${e.question}</h2><p id="dit" role="status">${e.consigne}</p><div id="noeuds"></div><div class="bas">${boutonAide(e)}</div>`,
+  loupe: e => `<h2>${e.question}</h2><p id="dit" role="status">${e.consigne}</p><div id="loupe"></div><div class="bas">${boutonAide(e)}</div>`,
   bateau: e => `<h2>${e.question}</h2><p id="dit" role="status">${e.consigne}</p><div id="bateau"></div><div class="bas">${boutonAide(e)}</div>`,
   cloches: e => `<h2>${e.question}</h2><p id="dit" role="status">${e.consigne}</p><div id="cloches"></div><div class="bas">${boutonAide(e)}</div>`,
   // Fin de lieu, sur un seul écran : ce qu'on sait, qui reste, et où l'on va. Le reste est rangé dans le carnet.
@@ -125,7 +127,7 @@ const VUES = {
   fin: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}<label class="equipe">Votre nom d’équipe<input id="equipe" maxlength="24" autocomplete="off" enterkeyhint="done"></label><div class="diplome"><small>Ville-Close de Concarneau</small><b id="nom">Notre équipe</b><span>a retrouvé le nom oublié :</span><strong>Charles Le Bris</strong><small>${new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</small></div><p class="petit">Fais une capture d’écran pour garder ton diplôme. Le nom reste sur ce téléphone.</p><p class="petit">${E.trouvailles.length} trouvaille${E.trouvailles.length > 1 ? 's' : ''} sur ${TROUVAILLES}${E.temps[0] && E.temps[LIEUX.length] ? `, en ${duree(minutes(E.temps[0], E.temps[LIEUX.length]))}` : ''}.</p><details><summary>Notre temps, lieu par lieu</summary><ul>${LIEUX.map((l, i) => E.temps[i] && E.temps[i + 1] ? `<li>${l.nom} : ${duree(minutes(E.temps[i], E.temps[i + 1]))}</li>` : '').join('')}</ul></details><details><summary>Ce qui est vrai, ce qui est inventé</summary><div><h3>Vrai</h3><ul>${SOURCES.vrai.map(t => `<li>${t}</li>`).join('')}</ul><h3>Inventé pour le jeu</h3><ul>${SOURCES.invente.map(t => `<li>${t}</li>`).join('')}</ul></div></details><button class="s" data-a="recommence">Recommencer</button>`,
 };
 // Les cinq gestes affichés en haut : va, cherche, prouve, écoute, avance.
-const GESTE = { va: 0, cherche: 1, prouve: 2, coche: 2, pile: 2, reponse: 2, raconte: 3, mot: 3, lanterne: 3, face: 3, voisins: 3, cloches: 3, garde: 3, lettres: 3, bateau: 3, noeuds: 3, serrure: 3, tri: 4, nomme: 4, aveu: 4, course: 4, carnet: 5, chemin: 6, passage: 5, fin: 5 }, NOMS = ['Va', 'Cherche', 'Prouve', 'Écoute', 'Avance', 'Gagné', 'En chemin'];
+const GESTE = { va: 0, cherche: 1, prouve: 2, coche: 2, pile: 2, reponse: 2, raconte: 3, mot: 3, lanterne: 3, face: 3, voisins: 3, cloches: 3, garde: 3, lettres: 3, bateau: 3, noeuds: 3, loupe: 2, serrure: 3, tri: 4, nomme: 4, aveu: 4, course: 4, carnet: 5, chemin: 6, passage: 5, fin: 5 }, NOMS = ['Va', 'Cherche', 'Prouve', 'Écoute', 'Avance', 'Gagné', 'En chemin'];
 
 // Pas de retour à la ligne juste avant ? ! : ;
 function propre(x) { const w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const a = w.currentNode.data, b = a.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); if (a !== b) w.currentNode.data = b; } }
@@ -145,6 +147,7 @@ function dessine(anime) {
     if (e.type === 'fin') { const c = document.getElementById('equipe'), m = document.getElementById('nom'), ecrit = () => { m.textContent = E.equipe || 'Notre équipe'; }; c.value = E.equipe || ''; ecrit(); c.oninput = () => { E.equipe = c.value.trim(); garde(); ecrit(); }; }
     if (e.type === 'serrure') jeu = serrure(document.getElementById('serrure'), { dire, bat: vibre, ressort: n => { vibre([30, 50, 90]); son('clef', .5); dire(e.dit[n - 1]); }, rate: n => { vibre(250); son('erreur', .5); dire(e.rate[+!!n]); }, fini: () => { trouve = 1; clearInterval(minuteur); vibre([60, 60, 200]); son('porte'); dire(e.bravo); document.querySelector('.bas').innerHTML = k('Continuer', 'suite'); scrollTo(0, 0); } });
     if (e.type === 'noeuds') jeu = noeuds(document.getElementById('noeuds'), { dire, rate: () => { vibre(250); son('erreur', .5); dire(e.rate); }, noeud: n => { vibre(60); son('clef', .5); dire(e.dit[n - 1]); }, fini: () => { trouve = 1; clearInterval(minuteur); vibre([60, 40, 120]); son('fuite'); dire(e.bravo); document.querySelector('.bas').innerHTML = k('Continuer', 'suite'); scrollTo(0, 0); } });
+    if (e.type === 'loupe') jeu = loupe(document.getElementById('loupe'), { photo: e.photo, alt: e.legende, points: e.points, rate: () => { vibre([40, 60, 40]); son('erreur', .5); dire(e.faux); }, trouve: n => { vibre(60); son('clef', .5); if (e.dit[n - 1]) dire(e.dit[n - 1]); }, fini: () => { trouve = 1; clearInterval(minuteur); vibre([60, 40, 120]); dire(e.bravo); document.querySelector('.bas').innerHTML = k('Continuer', 'suite'); scrollTo(0, 0); } });
     if (e.type === 'bateau') jeu = bateau(document.getElementById('bateau'), { pas: n => { vibre(20); if (e.dit[n - 1]) dire(e.dit[n - 1]); }, choc: () => { vibre([60, 40, 60]); son('erreur', .5); dire(e.choc); }, fini: () => { trouve = 1; clearInterval(minuteur); vibre([60, 40, 120]); dire(e.bravo); document.querySelector('.bas').innerHTML = k('Continuer', 'suite'); scrollTo(0, 0); } });
     if (e.type === 'garde') jeu = veille(document.getElementById('garde'), { dire, passe: n => { vibre(40); dire(e.dit[n - 1]); }, rate: () => { vibre([60, 40, 60]); dire(e.rate); }, fini: () => { trouve = 1; clearInterval(minuteur); vibre([60, 40, 120]); dire(e.bravo); document.querySelector('.bas').innerHTML = k('Continuer', 'suite'); scrollTo(0, 0); } });
     if (e.type === 'cloches') jeu = cloches(document.getElementById('cloches'), { mot: e.mot, dire, pas: n => { vibre(40); if (e.dit[n - 1]) dire(e.dit[n - 1]); }, faux: () => { vibre([40, 60, 40]); dire(e.faux); }, fini: () => { trouve = 1; clearInterval(minuteur); vibre([60, 40, 120]); dire(e.bravo); document.querySelector('.bas').innerHTML = k('Continuer', 'suite'); scrollTo(0, 0); } });
@@ -165,7 +168,7 @@ const FAIT = {
   retour: () => E.pas ? aller({ pas: E.pas - 1 }) : E.lieu ? aller({ lieu: E.lieu - 1, pas: LIEUX[E.lieu - 1].etapes.length - 1 }) : aller({ ecran: 'film', pas: OUVERTURE.length - 1 }),
   recommence: () => { maison = 0; aller(neuf()); }, maison: () => { maison = 1; dessine(); },
   // Dans le jeu de la lanterne, l'aide s'ajoute sans remettre la partie à zéro.
-  aide: e => { if (reste(aide)) return; aide++; if (!['lanterne', 'cloches', 'garde', 'lettres', 'bateau', 'noeuds', 'serrure'].includes(e.type)) return dessine(); dire(e.aides[aide - 1]); if (aide === e.aides.length) jeu.eclaire(); const b = app.querySelector('[data-a=aide]'); b.outerHTML = boutonAide(e) || `<button class="s" data-a="eclaire">${e.encore || 'Éclaire-la encore'}</button>`; },
+  aide: e => { if (reste(aide)) return; aide++; if (!['lanterne', 'cloches', 'garde', 'lettres', 'bateau', 'noeuds', 'loupe', 'serrure'].includes(e.type)) return dessine(); dire(e.aides[aide - 1]); if (aide === e.aides.length) jeu.eclaire(); const b = app.querySelector('[data-a=aide]'); b.outerHTML = boutonAide(e) || `<button class="s" data-a="eclaire">${e.encore || 'Éclaire-la encore'}</button>`; },
   eclaire: () => jeu.eclaire(),
   choix: (e, i) => { if (+i === e.bon) { vibre(60); return aller({ pas: E.pas + 1 }); } faux = e.faux; vibre([40, 60, 40]); son('erreur', .5); dessine(); },
   repere: (e, i) => { if (+i === e.bon) { trouve = 1; if (!E.trouvailles.includes(E.lieu)) E.trouvailles.push(E.lieu); garde(); vibre([60, 40, 120]); son('clef'); dessine(); return scrollTo(0, 0); } faux = e.faux; vibre([40, 60, 40]); son('erreur', .5); dessine(); },

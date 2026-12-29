@@ -57,7 +57,13 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   assert.match(await texte(), /si c’était un ennemi/i); await clic('J’y vais'); await clic('On passe');
   // Cinquième lieu : quatre animaux, le code des cloches, puis La Vigne qui ment deux fois.
   await clic('J’y suis'); await clic('Je les ai tous'); const coche = async l => { for (const i of l) await p.locator(`[data-a="coche:${i}"]`).click(); };
-  await coche([0, 2, 4]); await clic('Valider'); assert.match(await texte(), /Refais le tour/); await coche([1, 6]); await clic('Valider'); assert.match(await texte(), /Refais le tour/); await coche([1]); await clic('Valider'); assert.match(await texte(), /pas avalé/i); await clic('Continuer'); await clic('Écouter les cloches');
+  await coche([0, 2, 4]); await clic('Valider'); assert.match(await texte(), /Refais le tour/); await coche([1, 6]); await clic('Valider'); assert.match(await texte(), /Refais le tour/); await coche([1]); await clic('Valider');
+  // La loupe : un faux toucher, un coup de pouce qui entoure, puis les cinq morceaux.
+  { const P = p.locator('.lp-p'), touche = async (x, y) => { const b = await P.boundingBox(); await P.click({ position: { x: b.width * x, y: b.height * y } }); };
+    await touche(.9, .1); assert.match(await texte(), /Pas là/); await vu(); let n = 0;
+    for (const [x, y] of [[.333, .889], [.338, .409], [.316, .517], [.194, .598], [.417, .194]]) { await touche(x + .02, y); assert.equal(await p.locator('.lp-p .ok').count(), ++n); if (n < 5) await p.clock.runFor(1300); }
+    assert.match(await texte(), /c’est le poisson/); await vu(); await clic('Continuer'); }
+  assert.match(await texte(), /pas avalé/i); await clic('Continuer'); await clic('Écouter les cloches');
   const L = l => p.locator(`.grille [data-l="${l}"]`).click();
   // Les coups allumés à l'écran donnent bien la lettre : E = 1 gros, 5 petits.
   await p.evaluate(() => { window.coups = [0, 0]; new MutationObserver(m => m.forEach(x => { if (x.target.classList.contains('sonne')) window.coups[+x.target.classList.contains('petite')]++; })).observe(document.querySelector('.sonnerie'), { subtree: true, attributes: true, attributeFilter: ['class'] }); });

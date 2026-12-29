@@ -213,7 +213,7 @@ export const LIEUX = [{
       but: 'Un ennemi a-t-il ouvert la porte ?', titre: 'Trouve cette fontaine', texte: 'Continue jusqu’à la place. Quelqu’un est en train de manger, là-haut.', bouton: 'J’y suis' },
 
     { type: 'cherche', texte: ['Des animaux se cachent sur la fontaine. Fais le tour, en haut et en bas.', 'N’oublie pas celui qui se fait manger.'], bouton: 'Je les ai tous',
-      aides: ['Il y en a quatre.', 'Un long museau, une carapace, des nageoires, et un corps poilu.'], photo: '05-fontaine.jpg', entier: 1, legende: 'La fontaine, vue de près' },
+      aides: ['Il y en a quatre.', 'Un long museau, une carapace, des nageoires, et un corps poilu.', 'À Noël, des cloches rouges cachent la tête du plus grand. Regarde dessous.'], photo: '05-fontaine.jpg', entier: 1, legende: 'La fontaine, vue de près' },
 
     { type: 'coche', question: 'Quels animaux as-tu vus ?', consigne: 'Touche-les tous, puis valide.',
       choix: [
@@ -226,6 +226,12 @@ export const LIEUX = [{
         [bete('<path d="M22 66q-2-26 18-34 4-20 22-18 12 0 18 10l-2 8-14 2q-4 6-2 14l6 12-8 2-10-10q-2 8 2 14z"/><path d="M26 62Q10 66 4 54" fill="none" stroke-width="7"/><circle cx="58" cy="14" r="4"/><path d="M76 27l12-3M76 29l12 2" stroke-width="1.6"/>' + oeil(69, 22)), 'Loutre'],
         [bete('<path d="M32 38q-4-30 18-30t18 30z"/><path d="M34 36q-4 16-18 16-8 0-6 8M42 38q0 20-12 24-6 4-2 10M58 38q0 20 12 24 6 4 2 10M66 36q4 16 18 16 8 0 6 8M50 38v30" fill="none" stroke-width="7"/>' + oeil(43, 26) + oeil(57, 26)), 'Pieuvre'],
       ], bon: [0, 2, 4, 6], faux: 'Pas encore. Refais le tour de la fontaine, tout doucement.', photo: '05-fontaine.jpg', entier: 1, legende: 'La fontaine, vue de près' },
+
+    { type: 'loupe', question: 'L’œil du guetteur', consigne: 'Regarde ce morceau dans la loupe. Touche-le sur la photo.', photo: '05-loupe.jpg', legende: 'La fontaine, avec ses animaux sculptés',
+      points: [[.333, .889], [.338, .409], [.316, .517], [.194, .598], [.417, .194]], faux: 'Pas là. Regarde bien les formes, en haut et en bas.',
+      dit: ['Un enfant sculpté ! Et ça, c’est quoi ?', 'Des griffes ! Et cette bouche ouverte ?', 'Trouvée ! Va voir en vrai à qui est cette tête. Et ça ?', 'Le bout de sa queue ! Elle fait le tour. Dernier morceau.'],
+      aides: ['Regarde ce qu’il y a autour du morceau.', 'Je t’entoure l’endroit.'], encore: 'Montre-moi l’endroit',
+      bravo: 'Des écailles : c’est le poisson ! Il est coincé dans la gueule du crocodile.' },
 
     { type: 'reponse', image: '05-fontaine.jpg', entier: 1, alt: 'Un crocodile tient un poisson dans sa gueule', titre: 'Attrapé, mais pas avalé',
       texte: ['Tortue, loutre, poisson et crocodile. Avant, la fontaine était au port : les marins y prenaient leur eau.'],
