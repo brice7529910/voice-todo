@@ -12,15 +12,17 @@ import { maison as facade } from './voisins.js';
 
 const app = document.getElementById('app'), CLE = 'kertizi-concarneau-v2';
 const neuf = () => ({ ecran: 'accueil', lieu: 0, pas: 0, trouvailles: [], temps: [] });
-let E = neuf(), aide = 0, faux = '', saisie = [], trouve = 0, debut = 0, minuteur, joues = {}, maison = 0, jeu = null, vus = 0, face = {}, clous = [], coches = [], pile = 1;
+let E = neuf(), aide = 0, faux = '', saisie = [], trouve = 0, debut = 0, minuteur, joues = {}, maison = 0, jeu = null, vus = 0, face = {}, clous = [], coches = [], pile = 1, essais = 0;
 try { E = { ...neuf(), ...JSON.parse(localStorage.getItem(CLE)) }; } catch (e) { /* pas de sauvegarde */ }
 if (E.ecran === 'jeu') { const l = LIEUX[E.lieu]; if (l) E.pas = Math.min(E.pas, l.etapes.length - 1); else E = neuf(); } else E = neuf();
 // À l'ouverture, on repart toujours de la première page : elle propose de reprendre une partie commencée.
 let prets = 0, total = 0, pause = E.ecran === 'jeu', sur = 0;
 const garde = () => { try { localStorage.setItem(CLE, JSON.stringify(E)); } catch (e) { /* navigation privée */ } };
 
-// Attente avant chaque coup de pouce, en secondes : le premier après une minute, la solution après trois.
-const ATTENTE = [60, 120, 180];
+// Attente avant chaque coup de pouce, en secondes : le premier après trente secondes, la solution après deux minutes.
+// Personne ne doit rester coincé : après PASSE secondes, chaque jeu peut se passer. Après trois erreurs, les cases à cocher donnent la réponse.
+const ATTENTE = [30, 75, 120];
+const PASSE = 150, JEUX = ['mot', 'coche', 'pile', 'lanterne', 'voisins', 'garde', 'lettres', 'noeuds', 'loupe', 'bateau', 'cloches', 'serrure', 'face', 'tri'];
 const p = l => l.map(t => `<p>${t}</p>`).join(''), k = (t, a, off = '') => `<button class="k" data-a="${a}" ${off}>${t}</button>`;
 const guetteur = l => `<div class="g"><img src="images/portraits/guetteur.jpg" alt="Le guetteur"><div>${p(l)}</div></div>`;
 const son = (n, v = .8) => { Object.values(joues).forEach(a => a.pause()); if (!n) return; const a = joues[n] ??= new Audio(`sons/${n}.mp3`); a.volume = v; a.currentTime = 0; a.play().catch(() => {}); };
@@ -48,6 +50,12 @@ const DESSINS = {
 
 const reste = i => Math.max(0, Math.ceil(ATTENTE[i] - (Date.now() - debut) / 1000));
 const boutonAide = e => { if (aide >= e.aides.length) return ''; const r = reste(aide), n = e.type === 'mot' && aide === e.aides.length - 1 ? 'La solution' : 'Un coup de pouce'; return `<button class="s" data-a="aide" ${r ? 'disabled' : ''}>${n}${r ? ` dans ${r} s` : ''}</button>`; };
+// Cases à cocher : dire combien sont bonnes, puis donner un indice sur une de celles qui manquent.
+const corrige = e => {
+  if (!e.indices) return e.faux;
+  const ok = coches.filter(i => e.bon.includes(i)).length, trop = coches.length - ok, i = e.bon.find(j => !coches.includes(j));
+  return `${ok} sur ${e.bon.length}.${trop ? ` ${trop > 1 ? `${trop} sont` : 'Un'} en trop.` : ''}${i == null ? '' : ` Il manque celui qui a ${e.indices[i]}.`}`;
+};
 const aides = e => `${aide ? `<div class="aide"><b>Coup de pouce</b>${p(e.aides.slice(0, aide))}</div>` : ''}`;
 const chez = e => maison ? `<div class="photo${e.entier ? ' entier' : ''}"><img src="images/${e.photo}" alt="${e.legende}"></div>` : '<button class="lien" data-a="maison">Je ne le vois pas : montre-moi la photo</button>';
 
@@ -61,7 +69,7 @@ const VUES = {
   cherche: e => `<h2>Range ton téléphone.</h2><div class="txt">${p(e.texte)}</div>${aides(e)}${chez(e)}<div class="bas">${boutonAide(e)}${k(e.bouton, 'suite')}</div>`,
   prouve: e => `<h2>${e.question}</h2><div class="choix${e.choix.length === 3 ? ' large' : ''}">${e.choix.map(([d, t], i) => `<button data-a="choix:${i}">${d}<span>${t}</span></button>`).join('')}</div>${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}${e.photo ? chez(e) : ''}`,
   pile: e => `<h2>${e.question}</h2><p>${e.consigne}</p><div class="empile"><button data-a="pile:-1" aria-label="Une de moins" ${pile < 2 ? 'disabled' : ''}>−</button><div>${DESSINS.pile(pile)}<b>${pile}</b></div><button data-a="pile:1" aria-label="Une de plus" ${pile > 9 ? 'disabled' : ''}>+</button></div>${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}<div class="bas">${k('Valider', 'mesure')}</div>`,
-  coche: e => `<h2>${e.question}</h2><p>${e.consigne}</p><div class="choix${e.trois ? '' : ' betes'}">${e.choix.map(([d, t], i) => `<button data-a="coche:${i}" aria-pressed="${coches.includes(i)}">${d}<span>${t}</span></button>`).join('')}</div>${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}${e.photo ? chez(e) : ''}<div class="bas">${k('Valider', 'valide', coches.length ? '' : 'disabled')}</div>`,
+  coche: e => { const reponse3 = essais > 2 ? '<button class="s" data-a="donne">Montre-moi la réponse</button>' : ''; return `<h2>${e.question}</h2><p>${e.consigne}</p><div class="choix${e.trois ? '' : ' betes'}">${e.choix.map(([d, t], i) => `<button data-a="coche:${i}" aria-pressed="${coches.includes(i)}">${d}<span>${t}</span></button>`).join('')}</div>${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}${e.photo ? chez(e) : ''}<div class="bas">${reponse3}${k('Valider', 'valide', coches.length ? '' : 'disabled')}</div>`; },
   reponse: e => `<div class="photo${e.entier ? ' entier' : ''}"><img src="images/${e.image}" alt="${e.alt}"${cadre(e)}></div><h1>${e.titre}</h1><div class="txt">${p(e.texte)}</div>${e.guetteur ? guetteur(e.guetteur) : ''}<div class="bas">${k('Continuer', 'suite')}</div>`,
   raconte: e => `${peint(e.dessin)}<div class="txt">${p(e.texte)}</div><div class="bas">${k(e.bouton, 'suite')}</div>`,
   mot: e => `${e.lettre ? `<div class="papier">${p(e.lettre)}<p class="signe">${e.signe}</p></div>` : trouve ? `<div class="photo${e.entier ? ' entier' : ''}"><img src="images/${e.photo}" alt="${e.legende}"></div>` : ''}${trouve
@@ -89,7 +97,7 @@ const VUES = {
   passage: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}${e.note ? `<p class="petit">${e.note}</p>` : ''}${k(e.bouton, 'suite')}`,
   tri: e => {
     const l = e.lignes[vus], fait = e.lignes.slice(0, vus + 1);
-    return `<h2>${e.question}</h2><p id="dit" class="txt">${l ? l.consigne : e.lignes.at(-1).bravo}</p><div class="tamis"><i></i>${e.noms.map(c => `<span><img src="images/portraits/${c}.jpg" alt="">${CANDIDATS[c]}</span>`).join('')}${fait.map((x, q) => `<b>${x.titre}</b>${e.noms.map(c => `<button ${q < vus ? 'disabled' : `data-a="pointe:${c}"`} aria-pressed="${(q < vus ? x.bon : coches).includes(c)}" aria-label="${CANDIDATS[c]} : ${x.titre}"></button>`).join('')}`).join('')}</div>${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}${l && maison ? guetteur([l.rappel]) : l && vus && !coches.length ? guetteur([e.lignes[vus - 1].bravo]) : ''}<div class="bas">${l ? `${maison ? '' : '<button class="s" data-a="maison">Rappelle-moi les indices</button>'}${k('Vérifier', 'verifie', coches.length ? '' : 'disabled')}` : k(e.bouton, 'suite')}</div>`;
+    return `<h2>${e.question}</h2><p id="dit" class="txt">${l ? l.consigne : e.lignes.at(-1).bravo}</p><div class="tamis"><i></i>${e.noms.map(c => `<span><img src="images/portraits/${c}.jpg" alt="">${CANDIDATS[c]}</span>`).join('')}${fait.map((x, q) => `<b>${x.titre}</b>${e.noms.map(c => `<button ${q < vus ? 'disabled' : `data-a="pointe:${c}"`} aria-pressed="${(q < vus ? x.bon : coches).includes(c)}" aria-label="${CANDIDATS[c]} : ${x.titre}"></button>`).join('')}`).join('')}</div>${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}${l && maison ? guetteur([l.rappel]) : l && vus && !coches.length ? guetteur([e.lignes[vus - 1].bravo]) : ''}<div class="bas">${l ? `${maison ? '' : '<button class="s" data-a="maison">Rappelle-moi les indices</button>'}${essais > 2 ? '<button class="s" data-a="donneTri">Montre-moi la réponse</button>' : ''}${k('Vérifier', 'verifie', coches.length ? '' : 'disabled')}` : k(e.bouton, 'suite')}</div>`;
   },
   nomme: e => `<h2>${e.question}</h2><p>${e.consigne}</p><div class="choix">${e.noms.map(c => `<button data-a="vise:${c}" aria-pressed="${face.nom === c}"><img src="images/portraits/${c}.jpg" alt=""><span>${CANDIDATS[c]}</span></button>`).join('')}</div>${faux ? `<div role="status">${guetteur([faux, 'Cherche encore.'])}</div>` : ''}<div class="bas">${k(e.bouton, 'nomme', face.nom ? '' : 'disabled')}</div>`,
   aveu: e => `<div class="visage"><img src="images/portraits/${e.qui}.jpg" alt=""><b>${e.nom}</b></div><div class="dit">${p(e.dit)}</div>${guetteur(e.guetteur)}<div class="bas">${k('Continuer', 'suite')}</div>`,
@@ -142,8 +150,14 @@ function dessine(anime) {
   propre(app); cale(); if (total) jauge(total);
   if (anime) scrollTo(0, 0);
 }
+// Le bouton « Passer » arrive tout seul, sans toucher au jeu en cours.
+setInterval(() => {
+  const c = app.querySelector('.corps'), b = app.querySelector('[data-a=saute]'); if (!c || pause || E.ecran !== 'jeu') return;
+  const oui = JEUX.includes(LIEUX[E.lieu].etapes[E.pas].type) && Date.now() - debut > PASSE * 1000 && !c.querySelector('[data-a=suite]');
+  if (oui && !b) c.insertAdjacentHTML('beforeend', '<button class="lien" data-a="saute">Bloqué ? Passer ce jeu</button>'); else if (!oui) b?.remove();
+}, 1000);
 function aller(x) {
-  Object.assign(E, x); aide = 0; faux = ''; saisie = []; trouve = 0; vus = 0; face = {}; clous = []; coches = []; pile = 1; maison = 0; debut = Date.now(); if (E.ecran === 'jeu') { E.temps[E.lieu] ??= debut; if (LIEUX[E.lieu].etapes[E.pas].type === 'fin') E.temps[LIEUX.length] ??= debut; } garde();
+  Object.assign(E, x); aide = 0; faux = ''; saisie = []; trouve = 0; vus = 0; face = {}; clous = []; coches = []; pile = 1; essais = 0; maison = 0; debut = Date.now(); if (E.ecran === 'jeu') { E.temps[E.lieu] ??= debut; if (LIEUX[E.lieu].etapes[E.pas].type === 'fin') E.temps[LIEUX.length] ??= debut; } garde();
   const e = E.ecran === 'film' ? OUVERTURE[E.pas] : E.ecran === 'jeu' ? LIEUX[E.lieu].etapes[E.pas] : 0;
   son(e?.son, e?.son === 'vent' ? .35 : .8); dessine(1);
 }
@@ -163,12 +177,15 @@ const FAIT = {
   coche: (e, i) => { i = +i; faux = ''; coches = coches.includes(i) ? coches.filter(j => j !== i) : [...coches, i]; vibre(20); dessine(); app.querySelector(`[data-a="coche:${i}"]`).focus({ preventScroll: true }); },
   pile: (e, d) => { pile = Math.min(10, Math.max(1, pile + +d)); faux = ''; vibre(20); dessine(); (app.querySelector(`[data-a="pile:${d}"]:not(:disabled)`) || app.querySelector('[data-a=mesure]')).focus({ preventScroll: true }); },
   pointe: (e, c) => { faux = ''; coches = coches.includes(c) ? coches.filter(j => j !== c) : [...coches, c]; vibre(20); dessine(); app.querySelector(`[data-a="pointe:${c}"]`).focus({ preventScroll: true }); },
-  verifie: e => { if (String([...coches].sort()) === String([...e.lignes[vus].bon].sort())) { vus++; coches = []; maison = 0; faux = ''; vibre([60, 40, 120]); son('clef'); } else { faux = e.faux; maison = 1; vibre([40, 60, 40]); son('erreur', .5); } dessine(); scrollTo(0, 0); },
+  verifie: e => { if (String([...coches].sort()) === String([...e.lignes[vus].bon].sort())) { vus++; essais = 0; coches = []; maison = 0; faux = ''; vibre([60, 40, 120]); son('clef'); } else { essais++; faux = e.faux; maison = 1; vibre([40, 60, 40]); son('erreur', .5); } dessine(); scrollTo(0, 0); },
   vise: (e, c) => { face.nom = c; faux = ''; vibre(20); dessine(); app.querySelector(`[data-a="vise:${c}"]`).focus({ preventScroll: true }); },
   nomme: e => { if (face.nom === e.bon) { vibre([60, 40, 120]); son('clef'); return aller({ pas: E.pas + 1 }); } faux = e.non[face.nom]; delete face.nom; vibre([40, 60, 40]); dessine(); },
   avance: e => { vus++; vibre(20); if (e.pas[vus].son) son(e.pas[vus].son); dessine(); },
   mesure: e => { if (pile >= e.bon[0] && pile <= e.bon[1]) { vibre(60); return aller({ pas: E.pas + 1 }); } faux = pile < e.bon[0] ? e.bas : e.haut; vibre([40, 60, 40]); son('erreur', .5); dessine(); },
-  valide: e => { if (String([...coches].sort((a, b) => a - b)) === String(e.bon)) { vibre(60); return aller({ pas: E.pas + 1 }); } faux = e.faux; vibre([40, 60, 40]); son('erreur', .5); dessine(); },
+  valide: e => { if (String([...coches].sort((a, b) => a - b)) === String(e.bon)) { vibre(60); return aller({ pas: E.pas + 1 }); } essais++; faux = corrige(e); vibre([40, 60, 40]); son('erreur', .5); dessine(); },
+  donne: e => { coches = [...e.bon]; faux = ''; dessine(); },
+  donneTri: e => { coches = [...e.lignes[vus].bon]; faux = ''; dessine(); },
+  saute: () => aller({ pas: E.pas + 1 }),
   cloue: (e, i) => {
     i = +i; faux = ''; clous = clous.includes(i) ? clous.filter(j => j !== i) : [...clous, i]; vibre(25);
     const reste = e.maisons.map((n, j) => j).filter(j => !e.maisons[j] && !clous.includes(j));

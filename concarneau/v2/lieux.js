@@ -212,10 +212,10 @@ export const LIEUX = [{
     { type: 'va', image: '05-va.jpg', cadre: 48, alt: 'Une fontaine en métal, avec des animaux sculptés',
       but: 'Un ennemi a-t-il ouvert la porte ?', titre: 'Trouve cette fontaine', texte: 'Continue jusqu’à la place. Quelqu’un est en train de manger, là-haut.', bouton: 'J’y suis' },
 
-    { type: 'cherche', texte: ['Des animaux se cachent sur la fontaine. Fais le tour, en haut et en bas.', 'N’oublie pas celui qui se fait manger.'], bouton: 'Je les ai tous',
-      aides: ['Il y en a quatre.', 'Un long museau, une carapace, des nageoires, et un corps poilu.', 'À Noël, des cloches rouges cachent la tête du plus grand. Regarde dessous.'], photo: '05-fontaine.jpg', entier: 1, legende: 'La fontaine, vue de près' },
+    { type: 'cherche', texte: ['Quatre animaux se cachent sur la fontaine. Fais le tour, en haut et en bas.', 'N’oublie pas celui qui se fait manger.'], bouton: 'On a bien cherché',
+      aides: ['Il y a un long museau, une carapace, des nageoires, et un corps poilu.', 'À Noël, des cloches rouges cachent la tête du plus grand. Regarde dessous.', 'Tu en as deux ou trois ? Avance. Le jeu t’aidera à trouver les autres.'], photo: '05-loupe.jpg', entier: 1, legende: 'La fontaine, vue de près' },
 
-    { type: 'coche', question: 'Quels animaux as-tu vus ?', consigne: 'Touche-les tous, puis valide.',
+    { type: 'coche', question: 'Quels animaux as-tu vus ?', consigne: 'Il y en a quatre. Touche-les, puis valide.',
       choix: [
         [bete('<path d="M20 48q0-26 27-26t29 26z"/><path d="M76 42q14-8 18 2-2 8-18 6z" stroke-width="2"/><path d="M28 50l-6 12M66 50l6 12M20 46l-9 5" stroke-width="9" fill="none"/><path d="M34 46l6-18M48 46V24M62 46l-6-18" stroke="#0b1116" stroke-width="2.4"/>' + oeil(88, 43)), 'Tortue'],
         [bete('<ellipse cx="50" cy="44" rx="22" ry="15"/><path d="M30 38L14 28M70 38l16-10M32 54L20 66M68 54l12 12M42 58l-6 12M58 58l6 12" fill="none" stroke-width="5"/><path d="M14 30q-10-14 4-20l-2 9 8-4q2 14-10 15zM86 30q10-14-4-20l2 9-8-4q-2 14 10 15z"/>' + oeil(43, 38) + oeil(57, 38)), 'Crabe'],
@@ -225,7 +225,7 @@ export const LIEUX = [{
         [bete('<path d="M20 50Q36 28 60 34q14-18 26-6l10 4-12 4Q74 58 46 58z"/><path d="M20 50L6 56l14 4zM44 58l-4 14M54 57l2 15" stroke-width="4"/><path d="M34 46q12 4 24-2" fill="none" stroke="#0b1116" stroke-width="2.4"/>' + oeil(80, 30)), 'Mouette'],
         [bete('<path d="M22 66q-2-26 18-34 4-20 22-18 12 0 18 10l-2 8-14 2q-4 6-2 14l6 12-8 2-10-10q-2 8 2 14z"/><path d="M26 62Q10 66 4 54" fill="none" stroke-width="7"/><circle cx="58" cy="14" r="4"/><path d="M76 27l12-3M76 29l12 2" stroke-width="1.6"/>' + oeil(69, 22)), 'Loutre'],
         [bete('<path d="M32 38q-4-30 18-30t18 30z"/><path d="M34 36q-4 16-18 16-8 0-6 8M42 38q0 20-12 24-6 4-2 10M58 38q0 20 12 24 6 4 2 10M66 36q4 16 18 16 8 0 6 8M50 38v30" fill="none" stroke-width="7"/>' + oeil(43, 26) + oeil(57, 26)), 'Pieuvre'],
-      ], bon: [0, 2, 4, 6], faux: 'Pas encore. Refais le tour de la fontaine, tout doucement.', photo: '05-fontaine.jpg', entier: 1, legende: 'La fontaine, vue de près' },
+      ], bon: [0, 2, 4, 6], indices: { 0: 'une carapace', 2: 'des nageoires', 4: 'un long museau', 6: 'des poils et une longue queue' }, photo: '05-loupe.jpg', entier: 1, legende: 'La fontaine, vue de près' },
 
     { type: 'loupe', question: 'L’œil du guetteur', consigne: 'Regarde ce morceau dans la loupe. Touche-le sur la photo.', photo: '05-loupe.jpg', legende: 'La fontaine, avec ses animaux sculptés',
       points: [[.333, .889], [.338, .409], [.316, .517], [.194, .598], [.417, .194]], faux: 'Pas là. Regarde bien les formes, en haut et en bas.',

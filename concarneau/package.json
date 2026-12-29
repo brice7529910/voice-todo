@@ -11,7 +11,7 @@
     "sync": "npm run build && cap sync android",
     "android": "npm run sync && cap open android",
     "test": "npm run build && node tests/coque.js && node tests/partie.js && node --no-warnings tests/mots.js && node tests/serrure.js && node tests/guide.js && node tests/jeux.js && node tests/cartes.js && node tests/nuit.js",
-    "v2": "node scripts/v2.js && node tests/v2.js && node tests/v2-fin.js && node tests/v2-doigt.js && node tests/v2-face.js && node tests/v2-reseau.js && node tests/v2-ecrans.js && node tests/v2-reprise.js",
+    "v2": "node scripts/v2.js && node tests/v2.js && node tests/v2-fin.js && node tests/v2-doigt.js && node tests/v2-face.js && node tests/v2-reseau.js && node tests/v2-ecrans.js && node tests/v2-reprise.js && node tests/v2-secours.js",
     "voix": "node scripts/voix.js"
   },
   "dependencies": {
