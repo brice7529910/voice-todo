@@ -30,7 +30,7 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   assert.equal(await p.locator('.papier b, .papier strong, .papier span').count(), 0); await vu();
   const tape = async m => { for (const l of m) await p.locator('.touches button:not(:disabled)', { hasText: l }).first().click(); };
   await tape('MOTS'); assert.match(await texte(), /Relis la dernière phrase/); await vu(); await tape('RUSE'); assert.match(await texte(), /piège/);
-  await p.reload(); assert.match(await texte(), /mot de passe/); await tape('RUSE'); await clic('Continuer');
+  await p.reload(); await p.getByRole('button', { name: /^Reprendre/ }).click(); assert.match(await texte(), /mot de passe/); await tape('RUSE'); await clic('Continuer');
   const o = p.locator('.ombres button'); assert.equal(await o.count(), 6); await vu(); for (let i = 0; i < 6; i++) await o.nth(i).click(); assert.equal(await p.locator('.ombres [aria-pressed=true]').count(), 6); await p.waitForTimeout(50); await p.clock.runFor(1500); await p.waitForTimeout(900); await clic('J’arrive'); assert.match(await texte(), /Combien de pas/i); await clic('C’est fait');
   // Deuxième lieu : le mot lu sur le cadran, puis l'ombre suivie à la lanterne.
   await clic('Je la vois'); await clic('Je l’ai'); await tape('TABLE'); assert.match(await texte(), /jusqu’au dernier mot/); await tape('OMBRE'); assert.match(await texte(), /1853/); await clic('Continuer'); await clic('Prendre la lanterne'); await vu();
@@ -41,7 +41,7 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   await tap(214, 246); for (let i = 0; i < 40 && !/réveillé/.test(await texte()); i++) await p.clock.runFor(50); assert.match(await texte(), /réveillé/); await vu(); await tap(112, 246); assert.ok(!/sans bruit/.test(await texte())); await prend(); assert.match(await texte(), /Entre les maisons/);
   await tap(20, 200); await p.clock.runFor(61000); await p.getByRole('button', { name: 'Un coup de pouce' }).click(); assert.match(await texte(), /va et vient/); await p.clock.runFor(61000); await p.getByRole('button', { name: 'Un coup de pouce' }).click(); await vu();
   await prend(); await prend(); assert.match(await texte(), /Des clefs/); await prend(); assert.match(await texte(), /Il l’a ouverte/); await clic('Continuer');
-  await p.reload(); assert.match(await texte(), /tous te mentir/); await clic('J’y vais'); assert.match(await texte(), /Pas un bruit/i); await clic('C’est fait');
+  await p.reload(); await p.getByRole('button', { name: /^Reprendre/ }).click(); assert.match(await texte(), /tous te mentir/); await clic('J’y vais'); assert.match(await texte(), /Pas un bruit/i); await clic('C’est fait');
   // Troisième lieu : la forme des poutres, puis le face-à-face avec le capitaine.
   await clic('J’y suis'); await clic('Je les vois'); await p.locator('[data-a="choix:0"]').click(); assert.match(await texte(), /juste en dessous/); await vu(); await p.locator('[data-a="choix:1"]').click(); assert.match(await texte(), /qui ment/i); await clic('Continuer');
   await rep('Où étais-tu, le 17 ?', /en voyage/); await rep('Et la nuit du 22 ?', /Dehors/); await rep('Qui gardait la porte ?', /défendre/); assert.equal(await p.locator('.itr-moi').innerText(), 'Qui gardait la porte\u00a0?');

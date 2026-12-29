@@ -14,7 +14,9 @@ const app = document.getElementById('app'), CLE = 'kertizi-concarneau-v2';
 const neuf = () => ({ ecran: 'accueil', lieu: 0, pas: 0, trouvailles: [], temps: [] });
 let E = neuf(), aide = 0, faux = '', saisie = [], trouve = 0, debut = 0, minuteur, joues = {}, maison = 0, jeu = null, vus = 0, face = {}, clous = [], coches = [], pile = 1;
 try { E = { ...neuf(), ...JSON.parse(localStorage.getItem(CLE)) }; } catch (e) { /* pas de sauvegarde */ }
-if (E.ecran === 'jeu') { const l = LIEUX[E.lieu]; if (l) E.pas = Math.min(E.pas, l.etapes.length - 1); else E = neuf(); }
+if (E.ecran === 'jeu') { const l = LIEUX[E.lieu]; if (l) E.pas = Math.min(E.pas, l.etapes.length - 1); else E = neuf(); } else E = neuf();
+// À l'ouverture, on repart toujours de la première page : elle propose de reprendre une partie commencée.
+let prets = 0, total = 0, pause = E.ecran === 'jeu', sur = 0;
 const garde = () => { try { localStorage.setItem(CLE, JSON.stringify(E)); } catch (e) { /* navigation privée */ } };
 
 // Attente avant chaque coup de pouce, en secondes : le premier après une minute, la solution après trois.
@@ -118,7 +120,7 @@ addEventListener('resize', cale); app.addEventListener('load', cale, true); // e
 
 function dessine(anime) {
   clearInterval(minuteur);
-  if (E.ecran === 'accueil') app.innerHTML = `<div class="plein" style="background-image:url(images/nuit-porte.jpg)"></div><div class="film"><h1>Qui a rouvert la porte ?</h1><p class="txt">En 1576, quelqu’un a sauvé cette ville. Personne ne lui a jamais dit merci.</p>${k('Retrouve-le', 'ouvre')}<p class="petit" id="charge" role="status"></p></div>`;
+  if (pause || E.ecran === 'accueil') app.innerHTML = `<div class="plein" style="background-image:url(images/nuit-porte.jpg)"></div><div class="film"><h1>Qui a rouvert la porte ?</h1><p class="txt">En 1576, quelqu’un a sauvé cette ville. Personne ne lui a jamais dit merci.</p>${pause ? `<div class="bas">${k(`Reprendre au lieu ${E.lieu + 1}`, 'reprends')}<button class="s" data-a="efface0">${sur ? 'Sûr ? Touche encore pour tout effacer' : 'Recommencer du début'}</button></div>` : k('Retrouve-le', 'ouvre')}<p class="petit" id="charge" role="status"></p></div>`;
   else if (E.ecran === 'film') {
     const f = OUVERTURE[E.pas];
     app.innerHTML = `<div class="corps joue">${f.guetteur ? `<img class="heros" src="images/portraits/guetteur.jpg" alt="Le guetteur, sous sa capuche, une lanterne à la main"><h1>${f.titre}</h1>` : peint(f.dessin)}<div class="txt recit">${p(f.t)}</div><div class="bas">${k(f.bouton || 'Continuer', OUVERTURE[E.pas + 1] ? 'suite' : 'commence')}</div></div>`;
@@ -137,7 +139,7 @@ function dessine(anime) {
     if (e.type === 'cloches') jeu = cloches(document.getElementById('cloches'), { mot: e.mot, dire, pas: n => { vibre(40); if (e.dit[n - 1]) dire(e.dit[n - 1]); }, faux: () => { vibre([40, 60, 40]); dire(e.faux); }, fini: () => { trouve = 1; clearInterval(minuteur); vibre([60, 40, 120]); dire(e.bravo); document.querySelector('.bas').innerHTML = k('Continuer', 'suite'); scrollTo(0, 0); } });
     if (e.aides && !trouve) minuteur = setInterval(() => { const b = app.querySelector('[data-a=aide]'); if (!b) return clearInterval(minuteur); const n = document.createElement('div'); n.innerHTML = boutonAide(e); if (n.firstChild.textContent !== b.textContent) b.replaceWith(n.firstChild); }, 1000);
   }
-  propre(app); cale();
+  propre(app); cale(); if (total) jauge(total);
   if (anime) scrollTo(0, 0);
 }
 function aller(x) {
@@ -150,6 +152,7 @@ const FAIT = {
   ouvre: () => aller({ ecran: 'film', pas: 0 }), commence: () => aller({ ecran: 'jeu', lieu: 0, pas: 0 }),
   suite: () => E.ecran === 'jeu' && !LIEUX[E.lieu].etapes[E.pas + 1] ? aller({ lieu: E.lieu + 1, pas: 0 }) : aller({ pas: E.pas + 1 }),
   retour: () => E.pas ? aller({ pas: E.pas - 1 }) : E.lieu ? aller({ lieu: E.lieu - 1, pas: LIEUX[E.lieu - 1].etapes.length - 1 }) : aller({ ecran: 'film', pas: OUVERTURE.length - 1 }),
+  reprends: () => { pause = 0; aller({}); }, efface0: () => { if (!sur) { sur = 1; return dessine(); } pause = sur = 0; aller(neuf()); },
   recommence: () => { maison = 0; aller(neuf()); }, maison: () => { maison = 1; dessine(); },
   // Dans le jeu de la lanterne, l'aide s'ajoute sans remettre la partie à zéro.
   aide: e => { if (reste(aide)) return; aide++; if (!['lanterne', 'cloches', 'garde', 'lettres', 'bateau', 'noeuds', 'loupe', 'serrure'].includes(e.type)) return dessine(); dire(e.aides[aide - 1]); if (aide === e.aides.length) jeu.eclaire(); const b = app.querySelector('[data-a=aide]'); b.outerHTML = boutonAide(e) || `<button class="s" data-a="eclaire">${e.encore || 'Éclaire-la encore'}</button>`; },
@@ -183,7 +186,7 @@ app.addEventListener('click', ev => { const b = ev.target.closest('[data-a]'); i
 debut = Date.now(); dessine(1);
 
 // Sans réseau : tout est chargé dès le début et gardé en mémoire. Sur un vrai site, sw.js garde aussi le jeu dans le téléphone.
-const reserve = []; let prets = 0;
+const reserve = [];
 const jauge = n => { const c = document.getElementById('charge'); if (c) c.textContent = prets < n ? `Chargement : ${Math.round(prets / n * 100)} %` : 'Tout est chargé. Garde cette page ouverte : le jeu marche même sans réseau.'; };
 async function charge() {
   let l; try { l = await (await fetch('fichiers.json')).json(); } catch (e) { return; }
@@ -193,7 +196,7 @@ async function charge() {
       prets++; return jauge(l.length);
     } catch (e) { await new Promise(r => setTimeout(r, 1500)); }
   };
-  jauge(l.length); await Promise.all([0, 1, 2, 3].map(async () => { while (file.length) await un(file.shift()); }));
+  total = l.length; jauge(total); await Promise.all([0, 1, 2, 3].map(async () => { while (file.length) await un(file.shift()); }));
   try { await navigator.serviceWorker?.register('sw.js'); } catch (e) { /* refusé dans le lien d'essai */ }
 }
 charge();

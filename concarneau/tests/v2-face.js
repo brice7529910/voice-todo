@@ -5,7 +5,7 @@ const { chromium } = require('playwright'), http = require('http'), fs = require
   const srv = http.createServer((q, r) => { const f = path.join(W, q.url === '/' ? 'index.html' : q.url); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.setHeader('Content-Type', T[path.extname(f)] || ''); r.end(fs.readFileSync(f)); }).listen(0), b = await chromium.launch(), err = [];
   const joue = async (lieu, q) => {
     const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })).newPage(); p.setDefaultTimeout(9000); p.on('pageerror', e => err.push(e.message)); await p.goto(`http://localhost:${srv.address().port}/`);
-    await p.evaluate(async lieu => { const pas = (await import('./lieux.js')).LIEUX[lieu].etapes.findIndex(e => e.type === 'face'); localStorage.setItem('kertizi-concarneau-v2', JSON.stringify({ ecran: 'jeu', lieu, pas })); }, lieu); await p.reload();
+    await p.evaluate(async lieu => { const pas = (await import('./lieux.js')).LIEUX[lieu].etapes.findIndex(e => e.type === 'face'); localStorage.setItem('kertizi-concarneau-v2', JSON.stringify({ ecran: 'jeu', lieu, pas })); }, lieu); await p.reload(); await p.getByRole('button', { name: /^Reprendre/ }).click();
     for (const t of q) { await p.getByRole('button', { name: t, exact: true }).tap(); await p.waitForTimeout(60); } await p.waitForTimeout(700); return p;
   }, photo = (p, n) => process.argv[2] && p.screenshot({ path: path.join(process.argv[2], n + '.png') });
   const chaine = async () => {

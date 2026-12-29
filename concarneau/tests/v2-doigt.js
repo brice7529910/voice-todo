@@ -4,7 +4,7 @@ const { chromium } = require('playwright'), http = require('http'), fs = require
  const srv = http.createServer((q, r) => { const f = path.join(W, q.url === '/' ? 'index.html' : q.url); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.setHeader('Content-Type', T[path.extname(f)] || ''); r.end(fs.readFileSync(f)); }).listen(0), b = await chromium.launch();
  const joue = async reducedMotion => {
   const c = await b.newContext({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true, reducedMotion }), p = await c.newPage(), s = await c.newCDPSession(p), err = []; p.on('pageerror', e => err.push(e.message));
-  await p.addInitScript(() => localStorage.setItem('kertizi-concarneau-v2', JSON.stringify({ ecran: 'jeu', lieu: 1, pas: 4 }))); await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForSelector('.lant'); await p.waitForTimeout(700);
+  await p.addInitScript(() => localStorage.setItem('kertizi-concarneau-v2', JSON.stringify({ ecran: 'jeu', lieu: 1, pas: 4 }))); await p.goto(`http://localhost:${srv.address().port}/`); await p.getByRole('button', { name: /^Reprendre/ }).click(); await p.waitForSelector('.lant'); await p.waitForTimeout(700);
   // Où poser le doigt pour que la lumière soit sur l'ombre ; et où elle est vraiment.
   const vise = () => p.evaluate(() => { const m = document.querySelector('.lombre g').getAttribute('transform').match(/\((\S+) (\S+)\)/), r = document.querySelector('.lant').getBoundingClientRect(); return { x: r.left + m[1] / 390 * r.width, y: r.top + (m[2] - 22 + 78) / 500 * r.height, ox: m[1] }; });
   const doigt = (type, v) => s.send('Input.dispatchTouchEvent', { type, touchPoints: v ? [{ x: v.x, y: v.y }] : [] }), dit = () => p.locator('#dit').innerText();

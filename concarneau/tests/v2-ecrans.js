@@ -13,7 +13,7 @@ const W = path.join(__dirname, '../www-v2'), T = { js: 'text/javascript', css: '
     while (n < L.length) {
       const i = n++, x = L[i], p = await c.newPage(), ou = JSON.stringify(x); p.on('pageerror', e => rates.push(ou + ' ' + e.message));
       await p.addInitScript(e => localStorage.setItem('kertizi-concarneau-v2', JSON.stringify(e)), { lieu: 0, pas: 0, trouvailles: [], temps: [], ...x });
-      await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForLoadState('load'); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(250);
+      await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForLoadState('load'); if (x.ecran === 'jeu') await p.getByRole('button', { name: /^Reprendre/ }).click(); if (x.ecran === 'film') for (let j = 0; j <= x.pas; j++) await p.locator('.k').click(); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(250);
       rates.push(...(await p.evaluate(() => {
         const r = [], k = document.querySelector('.corps>.bas>.k'), h = k?.getBoundingClientRect().top;
         for (const i of document.querySelectorAll('#app img')) if (!i.naturalWidth) r.push('image absente : ' + i.src);
