@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..'), W = path.join(R, 'www-v2');
 fs.rmSync(W, { recursive: true, force: true });
 fs.cpSync(path.join(R, 'v2'), W, { recursive: true });
-fs.rmSync(path.join(W, 'images/portraits/LISEZMOI.md'));
+for (const d of ['portraits', 'scenes']) fs.rmSync(path.join(W, 'images', d, 'LISEZMOI.md'));
 const polices = fs.readFileSync(path.join(R, 'jeu/index.html'), 'utf8').match(/@font-face\{[^}]+\}/g);
 if (!polices) throw new Error('Polices introuvables dans jeu/index.html');
 fs.writeFileSync(path.join(W, 'polices.css'), polices.join('\n'));

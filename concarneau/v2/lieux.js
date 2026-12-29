@@ -209,7 +209,7 @@ export const LIEUX = [{
 }, {
   nom: 'La fontaine',
   etapes: [
-    { type: 'va', image: '05-va.jpg', alt: 'Une fontaine en métal, avec des animaux sculptés',
+    { type: 'va', image: '05-va.jpg', cadre: 48, alt: 'Une fontaine en métal, avec des animaux sculptés',
       but: 'Un ennemi a-t-il ouvert la porte ?', titre: 'Trouve cette fontaine', texte: 'Continue jusqu’à la place. Quelqu’un est en train de manger, là-haut.', bouton: 'J’y suis' },
 
     { type: 'cherche', texte: ['Des animaux se cachent sur la fontaine. Fais le tour, en haut et en bas.', 'N’oublie pas celui qui se fait manger.'], bouton: 'Je les ai tous',
@@ -233,7 +233,7 @@ export const LIEUX = [{
       aides: ['Regarde ce qu’il y a autour du morceau.', 'Je t’entoure l’endroit.'], encore: 'Montre-moi l’endroit',
       bravo: 'Des écailles : c’est le poisson ! Il est coincé dans la gueule du crocodile.' },
 
-    { type: 'reponse', image: '05-fontaine.jpg', entier: 1, alt: 'Un crocodile tient un poisson dans sa gueule', titre: 'Attrapé, mais pas avalé',
+    { type: 'reponse', image: '05-fontaine.jpg', cadre: 45, entier: 1, alt: 'Un crocodile tient un poisson dans sa gueule', titre: 'Attrapé, mais pas avalé',
       texte: ['Tortue, loutre, poisson et crocodile. Avant, la fontaine était au port : les marins y prenaient leur eau.'],
       guetteur: ['Le poisson, c’était nous : attrapés, mais pas encore avalés.'] },
 
@@ -289,7 +289,7 @@ export const LIEUX = [{
         [tuyau('<path d="M60 36H22q-6 0-6-6v-4M60 50H30q-22 0-22-22" fill="none" stroke="#6f675a" stroke-width="4"/><path d="M58 38H26q-12-2-14-12l-4 2q2 20 20 20h30z" fill="#6f675a"/>'), 'Une corne'],
       ], bon: 1, faux: 'Non. Va sur le côté du bâtiment, et regarde juste sous le toit.', photo: '06-gargouille.jpg', entier: 1, legende: 'Le haut du mur, vu du côté' },
 
-    { type: 'reponse', image: '06-gargouille.jpg', entier: 1, alt: 'Un tuyau de pierre sort du mur, sous le toit', titre: 'Garder la poudre au sec',
+    { type: 'reponse', image: '06-gargouille.jpg', cadre: 8, entier: 1, alt: 'Un tuyau de pierre sort du mur, sous le toit', titre: 'Garder la poudre au sec',
       texte: ['Dès 1835, on gardait ici la poudre à canon, jusqu’à 53 tonneaux. Mouillée, elle ne servait plus à rien.'],
       guetteur: ['Ici, on se battait contre l’eau. Les gardes, contre le sommeil.'] },
 
@@ -327,7 +327,7 @@ export const LIEUX = [{
 }, {
   nom: 'La porte au Vin',
   etapes: [
-    { type: 'va', image: '07-va.jpg', alt: 'Une grande porte en pointe, percée dans un mur très haut',
+    { type: 'va', image: '07-va.jpg', cadre: 80, alt: 'Une grande porte en pointe, percée dans un mur très haut',
       but: 'Le héros est-il passé par-dessus le mur ?', titre: 'Trouve cette porte', texte: 'Elle donne sur le port. Reste devant, côté ville.', bouton: 'J’y suis' },
 
     { type: 'cherche', texte: ['Envoie quelqu’un au pied du mur, puis éloigne-toi de dix pas.', 'Ferme un œil. Mesure cette personne avec ton pouce.', 'Combien de fois tient-elle jusqu’en haut du mur ?'], bouton: 'J’ai compté',
@@ -374,7 +374,7 @@ export const LIEUX = [{
         [quai('<path d="M0 30l120 56v24H0z" fill="#8b8272"/><path d="M0 30l120 56" stroke="#d8cbb0" stroke-width="3"/><path d="M14 46l8-6M34 56l8-6M54 65l8-6M74 74l8-6M10 66l8-6M30 76l8-6M50 85l8-6M12 88l8-6M32 96l8-6" stroke="#6b6354" stroke-width="3"/>'), 'Une pente en pavés'],
       ], bon: 2, faux: 'Non. Regarde encore le sol, jusqu’au bord de l’eau. Sans descendre.', photo: '08-cale.jpg', entier: 1, legende: 'Le sol, au bout de la rue' },
 
-    { type: 'reponse', image: '08-cale.jpg', entier: 1, alt: 'La pente en pavés, avec des algues en bas', titre: 'La porte du Passage',
+    { type: 'reponse', image: '08-cale.jpg', cadre: 45, entier: 1, alt: 'La pente en pavés, avec des algues en bas', titre: 'La porte du Passage',
       texte: ['On a détruit la porte et fait cette pente pour le bac, le bateau qui traverse.'],
       guetteur: ['En 1576, les cavaliers attendaient des bateaux. La Vigne venait voir tous les jours, avec sa grosse chaîne d’or.'] },
 
