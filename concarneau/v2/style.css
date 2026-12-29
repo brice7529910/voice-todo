@@ -104,3 +104,7 @@ details{background:var(--pierre);border-radius:6px;padding:0 16px}summary{min-he
 .tampons{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.tampons i{color:#46535a;transform:rotate(-9deg)}.tampons .ok{color:var(--jaune)}.tampons svg{display:block;width:100%}.diplome .tampons .ok{color:#8c2f1d}
 .choix.large img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 12%;border-radius:6px}
 @media(prefers-reduced-motion:no-preference){.tampons .neuf{animation:tampon .6s .45s both}.coup img{animation:non .25s}@keyframes tampon{from{opacity:0;transform:scale(3.4) rotate(20deg)}}}
+
+/* Logo Kertizi : en haut de l'accueil, et comme un sceau au bas du diplôme. */
+.logo{position:absolute;z-index:1;top:20px;left:0;right:0;display:grid;justify-items:center;gap:4px;color:#f4eee0;font-weight:700;font-size:17px;letter-spacing:.04em;pointer-events:none}.logo svg{width:92px;filter:drop-shadow(0 1px 8px #000a)}.diplome .logo{position:static;color:#1f4358;margin-top:6px}.diplome .logo svg{width:64px;filter:none}
+.logo path[stroke-width="8"]{stroke-width:14}.logo g[stroke-width]{stroke-width:26}.logo~.film .bas{margin-top:0}
