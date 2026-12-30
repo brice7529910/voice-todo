@@ -8,3 +8,5 @@ Tant qu'une photo manque, le jeu montre un dessin (`src/dessins.js`).
 `00-accueil` : la vraie porte, passée en nuit, avec lumière et silhouette dessinées.
 Les légendes sont dans `src/recit.js` (`LEGENDES`) : les changer en même temps que la photo.
 Avant d'ajouter une photo : flouter les visages et les plaques, le dépôt est public.
+
+`scenes/` : les vues réelles qui servent de modèle aux dessins de `v2/images/scenes/`.
