@@ -22,6 +22,7 @@ const plan = `<svg viewBox="-150 -140 450 265" role="img" aria-label="Plan de la
 let c = 0; const coche = t => `<li><label><input type="checkbox" data-c="${c++}"><span>${t}</span></label></li>`;
 fs.writeFileSync(process.argv[2], `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Repérage Concarneau : feuille de route</title>
+<meta name="claude:search" content="Feuille de route pour vérifier à pied un parcours dans la Ville-Close de Concarneau. Un plan numéroté, puis 13 étapes avec une petite carte, les directions, les points à vérifier et les photos à refaire, en cases à cocher.">
 <style>
 :root{--fond:#f6f2e8;--encre:#1d2529;--doux:#5b666b;--trait:#d5ccb8;--rouge:#b3261e;--carte:#fffdf7}
 @media(prefers-color-scheme:dark){:root{--fond:#0f161a;--encre:#f1ece0;--doux:#a9b3b7;--trait:#344047;--rouge:#ff8a78;--carte:#182126}}
