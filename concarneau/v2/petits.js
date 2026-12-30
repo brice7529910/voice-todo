@@ -23,19 +23,19 @@ const pose = (question, consigne, bravo, plus) => j({ jeu: 'pose', secondes: 10,
 
 export const PETITS = [
   { nom: 'La porte', etapes: [
-    { type: 'va', image: '01-va.jpg', alt: 'La grande porte de la ville, au bout du pont', titre: 'Trouve la grande porte', texte: 'Elle est au bout du pont. Donne la main !', bouton: 'On y est !' },
+    { type: 'va', image: '01-va.jpg', alt: 'La grande porte de la ville, au bout du pont', trajet: 'depart', titre: 'Trouve la grande porte', texte: 'Avance tout droit sur le pont. Donne la main !', bouton: 'On y est !' },
     j(TOC),
     j({ jeu: 'rencontre', qui: TROIS, question: 'Qui est le héros ?', consigne: 'C’est l’un de ces trois-là. Touche-les pour les voir.', dit: { soldat: 'Le garde. Il surveille les murs.', servante: 'La servante. Elle porte du pain.', marchand: 'Le marchand. Il a une grande maison.' }, bravo: 'Regarde-les bien. On va mener l’enquête !' }),
     { type: 'tampon', dit: ['Ton premier tampon ! Il y en a cinq à gagner.'] },
   ] },
   { nom: 'La tour', etapes: [
-    { type: 'va', image: '02-va.jpg', alt: 'Une tour avec une horloge et un petit clocher', titre: 'Trouve la tour avec l’horloge', texte: 'Reviens au début du pont. Regarde à gauche de la porte.', bouton: 'Je la vois !' },
+    { type: 'va', image: '02-va.jpg', alt: 'Une tour avec une horloge et un petit clocher', trajet: 'tour', titre: 'Trouve la tour avec l’horloge', texte: 'Reviens au début du pont, puis retourne-toi. Elle est à gauche !', bouton: 'Je la vois !' },
     j(HEURES),
     { type: 'indice', dessin: 'saut', texte: 'De ma tour, j’ai vu l’ombre courir. Le garde courait derrière elle. Alors, le héros, ce n’est pas le garde !', trois: TROIS, non: ['soldat'] },
     { type: 'tampon', dit: ['Un garde de moins ! Il reste la servante et le marchand.'], note: 'Dans le jeu, la partie gratuite s’arrêtera ici.' },
   ] },
   { nom: 'La statue', etapes: [
-    { type: 'va', image: '04-panneau.jpg', cadre: 8, alt: 'Un panneau : La chapelle de l’hôpital', titre: 'Trouve ce panneau', texte: 'Passe la porte et remonte la grande rue.', bouton: 'On y est !' },
+    { type: 'va', image: '04-panneau.jpg', cadre: 8, alt: 'Un panneau : La chapelle de l’hôpital', trajet: 'statue', titre: 'Trouve ce panneau', texte: 'Passe les deux portes. Puis va tout droit, 130 mètres. Il est à gauche.', bouton: 'On y est !' },
     { type: 'cache', image: '04-niche.jpg', alt: 'Un petit bonhomme en pierre, dans un creux du mur', titre: 'Qui se cache dans le mur ?', texte: 'Cherche une grande porte. Lève la tête et regarde à droite.', bouton: 'Je l’ai trouvé !' },
     { type: 'prouve', question: 'Que tient-il ?', choix: main.choix, bon: main.bon, faux: 'Regarde encore sa main !', photo: '04-statue.jpg', entier: 1, legende: 'Le petit bonhomme en pierre' },
     pose('Fais la statue !', 'Ne bouge plus. Et surtout, ne ris pas !', 'Bravo ! On dirait de la pierre.', { image: '04-statue.jpg' }),
@@ -43,7 +43,7 @@ export const PETITS = [
     { type: 'tampon', dit: ['Il ne reste plus que le marchand… Vérifions !'] },
   ] },
   { nom: 'La fontaine', etapes: [
-    { type: 'va', image: '05-va.jpg', cadre: 48, alt: 'Une fontaine en métal, avec un crocodile', titre: 'Trouve le crocodile', texte: 'Continue jusqu’à la place. Il est tout en haut !', bouton: 'Je le vois !' },
+    { type: 'va', image: '05-va.jpg', cadre: 48, alt: 'Une fontaine en métal, avec un crocodile', trajet: 'fontaine', titre: 'Trouve le crocodile', texte: 'Continue tout droit, jusqu’à la place. Il est tout en haut !', bouton: 'Je le vois !' },
     { type: 'prouve', question: 'Que mange-t-il ?', choix: mange.choix, bon: mange.bon, faux: 'Non ! Regarde dans sa gueule.', photo: '05-loupe.jpg', entier: 1, legende: 'La fontaine, vue de près' },
     j(POISSONS),
     { type: 'indice', dessin: 'chambre', texte: 'Le chef des cavaliers dormait chez le marchand, avec les clefs de la porte. Chut… Quelqu’un les a prises !', trois: TROIS, non: ['soldat', 'servante'] },
@@ -51,7 +51,7 @@ export const PETITS = [
     { type: 'tampon', dit: ['Plus qu’un tampon ! Je crois que je sais qui c’est. Et toi ?'] },
   ] },
   { nom: 'Le héros', etapes: [
-    { type: 'va', image: '10-va.jpg', alt: 'La grande porte, au bout du pont', titre: 'Retourne à la grande porte', texte: 'Sors de la ville, puis retourne-toi. Donne la main !', bouton: 'On y est !' },
+    { type: 'va', image: '10-va.jpg', alt: 'La grande porte, au bout du pont', trajet: 'porte', titre: 'Retourne à la grande porte', texte: 'Reprends la grande rue jusqu’au bout. Passe les deux portes, puis retourne-toi. Donne la main !', bouton: 'On y est !' },
     j(CLEFS),
     { type: 'prouve', question: 'Alors, qui est le héros ?', choix: Object.entries(TROIS).map(([c, n]) => [`<img src="images/portraits/${c}.jpg" alt="">`, n]), bon: 2, faux: 'Non ! Le garde courait derrière l’ombre. La servante portait du pain. Qui reste-t-il ?' },
     { type: 'indice', portrait: 'marchand', son: 'porte', texte: 'Oui, c’est moi ! Je m’appelle Charles Le Bris. J’ai pris les clefs, et j’ai ouvert la porte.', bouton: 'On lui dit merci !' },

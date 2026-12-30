@@ -47,7 +47,7 @@ export const LIEUX = [{
   nom: 'La porte',
   etapes: [
     { type: 'va', image: '01-va.jpg', alt: 'La porte de la Ville-Close, au bout du pont',
-      but: 'Comment les cavaliers sont-ils entrés ?', titre: 'Trouve cette porte', texte: 'Elle est au bout du pont. Mets-toi devant, sur le côté.', bouton: 'J’y suis' },
+      but: 'Comment les cavaliers sont-ils entrés ?', trajet: 'depart', titre: 'Trouve cette porte', texte: 'Avance tout droit sur le pont, 70 mètres. Mets-toi devant la porte, sur le côté.', bouton: 'J’y suis' },
 
     { type: 'cherche', texte: ['Lève la tête.', 'Au-dessus de la porte, il y a un blason.', 'Regarde ce qu’il y a au milieu.'], bouton: 'J’ai trouvé',
       aides: ['Il est clair, presque blanc. Le reste du mur est gris.', 'Il est entre deux longs trous noirs, au-dessus de l’arche.'], photo: '01-blason.jpg', legende: 'Le blason, vu de près' },
@@ -84,7 +84,7 @@ export const LIEUX = [{
   nom: 'Le beffroi',
   etapes: [
     { type: 'va', image: '02-va.jpg', alt: 'Une tour avec une horloge et un petit clocher',
-      but: 'Qu’a vu le guetteur, la nuit du 22 ?', titre: 'Trouve cette tour', texte: 'Reviens au début du pont. Regarde à gauche de la porte.', bouton: 'Je la vois' },
+      but: 'Qu’a vu le guetteur, la nuit du 22 ?', trajet: 'tour', titre: 'Trouve cette tour', texte: 'Reviens au début du pont, puis retourne-toi. La tour est à gauche de la porte.', bouton: 'Je la vois' },
 
     { type: 'cherche', texte: ['Sous l’horloge, il y a un grand cadran blanc, avec des chiffres.', 'Une phrase est écrite tout en bas.', 'Retiens son dernier mot.'], bouton: 'Je l’ai',
       aides: ['Il est plus bas que la fenêtre, sur le mur.', 'La phrase du haut est en latin. Lis celle du bas, en français.'], photo: '02-cadran.jpg', entier: 1, legende: 'Le cadran, vu de près' },
@@ -114,7 +114,7 @@ export const LIEUX = [{
   nom: 'La maison du Gouverneur',
   etapes: [
     { type: 'va', image: '03-va.jpg', alt: 'Une vieille maison jaune, avec un étage en bois',
-      but: 'Où était le capitaine, la nuit du 22 ?', titre: 'Trouve cette maison', texte: 'Passe la porte. La maison est tout près, collée au rempart.', bouton: 'J’y suis' },
+      but: 'Où était le capitaine, la nuit du 22 ?', trajet: 'maison', titre: 'Trouve cette maison', texte: 'Reprends le pont et passe les deux portes. Juste après, tourne à droite dans la petite cour.', bouton: 'J’y suis' },
 
     { type: 'cherche', texte: ['Lève la tête.', 'L’étage dépasse au-dessus de toi.', 'Regarde les bouts de bois qui le portent.'], bouton: 'Je les vois',
       aides: ['L’étage est jaune, avec des bandes de bois. Regarde juste en dessous.', 'Ce sont de grosses poutres sombres, alignées au-dessus des grandes portes.'], photo: '03-poutres.jpg', entier: 1, legende: 'Le bas de l’étage, vu de près' },
@@ -157,7 +157,7 @@ export const LIEUX = [{
   nom: 'La rue Vauban',
   etapes: [
     { type: 'va', image: '04-panneau.jpg', cadre: 8, alt: 'Un panneau : La chapelle de l’hôpital',
-      but: 'Qui pouvait sortir de chez soi ?', titre: 'Trouve ce panneau', texte: 'Remonte la grande rue. Il est écrit « La chapelle de l’hôpital ».', bouton: 'J’y suis' },
+      but: 'Qui pouvait sortir de chez soi ?', trajet: 'panneau', titre: 'Trouve ce panneau', texte: 'Sors de la cour et prends la grande rue à droite. Avance 130 mètres. Le panneau est à gauche.', bouton: 'J’y suis' },
 
     { type: 'cherche', texte: ['Tout près du panneau, il y a une grande porte sculptée.', 'À droite de la porte, un petit bonhomme en pierre t’observe.', 'Que tient-il dans sa main ?'], bouton: 'Je l’ai trouvé',
       aides: ['Lève la tête. Il est dans un creux du mur, avec une petite arche au-dessus de lui.', 'Il y a une lanterne accrochée tout près de lui.'], photo: '04-niche.jpg', entier: 1, legende: 'Le petit personnage, vu de près' },
@@ -210,7 +210,7 @@ export const LIEUX = [{
   nom: 'La fontaine',
   etapes: [
     { type: 'va', image: '05-va.jpg', cadre: 48, alt: 'Une fontaine en métal, avec des animaux sculptés',
-      but: 'Un ennemi a-t-il ouvert la porte ?', titre: 'Trouve cette fontaine', texte: 'Continue jusqu’à la place. Quelqu’un est en train de manger, là-haut.', bouton: 'J’y suis' },
+      but: 'Un ennemi a-t-il ouvert la porte ?', trajet: 'fontaine', titre: 'Trouve cette fontaine', texte: 'Continue tout droit, 80 mètres, jusqu’à la place. Quelqu’un est en train de manger, là-haut.', bouton: 'J’y suis' },
 
     { type: 'cherche', texte: ['Tout en haut, un animal est en train de manger.', 'Qu’a-t-il dans la gueule ?'], bouton: 'J’ai vu',
       aides: ['Il a un très long museau et des écailles.', 'À Noël, des cloches rouges cachent sa tête. Regarde juste dessous.'], photo: '05-loupe.jpg', entier: 1, legende: 'La fontaine, vue de près' },
@@ -266,13 +266,13 @@ export const LIEUX = [{
       famille: 'Qui trouve le plus d’animaux sur la fontaine ? Des enfants en ont compté six. Ensuite, chacun prend la pose d’un animal, et les autres devinent lequel.',
       parents: ['Le crocodile, la tortue, la loutre et le poisson : combien de pattes ont-ils, tous ensemble ?', 'Douze. Quatre pour le crocodile, quatre pour la tortue, quatre pour la loutre, et aucune pour le poisson.'] },
 
-    { type: 'chemin', titre: 'Trouve le clocher rond', texte: ['Cherche une tour ronde, au-dessus d’une façade claire.', 'Compte les grandes arches bouchées, en bas.'], photo: '05-eglise.jpg', legende: 'La façade claire et son clocher rond', question: 'Combien d’arches ?', choix: [[chiffre(2), 'Deux'], [chiffre(3), 'Trois'], [chiffre(5), 'Cinq']], bon: 1, faux: 'Recompte. Un arbre en cache peut-être une.', gagne: 'Une église sans église', bravo: ['Passe sur le côté : derrière ce mur, il n’y a plus d’église.', 'On a construit l’église en 1830. On n’a gardé que l’avant.'] },
+    { type: 'chemin', trajet: 'eglise', titre: 'Trouve le clocher rond', texte: ['Dos à la grande rue, prends la rue à droite, 70 mètres.', 'Cherche une tour ronde, au-dessus d’une façade claire.', 'Compte les grandes arches bouchées, en bas.'], photo: '05-eglise.jpg', legende: 'La façade claire et son clocher rond', question: 'Combien d’arches ?', choix: [[chiffre(2), 'Deux'], [chiffre(3), 'Trois'], [chiffre(5), 'Cinq']], bon: 1, faux: 'Recompte. Un arbre en cache peut-être une.', gagne: 'Une église sans église', bravo: ['Passe sur le côté : derrière ce mur, il n’y a plus d’église.', 'On a construit l’église en 1830. On n’a gardé que l’avant.'] },
   ],
 }, {
   nom: 'La poudrière',
   etapes: [
     { type: 'va', image: '06-va.jpg', alt: 'Un grand bâtiment de pierre, avec une porte et une fenêtre aux volets rouges',
-      but: 'Pourquoi un garde a-t-il couru vers la porte ?', titre: 'Trouve ce bâtiment', texte: 'Quitte la place et marche vers le bout de la ville. Cherche les volets rouges.', bouton: 'J’y suis' },
+      but: 'Pourquoi un garde a-t-il couru vers la porte ?', trajet: 'poudriere', titre: 'Trouve ce bâtiment', texte: 'Reviens à la fontaine. Reprends la grande rue, puis la première à gauche. Avance 70 mètres, jusqu’aux volets rouges.', bouton: 'J’y suis' },
 
     { type: 'cherche', texte: ['Quand il pleut, l’eau coule sur le toit. Par où sort-elle ?', 'Va voir sur le côté, tout en haut du mur.'], bouton: 'J’ai trouvé',
       aides: ['Cherche quelque chose qui dépasse, juste sous le toit.', 'Il y en a plusieurs, en pierre. On appelle ça des gargouilles.'], photo: '06-gargouille.jpg', entier: 1, legende: 'Le haut du mur, vu du côté' },
@@ -317,13 +317,13 @@ export const LIEUX = [{
       famille: 'Trouvez le cadre vide sur la façade. Une plaque a disparu ! Chacun invente ce qu’il y avait d’écrit dessus.',
       parents: ['Les murs ont de toutes petites fentes. À quoi servaient-elles ?', 'À faire passer l’air, pour que la poudre reste sèche.'] },
 
-    { type: 'chemin', titre: 'Trouve le Fer à Cheval', texte: ['C’est une énorme tour ronde, au bout de la ville, au-dessus de l’eau.', 'Reste derrière les barrières.'], question: 'À quoi servait-elle ?', choix: [[dessinFer, 'Aux chevaux'], [dessinCanon, 'Aux canons'], [dessinTonneau, 'Au vin']], bon: 1, faux: 'Non. Regarde ce qu’elle surveille.', gagne: 'Pas un seul cheval', bravo: ['Elle avait trois étages de canons. Ceux du bas tiraient au ras de l’eau.', 'On l’appelle Fer à Cheval à cause de sa forme.'] },
+    { type: 'chemin', trajet: 'fer', titre: 'Trouve le Fer à Cheval', texte: ['Traverse le jardin vers la mer, 100 mètres.', 'C’est une énorme tour ronde, au-dessus de l’eau.', 'Reste derrière les barrières.'], question: 'À quoi servait-elle ?', choix: [[dessinFer, 'Aux chevaux'], [dessinCanon, 'Aux canons'], [dessinTonneau, 'Au vin']], bon: 1, faux: 'Non. Regarde ce qu’elle surveille.', gagne: 'Pas un seul cheval', bravo: ['Elle avait trois étages de canons. Ceux du bas tiraient au ras de l’eau.', 'On l’appelle Fer à Cheval à cause de sa forme.'] },
   ],
 }, {
   nom: 'La porte au Vin',
   etapes: [
     { type: 'va', image: '07-va.jpg', cadre: 80, alt: 'Une grande porte en pointe, percée dans un mur très haut',
-      but: 'Le héros est-il passé par-dessus le mur ?', titre: 'Trouve cette porte', texte: 'Elle donne sur le port. Reste devant, côté ville.', bouton: 'J’y suis' },
+      but: 'Le héros est-il passé par-dessus le mur ?', trajet: 'vin', titre: 'Trouve cette porte', texte: 'Fais demi-tour et repasse devant les volets rouges. Va jusqu’à la place et traverse-la. La porte est en face, dans le mur.', bouton: 'J’y suis' },
 
     { type: 'cherche', texte: ['Envoie quelqu’un au pied du mur, puis éloigne-toi de dix pas.', 'Ferme un œil. Mesure cette personne avec ton pouce.', 'Combien de fois tient-elle jusqu’en haut du mur ?'], bouton: 'J’ai compté',
       aides: ['Tends bien le bras. Fais monter ton pouce, une personne après l’autre.', 'Tu es seul ? Imagine-toi debout devant la porte, puis empile-toi.'], photo: '07-mur.jpg', entier: 1, legende: 'Le mur, au-dessus de la porte au Vin' },
@@ -357,7 +357,7 @@ export const LIEUX = [{
   nom: 'La cale',
   etapes: [
     { type: 'va', image: '08-va.jpg', alt: 'Un sol en pavés qui descend vers l’eau, entre deux murs',
-      but: 'Le domestique a-t-il sauvé la ville ?', titre: 'Va au bout de la ville', texte: 'Suis la rue jusqu’à l’eau. Reste en haut de la pente : ça glisse.', bouton: 'J’y suis' },
+      but: 'Le domestique a-t-il sauvé la ville ?', trajet: 'cale', titre: 'Va au bout de la ville', texte: 'Dos à la porte, prends la rue à gauche. Va jusqu’au bout, 120 mètres. Reste en haut de la pente : ça glisse.', bouton: 'J’y suis' },
 
     { type: 'cherche', texte: ['Ici, une porte fermait la ville. Elle a disparu.', 'Reste en haut. Comment descend-on jusqu’à l’eau ?'], bouton: 'J’ai trouvé',
       aides: ['Regarde sous tes pieds, puis suis le sol des yeux jusqu’à l’eau.', 'Une charrette pourrait descendre par là. Dans un escalier, non.'], photo: '08-cale.jpg', entier: 1, legende: 'Le sol, au bout de la rue' },
@@ -405,13 +405,13 @@ export const LIEUX = [{
       guetteur: ['Cette nuit-là, le chef s’est endormi, les clefs attachées au bras.', 'Mais dans quelle maison ? Viens, je vais te montrer.'],
       parents: ['Avec un bon vent, il fallait 24 heures entre Concarneau et La Rochelle. Un messager part le 17 au soir. Quand les secours peuvent-ils arriver, au plus tôt ?', 'Le 19 au soir : un jour pour aller, un jour pour revenir. C’est trois jours avant la fin. Le vent aussi a sauvé la ville.'] },
 
-    { type: 'chemin', titre: 'Trouve ce panneau', texte: ['Il est écrit « Carré des Larrons ».', 'Tout près, une petite porte perce le mur.'], photo: '08-larrons.jpg', legende: 'Le panneau du Carré des Larrons', question: 'Un larron, c’est quoi ?', choix: [[dessinPoisson, 'Un poisson'], [dessinSac, 'Un voleur'], [dessinAncre, 'Un marin']], bon: 1, faux: 'Non. C’est quelqu’un qu’on n’invite pas chez soi.', gagne: 'La porte qui porte malheur', bravo: ['Seuls les voleurs condamnés passaient par cette porte. Une barque les attendait.', 'On disait que passer dessous portait malheur. Qui ose ?'] },
+    { type: 'chemin', trajet: 'larrons', titre: 'Trouve ce panneau', texte: ['Remonte de quelques pas, puis tourne à droite, 40 mètres.', 'Il est écrit « Carré des Larrons ».', 'Tout près, une petite porte perce le mur.'], photo: '08-larrons.jpg', legende: 'Le panneau du Carré des Larrons', question: 'Un larron, c’est quoi ?', choix: [[dessinPoisson, 'Un poisson'], [dessinSac, 'Un voleur'], [dessinAncre, 'Un marin']], bon: 1, faux: 'Non. C’est quelqu’un qu’on n’invite pas chez soi.', gagne: 'La porte qui porte malheur', bravo: ['Seuls les voleurs condamnés passaient par cette porte. Une barque les attendait.', 'On disait que passer dessous portait malheur. Qui ose ?'] },
   ],
 }, {
   nom: 'La cour au puits',
   etapes: [
     { type: 'va', image: '09-va.jpg', alt: 'Un vieux puits en pierre, avec un toit rond couvert de mousse',
-      but: 'Qui pouvait prendre les clefs du chef ?', titre: 'Trouve ce puits', texte: 'Reviens vers les maisons. Il se cache dans une cour, couvert de mousse.', bouton: 'J’y suis' },
+      but: 'Qui pouvait prendre les clefs du chef ?', trajet: 'puits', titre: 'Trouve ce puits', texte: 'Reviens à la fontaine. Descends la grande rue jusqu’au bout, 240 mètres. Juste avant la sortie, entre dans la petite cour à gauche.', bouton: 'J’y suis' },
 
     { type: 'cherche', texte: ['Il est gris. Mais une partie n’a pas la même couleur.', 'Laquelle ? Fais le tour, sans grimper dessus.'], bouton: 'J’ai trouvé',
       aides: ['Regarde entre le bas et le toit.', 'Regarde les colonnes. Compare-les au reste.'], photo: '09-puits.jpg', entier: 1, legende: 'Le puits, vu de près' },
@@ -460,7 +460,7 @@ export const LIEUX = [{
   nom: 'Retour à la porte',
   etapes: [
     { type: 'va', image: '10-va.jpg', alt: 'L’arche de la porte, au bout du pont',
-      but: 'Comment s’appelle notre héros ?', titre: 'Reviens à la porte', texte: 'Sors de la ville, puis retourne-toi. Reste sur le côté.', bouton: 'J’y suis' },
+      but: 'Comment s’appelle notre héros ?', trajet: 'retour', titre: 'Reviens à la porte', texte: 'Sors de la cour, à gauche. Passe les deux portes, puis retourne-toi. Reste sur le côté.', bouton: 'J’y suis' },
 
     { type: 'cherche', texte: ['De chaque côté du blason cassé, il y a un long trou, tout étroit.', 'À ton avis, qu’est-ce qui en sortait ?'], bouton: 'J’ai une idée',
       aides: ['Il y en a deux, de la même taille, juste au-dessus de l’arche.', 'C’était long, solide, et ça bougeait de haut en bas.'], photo: '10-fentes.jpg', entier: 1, legende: 'Les deux trous, de chaque côté du blason' },

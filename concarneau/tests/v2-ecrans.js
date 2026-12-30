@@ -22,7 +22,10 @@ const W = path.join(__dirname, '../www-v2'), T = { js: 'text/javascript', css: '
         if (k && getComputedStyle(k.parentNode).position === 'sticky') for (const t of document.querySelectorAll('.corps p, .corps h1, .corps h2, .corps span, .corps b')) { const q = t.getBoundingClientRect(); if (!k.parentNode.contains(t) && !t.closest('details') && q.height && q.bottom > h + 1) r.push('caché par le bouton : ' + t.textContent.slice(0, 40)); }
         return r;
       })).map(m => ou + ' ' + m));
-      if (D) await p.screenshot({ path: path.join(D, String(i).padStart(3, '0') + '.png') }); await p.close();
+      if (D) await p.screenshot({ path: path.join(D, String(i).padStart(3, '0') + '.png') }); 
+      // La carte : chaque trajet s'affiche, sans rien casser, et on revient à la photo.
+      const v = p.locator('[data-a=plan]'); if (await v.count()) { await v.click(); if (await p.locator('.carte svg').count() !== 1) rates.push(ou + ' pas de carte'); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) rates.push(ou + ' carte trop large'); }
+      await p.close();
     }
   }));
   await b.close(); srv.close(); if (rates.length) { console.error(rates.join('\n')); process.exit(1); } console.log(`v2 : ${L.length} écrans OK`);

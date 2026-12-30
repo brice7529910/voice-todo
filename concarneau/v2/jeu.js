@@ -1,4 +1,5 @@
 import { HISTOIRE, OUVERTURE as OUVERTURE_GRANDS, LIEUX as GRANDS, CANDIDATS, SOURCES } from './lieux.js';
+import { carte } from './carte.js';
 import { PETITS, DUO, OUVERTURE_PETITS, JOUETS, tampons, trois } from './petits.js';
 import { serrure } from './serrure.js';
 import { lanterne, scene as ville } from './lanterne.js';
@@ -15,7 +16,7 @@ import { maison as facade } from './voisins.js';
 const logo = `<div class="logo"><svg viewBox="0 0 800 640" aria-hidden="true"><g fill="currentColor"><path d="M400 10q25 34 25 50a25 25 0 0 1-50 0q0-16 25-50z"/><circle cx="315" cy="177" r="25"/><circle cx="485" cy="177" r="25"/><circle cx="317" cy="487" r="23"/><circle cx="483" cy="487" r="23"/><circle cx="400" cy="598" r="23"/></g><g fill="none" stroke="currentColor" stroke-width="18"><path d="M195 169a167 167 0 0 0 0 334zM605 169a167 167 0 0 1 0 334zM400 168l148 250H252z"/><path d="M354 432h92l-46 76z" stroke-width="8"/></g></svg><span>Kertizi</span></div>`;
 const app = document.getElementById('app'), CLE = 'kertizi-concarneau-v2';
 const neuf = () => ({ ecran: 'accueil', lieu: 0, pas: 0, trouvailles: [], temps: [] });
-let E = neuf(), aide = 0, faux = '', saisie = [], trouve = 0, debut = 0, minuteur, joues = {}, maison = 0, jeu = null, vus = 0, face = {}, clous = [], coches = [], pile = 1, essais = 0;
+let E = neuf(), aide = 0, faux = '', saisie = [], trouve = 0, debut = 0, minuteur, joues = {}, maison = 0, plan = 0, jeu = null, vus = 0, face = {}, clous = [], coches = [], pile = 1, essais = 0;
 try { E = { ...neuf(), ...JSON.parse(localStorage.getItem(CLE)) }; } catch (e) { /* pas de sauvegarde */ }
 // Trois façons de jouer : petit (5-8 ans), rien (l'enquête), duo (l'enquête et une mission pour le petit dans chaque lieu).
 let LIEUX, OUVERTURE;
@@ -37,18 +38,18 @@ const vibre = m => { try { navigator.vibrate?.(m); } catch (e) { /* refusé */ }
 
 // Scènes peintes : images/scenes/<nom>.jpg.
 const SCENES = {
-  ile: 'Le soir, une petite ville sur une île, entourée de hauts murs, avec un pont et une grande porte',
-  cavaliers: 'Des cavaliers aux plumes rouges galopent sur le pont, vers la porte de la ville',
-  rue: 'Une rue vide, la nuit. Une porte clouée, et l’ombre d’un garde',
-  foule: 'La nuit, une longue ligne de torches de l’autre côté de l’eau',
-  delivre: 'La grande porte est ouverte. Une foule entre avec des torches, face à une ombre',
-  lettres: 'Des lettres tombées aux pieds d’un cheval. Une main se tend pour les ramasser',
+  ile: 'La ville au soir : de longs murs de pierre et une grosse tour, entourés d’eau',
+  cavaliers: 'Sous la neige, trois cavaliers aux plumes rouges galopent sur le pont, vers la porte',
+  rue: 'La grande rue vide, la nuit. Les portes sont clouées, un garde veille dans l’ombre',
+  foule: 'La nuit, des centaines de torches sur le quai, de l’autre côté de l’eau',
+  delivre: 'La porte est ouverte. Une foule avance sur le pont avec des torches, vers une ombre',
+  lettres: 'Trois lettres tombées aux pieds d’un cheval, devant la porte. Une main les ramasse',
   clefs: 'Une main gantée serre un trousseau de clefs',
-  garde: 'Sur le rempart, la nuit, un garde dort debout, appuyé sur sa pique',
-  echelle: 'Un homme en haut d’une échelle trop courte tend le bras vers le haut du mur',
+  garde: 'En haut du rempart, la nuit, un garde dort debout, appuyé sur sa pique',
+  echelle: 'La nuit, trois hommes au pied du mur, avec une échelle trop courte',
   large: 'La nuit, un bateau à voiles lutte contre le vent, loin de la ville',
   chambre: 'Le chef dort sur un lit, les clefs attachées au bras. La porte est entrouverte',
-  saut: 'Un soldat saute l’escalier du mur, derrière une ombre qui court vers la porte',
+  saut: 'Un soldat saute des marches, derrière une ombre qui court vers la porte',
 };
 const peint = n => `<div class="scene"><img src="images/scenes/${n}.jpg" alt="${SCENES[n]}"></div>`;
 const DESSINS = {
@@ -72,7 +73,7 @@ const duree = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 6
 // Où regarder dans la photo quand elle est rognée : e.cadre, en pourcentage de la hauteur.
 const cadre = e => e.cadre == null ? '' : ` data-c style="--c:${e.cadre}%"`;
 const VUES = {
-  va: e => `<div class="photo"><img src="images/${e.image}" alt="${e.alt}"${cadre(e)}></div>${e.but ? `<p class="but"><b>Ce qu’on cherche ici</b>${e.but}</p>` : ''}<h1>${e.titre}</h1><p class="txt">${e.texte}</p><div class="bas">${k(e.bouton, 'suite')}</div>`,
+  va: e => `<div class="photo${plan ? ' plan' : ''}">${plan ? carte(e.trajet) : `<img src="images/${e.image}" alt="${e.alt}"${cadre(e)}>`}<button class="voir" data-a="plan">${plan ? 'Voir la photo' : 'Voir le chemin'}</button></div>${e.but ? `<p class="but"><b>Ce qu’on cherche ici</b>${e.but}</p>` : ''}<h1>${e.titre}</h1><p class="txt">${e.texte}</p><div class="bas">${k(e.bouton, 'suite')}</div>`,
   cherche: e => `<h2>Range ton téléphone.</h2><div class="txt">${p(e.texte)}</div>${aides(e)}${chez(e)}<div class="bas">${boutonAide(e)}${k(e.bouton, 'suite')}</div>`,
   // Niveau des petits
   cache: e => `<h1>${e.titre}</h1><p class="txt">${e.texte}</p>${maison ? `<div class="photo"><img src="images/${e.image}" alt="${e.alt}"></div>` : '<button class="s" data-a="maison">Un indice en photo</button>'}<div class="bas">${k(e.bouton, 'suite')}</div>`,
@@ -105,7 +106,7 @@ const VUES = {
   carnet: e => `<h1>${e.titre}</h1>${e.ombres ? `<div class="ombres">${Object.entries(CANDIDATS).map(([c, n]) => `<button data-a="ombre" ${e.ecartes?.includes(c) ? 'class="ecarte"' : ''} aria-pressed="${!!e.garde}" aria-label="${e.garde ? n : 'Une ombre'}"><img src="images/portraits/${c}.jpg" alt=""><span>${n}</span></button>`).join('')}</div>` : ''}${e.faits.length ? `<div class="faits">${e.faits.map(([d, t]) => `<div><b>${d}</b>${t}</div>`).join('')}</div>` : ''}${guetteur(e.guetteur)}${e.note ? `<p class="petit">${e.note}</p>` : ''}<div class="bas">${k(e.bouton, 'suite')}</div><details><summary>Carnet et défis</summary><div>${e.famille ? `<h3>Défi en famille</h3><p>${e.famille}</p>` : ''}<h3>Défi pour les parents</h3><p>${e.parents[0]}</p><details><summary>Réponse</summary><p>${e.parents[1]}</p></details><h3>L’histoire depuis le début</h3>${p(HISTOIRE.map(h => h.join(' ')))}<ul>${LIEUX.slice(0, E.lieu + 1).flatMap(l => l.etapes.find(x => x.type === 'carnet')?.faits || []).map(([d, t]) => `<li><b>${d}.</b> ${t}</li>`).join('')}</ul></div></details>`,
   // Entre deux lieux : une trouvaille à repérer ou un défi à faire en marchant. On peut toujours passer.
   chemin: e => trouve ? `<h1>${e.gagne}</h1><div class="txt">${p(e.bravo)}</div><p class="petit">Trouvailles : ${E.trouvailles.length} sur ${TROUVAILLES}</p><div class="bas">${k('On avance', 'suite')}</div>`
-    : `<h1>${e.titre}</h1><div class="txt">${p(e.texte)}</div>${e.photo ? chez(e) : ''}${e.choix ? `<h2>${e.question}</h2><div class="choix">${e.choix.map(([d, t], i) => `<button data-a="repere:${i}">${d}<span>${t}</span></button>`).join('')}</div>${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}<div class="bas"><button class="s" data-a="suite">On passe, on avance</button></div>` : `<div class="bas">${k(e.bouton, 'suite')}<button class="s" data-a="suite">On passe</button></div>`}`,
+    : `<h1>${e.titre}</h1><div class="txt">${p(e.texte)}</div>${e.trajet ? plan ? `<div class="photo plan">${carte(e.trajet)}</div>` : '<button class="lien" data-a="plan">Voir le chemin sur la carte</button>' : ''}${e.photo ? chez(e) : ''}${e.choix ? `<h2>${e.question}</h2><div class="choix">${e.choix.map(([d, t], i) => `<button data-a="repere:${i}">${d}<span>${t}</span></button>`).join('')}</div>${faux ? `<p class="faux secoue" role="status">${faux}</p>` : ''}<div class="bas"><button class="s" data-a="suite">On passe, on avance</button></div>` : `<div class="bas">${k(e.bouton, 'suite')}<button class="s" data-a="suite">On passe</button></div>`}`,
   passage: e => `<h1>${e.titre}</h1>${guetteur(e.guetteur)}${e.note ? `<p class="petit">${e.note}</p>` : ''}${k(e.bouton, 'suite')}`,
   tri: e => {
     const l = e.lignes[vus], fait = e.lignes.slice(0, vus + 1);
@@ -171,7 +172,7 @@ setInterval(() => {
   if (oui && !b) c.insertAdjacentHTML('beforeend', '<button class="lien" data-a="saute">Bloqué ? Passer ce jeu</button>'); else if (!oui) b?.remove();
 }, 1000);
 function aller(x) {
-  Object.assign(E, x); aide = 0; faux = ''; saisie = []; trouve = 0; vus = 0; face = {}; clous = []; coches = []; pile = 1; essais = 0; maison = 0; debut = Date.now(); if (E.ecran === 'jeu') { E.temps[E.lieu] ??= debut; if (LIEUX[E.lieu].etapes[E.pas].type === 'fin') E.temps[LIEUX.length] ??= debut; } garde();
+  Object.assign(E, x); aide = 0; faux = ''; saisie = []; trouve = 0; vus = 0; face = {}; clous = []; coches = []; pile = 1; essais = 0; maison = 0; plan = 0; debut = Date.now(); if (E.ecran === 'jeu') { E.temps[E.lieu] ??= debut; if (LIEUX[E.lieu].etapes[E.pas].type === 'fin') E.temps[LIEUX.length] ??= debut; } garde();
   const e = E.ecran === 'film' ? OUVERTURE[E.pas] : E.ecran === 'jeu' ? LIEUX[E.lieu].etapes[E.pas] : 0;
   son(e?.son, e?.son === 'vent' ? .35 : .8); dessine(1);
 }
@@ -181,7 +182,7 @@ const FAIT = {
   suite: () => E.ecran === 'jeu' && !LIEUX[E.lieu].etapes[E.pas + 1] ? aller({ lieu: E.lieu + 1, pas: 0 }) : aller({ pas: E.pas + 1 }),
   retour: () => E.pas ? aller({ pas: E.pas - 1 }) : E.lieu ? aller({ lieu: E.lieu - 1, pas: LIEUX[E.lieu - 1].etapes.length - 1 }) : aller({ ecran: 'film', pas: OUVERTURE.length - 1 }),
   reprends: () => { pause = 0; aller({}); }, efface0: () => { if (!sur) { sur = 1; return dessine(); } pause = sur = 0; aller(neuf()); },
-  recommence: () => { maison = 0; aller(neuf()); }, maison: () => { maison = 1; dessine(); },
+  recommence: () => { maison = 0; aller(neuf()); }, maison: () => { maison = 1; dessine(); }, plan: () => { plan = +!plan; dessine(); },
   // Dans le jeu de la lanterne, l'aide s'ajoute sans remettre la partie à zéro.
   aide: e => { if (reste(aide)) return; aide++; if (!['lanterne', 'cloches', 'garde', 'lettres', 'bateau', 'noeuds', 'loupe', 'serrure'].includes(e.type)) return dessine(); dire(e.aides[aide - 1]); if (aide === e.aides.length) jeu.eclaire(); const b = app.querySelector('[data-a=aide]'); b.outerHTML = boutonAide(e) || `<button class="s" data-a="eclaire">${e.encore || 'Éclaire-la encore'}</button>`; },
   eclaire: () => jeu.eclaire(),

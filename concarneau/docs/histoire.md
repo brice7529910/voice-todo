@@ -103,3 +103,8 @@ Demande de Fabrice : tenir entre 1 h 30 et 2 h. Une étape « en chemin » sépa
 
 ## Niveaux (29/12/2026)
 `v2/petits.js` : « Petit guetteur » (5-8 ans, 5 lieux, 3 personnages) et « Un grand et un petit » (l'enquête complète, plus une mission par lieu). Même histoire, mêmes alibis que l'enquête : le garde courait derrière l'ombre, la servante portait du pain. Toute modification d'un alibi dans `lieux.js` est à reporter dans `petits.js`. Durée de 45 minutes : estimée, jamais mesurée.
+
+## Itinéraire (30/12/2026)
+Trajets et distances calculés sur la carte OpenStreetMap (`v2/carte.js`), jamais encore marchés avec le jeu. Tour complet : environ 1,7 km.
+- Le puits est au 4 rue Vauban, dans la cour derrière la maison du Gouverneur (Google Maps, guide de la Ville-Close), donc à côté du lieu 3. On y revient à la fin.
+- Les trois boulets sont dans la tour au Vin, côté tour Neuve (guide) : sans doute visibles seulement du quai, dehors.

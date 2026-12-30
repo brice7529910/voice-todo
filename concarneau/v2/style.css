@@ -108,3 +108,8 @@ details{background:var(--pierre);border-radius:6px;padding:0 16px}summary{min-he
 /* Logo Kertizi : en haut de l'accueil, et comme un sceau au bas du diplôme. */
 .logo{position:absolute;z-index:1;top:20px;left:0;right:0;display:grid;justify-items:center;gap:4px;color:#f4eee0;font-weight:700;font-size:17px;letter-spacing:.04em;pointer-events:none}.logo svg{width:92px;filter:drop-shadow(0 1px 8px #000a)}.diplome .logo{position:static;color:#1f4358;margin-top:6px}.diplome .logo svg{width:64px;filter:none}
 .logo path[stroke-width="8"]{stroke-width:14}.logo g[stroke-width]{stroke-width:26}.logo~.film .bas{margin-top:0}
+
+/* La carte : même place que la photo, et un bouton posé dessus pour passer de l'une à l'autre. */
+.voir{position:absolute;right:12px;bottom:12px;min-height:44px;padding:8px 16px;border-radius:99px;background:#0b1116e6;border:2px solid var(--jaune);color:var(--clair);font-weight:700;font-size:16px}
+.photo.plan{background:#dfd6c0}.carte{margin:0;display:grid}.carte svg{display:block;width:100%;height:auto}.photo.plan .voir{inset:12px auto auto 12px}
+.carte figcaption{background:#0b1116;color:var(--clair);padding:8px 20px 0;font-size:16px;line-height:1.35}.carte small{display:block;color:var(--gris);font-size:13px}
