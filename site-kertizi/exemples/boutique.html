@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Bric et Brume, boutique</title>
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Young;src:url(polices/young-serif.woff2);font-display:swap}
+@font-face{font-family:Instrument;src:url(polices/instrument-sans.woff2);font-weight:400 700;font-display:swap}
+:root{--b:#651030;--p:#f8c8d4;--v:#cfe3c4}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;color-scheme:light;background:#fff;color:#33101c;font:17px/1.55 Instrument,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0;list-style:none}h1,h2,h3{font-family:Young,Georgia,serif;font-weight:400;line-height:1.06;text-wrap:balance;color:var(--b)}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--b);outline-offset:3px}.w{max-width:1240px;margin:auto}
+.demo{background:var(--b);color:#ffe3ea;text-align:center;font-size:14px;padding:7px 16px}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:28px;padding:12px 5vw;background:var(--p)}nav b{font:400 25px Young,serif;color:var(--b);margin-right:auto}nav a{color:inherit;text-decoration:none;padding:10px 0}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:0;border-radius:6px;background:var(--b);color:#fff;font-weight:600;text-decoration:none}.bt:hover{background:#8a1a44}
+.hero{position:relative;display:flex;align-items:center;min-height:min(86vh,800px);background:#eec3c8;overflow:hidden;isolation:isolate}.hero picture{position:absolute;inset:0;z-index:-1}.hero img{width:100%;height:100%;object-fit:cover;object-position:80% 60%;animation:approche 9s ease-out both}@keyframes approche{from{transform:scale(1.07)}}.hero .t{width:44%;padding:40px 0 60px 5vw}
+h1{font-size:clamp(42px,5.6vw,78px)}.hero p{margin:20px 0 26px;max-width:34ch;font-size:19px}
+#ouv{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-weight:600;font-size:16px}#ouv::before{content:"";width:11px;height:11px;border-radius:50%;background:#b2452b}#ouv.oui::before{background:#2c7a3f}
+.ray{padding:60px 5vw 80px}h2{font-size:clamp(32px,4vw,52px)}
+#f{display:flex;gap:26px;overflow-x:auto;margin:22px 0 30px;border-bottom:1px solid #e5c6cf;scrollbar-width:none}#f button{flex:none;min-height:48px;padding:0;border:0;border-bottom:3px solid transparent;background:none;font-weight:600}#f [aria-pressed=true]{border-color:var(--b);color:var(--b)}
+#p{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 22px}#p article{display:flex;flex-direction:column}.vu{overflow:hidden;border-radius:6px;background:#f2bfc0}.vu img{display:block;width:100%;height:auto;aspect-ratio:1;transition:transform .6s cubic-bezier(.2,.8,.2,1)}#p article:hover .vu img{transform:scale(1.07)}#p h3{font-size:21px;margin-top:14px}#p p{font-size:16px;line-height:1.4;margin:6px 0 10px}
+.px{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-bottom:12px}.px b{font-size:19px}.px span{font-size:14px}.px .peu{color:#a0301a;font-weight:600}
+#p .bt{background:#fff;color:var(--b);border:1.5px solid var(--b)}#p .bt:hover:not(:disabled){background:var(--b);color:#fff}#p .bt:disabled{opacity:.5;cursor:default}
+.pan{background:var(--v);padding:60px 5vw 70px}.pan .w{display:grid;grid-template-columns:5fr 6fr;gap:34px 6vw}.pan .w>div>p{margin-top:16px;max-width:38ch}
+#c{background:#fff;border-radius:8px;padding:26px}.li{display:grid;grid-template-columns:1fr auto 44px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #e9dfe2}.li button{width:44px;height:44px;border:0;background:none;font-size:22px}
+fieldset{border:0;margin:20px 0;padding:0;display:grid;gap:4px}fieldset label,.cad{display:flex;gap:12px;align-items:center;min-height:44px}input{width:20px;height:20px;accent-color:var(--b)}.tot{display:flex;justify-content:space-between;font:400 26px Young,serif;color:var(--b);padding:14px 0 20px;border-top:1px solid #e9dfe2;margin-top:8px}#c .bt{width:100%}
+footer{background:var(--b);color:#ffe3ea;padding:30px 5vw 60px}footer .w{display:flex;flex-wrap:wrap;gap:8px 40px}
+@media(max-width:900px){#p{grid-template-columns:1fr 1fr;gap:30px 16px}.pan .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){nav a:not(.sac){display:none}#p h3{font-size:18px}.hero p{font-size:17px;margin:14px 0 20px}#p .bt{padding:10px 8px}}
+@media(max-width:700px){.hero{display:block;min-height:0}.hero picture{position:relative;display:block;height:340px;overflow:hidden}.hero .t{width:auto;padding:28px 5vw 36px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<p class="demo">Site de démonstration. Cette boutique est inventée, rien n’est vendu ici.</p>
+<nav><b>Bric et Brume</b><a href="#rayon">Le rayon</a><a href="#infos">Venir</a><a class="sac" href="#panier" id="sac">Panier (0)</a></nav>
+<header class="hero"><picture><source media="(max-width:700px)" srcset="img/boutique-m.webp"><img src="img/boutique.webp" alt="La boutique : des étagères en chêne sur un mur rose, des bols, un petit phare et des marinières" width="1920" height="1080"></picture><div class="t"><h1>De belles choses pour les jours de pluie</h1><p>Une petite boutique du port. Réservez en ligne, passez la prendre, ou recevez-la chez vous.</p><a class="bt" href="#rayon">Voir le rayon</a><br><span id="ouv"></span></div></header>
+<main><section class="ray w" id="rayon"><h2>Le rayon du moment</h2><div id="f" role="group" aria-label="Filtrer"></div><div id="p"></div></section>
+<section class="pan" id="panier"><div class="w"><div><h2>Votre panier</h2><p>Le retrait en boutique est gratuit, prêt dans la journée. L’envoi est offert dès 60 €.</p></div><div id="c" aria-live="polite"></div></div></section></main>
+<footer id="infos"><div class="w"><span>Du mardi au samedi, 10 h à 12 h 30 et 14 h 30 à 19 h</span><span>Quai des Brumes, à côté de la criée</span><span>Échange possible pendant 30 jours</span></div></footer>
+<script>{
+const $=i=>document.getElementById(i),eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const P=[['bol','Bol à oreilles','Peint à la main. Un prénom en option.',24,'m',6,'#f8c8d4'],['mariniere','Marinière épaisse','Coton lourd, du 36 au 48.',59,'t',9,'#f3cf7a'],['bougie','Bougie lande','Genêt et sel, 40 heures.',28,'m',2,'#cfe3c4'],['phare','Petit phare','Bois peint, 18 cm.',35,'m',4,'#b9d3ee'],['bonnet','Bonnet moutarde','Laine, chaud même mouillé.',32,'t',1,'#dcc3ea'],['carnet','Carnet de quart','Papier qui supporte la pluie.',14,'o',12,'#f6b98e'],['savon','Savon aux algues','Fabriqué à froid, 100 g.',7.5,'o',15,'#f8dfe5'],['affiche','Affiche voile rouge','30 par 40 cm, avec son cadre.',22,'o',0,'#cfe3c4']];
+const F=[['','Tout'],['m','Maison'],['t','À porter'],['o','À offrir']];let f='';const pan=new Map();let mode='r',cad=false;
+const reste=i=>P[i][5]-(pan.get(i)||0);
+const rayon=()=>{$('f').innerHTML=F.map(x=>`<button type="button" data-f="${x[0]}" aria-pressed="${x[0]===f}">${x[1]}</button>`).join('');$('p').innerHTML=P.map((x,i)=>{if(f&&x[4]!==f)return'';const r=reste(i);return`<article><div class="vu"><img src="img/${x[0]}.webp" alt="" width="560" height="560" loading="lazy"></div><h3>${x[1]}</h3><p>${x[2]}</p><div class="px"><b>${eur(x[3])}</b><span class="${r<3?'peu':''}">${r<1?(x[5]?'Le dernier est pour vous':'De retour en mars'):r<3?'Plus que '+r:'En stock'}</span></div><button class="bt" data-i="${i}" ${r<1?'disabled':''} aria-label="Ajouter ${x[1]} au panier">${r<1?'Indisponible':'Ajouter'}</button></article>`}).join('')};
+const panier=()=>{const l=[...pan],n=l.reduce((a,x)=>a+x[1],0),s=l.reduce((a,x)=>a+x[1]*P[x[0]][3],0),port=mode==='e'&&s<60?5.9:0;$('sac').textContent=`Panier (${n})`;
+$('c').innerHTML=n?l.map(([i,q])=>`<div class="li"><span>${P[i][1]}${q>1?', × '+q:''}</span><b>${eur(P[i][3]*q)}</b><button type="button" data-r="${i}" aria-label="Retirer ${P[i][1]}">×</button></div>`).join('')+`<fieldset><label><input type="radio" name="m" id="mr" value="r"${mode==='r'?' checked':''}>Je passe le prendre, gratuit</label><label><input type="radio" name="m" id="me" value="e"${mode==='e'?' checked':''}>Envoi chez moi, ${s<60?eur(5.9):'offert'}</label><label><input type="checkbox" id="cad"${cad?' checked':''}>Paquet cadeau, offert</label></fieldset><div class="tot"><span>Total</span><span>${eur(s+port)}</span></div><button class="bt" id="ok">${mode==='r'?'Réserver':'Commander'}</button>`:'<h3 style="font-size:24px">Il est encore vide</h3><p>Ajoutez un objet du rayon, il arrivera ici.</p>'};
+$('f').onclick=e=>{const b=e.target.closest('button');if(b){f=b.dataset.f;rayon();$('f').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+$('p').onclick=e=>{const i=e.target.dataset.i;if(i){pan.set(+i,(pan.get(+i)||0)+1);rayon();panier()}};
+$('c').onchange=e=>{if(e.target.id==='cad')cad=e.target.checked;else mode=e.target.value;const id=e.target.id;panier();$(id).focus()};
+$('c').onclick=e=>{const r=e.target.dataset.r;if(r){const q=pan.get(+r)-1;q?pan.set(+r,q):pan.delete(+r);rayon();panier()}else if(e.target.id==='ok'){const t=mode==='r'?'C’est mis de côté':'Le colis est prêt';pan.clear();rayon();panier();$('c').innerHTML=`<h3 style="font-size:28px">${t}</h3><p>Dans la vraie boutique, vous recevriez un message et le stock baisserait tout seul. Ici, c’est une démonstration : rien n’est parti.</p>`}};
+// Ouvert ou fermé, à l'heure du visiteur
+const d=new Date(),h=d.getHours()+d.getMinutes()/60,j=d.getDay(),jour=j>=2,o=jour&&(h>=10&&h<12.5||h>=14.5&&h<19);$('ouv').className=o?'oui':'';$('ouv').textContent=o?`Ouvert, jusqu’à ${h<13?'12 h 30':'19 h'}`:jour&&h<10?'Fermé, ouvre à 10 h':jour&&h<14.5?'Fermé, ouvre à 14 h 30':'Fermé, ouvre '+(j===6||j<2?'mardi':'demain')+' à 10 h';
+rayon();panier();
+}</script></body></html>
