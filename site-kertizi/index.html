@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Kertizi, solutions sur mesure</title>
-<meta name="claude:search" content="Site vitrine de Kertizi, solutions sur mesure en Bretagne. Une corde bleue emmêlée se range en spirale au défilement. Le visiteur filtre les services par profil (commerce, artisan, tourisme, association, particulier), en choisit plusieurs et prépare son message. Fond blanc, bleu outremer, très épuré. Landing page de création de sites, applications et automatisations.">
+<meta name="claude:search" content="Site vitrine de Kertizi, solutions sur mesure en Bretagne. Une corde bleue en 3D, emmêlée, se range en spirale au défilement, réagit au curseur et dessine chaque étape de la méthode. Le visiteur filtre les services par profil (commerce, artisan, tourisme, association, particulier), en choisit plusieurs et prépare son message. Fond blanc, bleu outremer, très épuré. Landing page de création de sites, applications et automatisations.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Sites internet, applications, automatisations et coups de main numériques, pour les professionnels et les particuliers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,17 +31,17 @@ nav a:not(.nom):hover{color:var(--bleu)}
 nav .nom{margin-right:auto;font-size:25px}
 
 /* Accueil */
-.entree{height:190vh;margin-top:-68px}
+.entree{height:230vh;margin-top:-68px}
 .cadre{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:68px var(--g) 0;max-width:1600px;margin:auto}
 .mot{position:relative;z-index:1}
 .mot p{max-width:430px;margin:26px 0 34px;font-size:19px;line-height:1.5;color:var(--gris)}
 .mot h1 span+span{color:color-mix(in srgb,var(--bleu) calc(var(--p,0)*100%),var(--encre))}
-.corde{position:relative;justify-self:center;width:min(54vw,94vh,900px);aspect-ratio:1;margin-left:-4vw}
-.corde img{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.scene{position:relative}.scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.scene .secours{display:none}.plat .scene .secours{display:block;width:100%;height:100%;object-fit:contain}
+#s-haut{justify-self:center;width:min(60vw,1080px);height:100%;margin:0 -6vw 0 -5vw}
 @keyframes lever{from{transform:translateY(26px);opacity:.01}}
 .mot>*{animation:lever 1s var(--e) backwards}.mot p{animation-delay:.1s}.mot .btn{animation-delay:.2s}
-@keyframes poser{from{transform:scale(1.07) rotate(7deg);opacity:.01}}
-.corde{animation:poser 1.4s var(--e) backwards}
+#s-haut{animation:poser 1.2s ease-out backwards}@keyframes poser{from{opacity:.01}}
 
 /* Services */
 #services{padding-top:clamp(50px,6vw,90px)}
@@ -70,9 +70,12 @@ nav .nom{margin-right:auto;font-size:25px}
 
 /* Méthode */
 #methode{background:#f4f6fa}
-.pas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 3vw;margin-top:clamp(44px,5vw,76px);position:relative}
-.pas::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--bleu) calc(var(--q,1)*100%),#cfd5e3 0)}
-.pas li{padding-top:28px}.pas p{margin-top:10px;color:var(--gris)}
+.suite{display:grid;grid-template-columns:5fr 6fr;gap:0 6vw}
+.suite li{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .5s}
+.suite li.on{opacity:1}
+.suite h3{font-size:clamp(34px,4.2vw,62px);letter-spacing:-.035em;line-height:1.04}
+.suite p{margin-top:18px;max-width:36ch;font-size:20px;line-height:1.5;color:var(--gris)}
+#s-pas{position:sticky;top:12vh;height:76vh}
 
 /* Jeu */
 .jeu .w{display:grid;grid-template-columns:1fr 1fr;gap:50px 7vw;align-items:center}
@@ -80,11 +83,11 @@ nav .nom{margin-right:auto;font-size:25px}
 .jeu p{margin:22px 0 0;max-width:48ch;color:var(--gris)}.jeu .btn{margin-top:34px}
 
 /* Contact */
-.ct{background:var(--bleu);color:#fff}
+.ct{background:var(--bleu);color:#fff;padding-top:clamp(64px,7vw,100px)}#adr{color:#dfe5ff}
 .ct :focus-visible{outline-color:#fff}
 .ct .w{display:grid;grid-template-columns:5fr 6fr;gap:50px 8vw}
 .ct .w>div>p{margin-top:24px;max-width:38ch;color:#dfe5ff}
-form{display:grid;grid-template-columns:1fr 1fr;gap:32px 36px}.l{grid-column:1/-1}
+form{display:grid;align-content:start;grid-template-columns:1fr 1fr;gap:32px 36px}.l{grid-column:1/-1}
 label{display:block;font-weight:500}
 input,textarea{display:block;width:100%;padding:11px 0;border:0;border-bottom:1px solid #ffffff90;border-radius:0;background:none;color:#fff;font:19px/1.5 Onest,system-ui,sans-serif}
 input:focus,textarea:focus{outline:0;border-bottom-color:#fff;box-shadow:0 1px #fff}
@@ -94,54 +97,56 @@ textarea{min-height:112px;resize:vertical}
 #liste button{min-height:44px;padding:8px 16px;border:1px solid #ffffff90;border-radius:99px;background:none;color:#fff;font:500 15px/1.2 Onest,system-ui,sans-serif;cursor:pointer}
 #liste button::after{content:"×";margin-left:10px}
 .ct .btn{background:#fff;color:var(--bleu)}.ct .btn:hover{background:#dfe5ff}
+#s-fin{height:min(36vw,480px);margin:10px -40px -60px -60px}
 #etat{min-height:1.6em;margin-top:16px}
 footer{display:flex;flex-wrap:wrap;gap:10px 36px;align-items:baseline;padding:34px var(--g) 90px;color:var(--gris);font-size:15px}
 footer .nom{margin-right:auto;color:var(--encre)}
 
 @media(max-width:860px){
  .gr,.jeu .w,.ct .w{grid-template-columns:minmax(0,1fr)}
- .pas{grid-template-columns:1fr 1fr}
+ #s-fin{height:330px;margin:6px 0 -20px}
 }
 @media(max-width:700px){
  nav a.x{display:none}.choix{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--g)*-1);padding:4px var(--g)}.choix button{flex:none}.gr ul,form{grid-template-columns:minmax(0,1fr)}
  .cadre{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;padding-top:92px;gap:0}
  .mot p{margin:16px 0 22px;font-size:17px}
- .corde{width:min(106vw,60vh);margin:-3vh 0 0;align-self:center;justify-self:center}
+ #s-haut{width:100vw;height:100%;margin:0 calc(var(--g)*-1)}
+ .suite{grid-template-columns:minmax(0,1fr)}#s-pas{grid-row:1;top:68px;height:44vh;z-index:1;background:#f4f6fa}.suite li{min-height:52vh;justify-content:flex-start;padding-top:26px}
 }
-@media(max-width:460px){.pas{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.entree{height:auto}.cadre{position:relative}*,::view-transition-group(*){animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.entree{height:auto}.suite li{opacity:1;min-height:40vh}.cadre{position:relative}*,::view-transition-group(*){animation:none!important;transition:none!important}}
 </style></head><body id="haut">
 
 <nav aria-label="Navigation principale"><a class="nom" href="#haut">Kertizi</a><a class="x" href="#services">Services</a><a class="x" href="#methode">Méthode</a><a class="x" href="#jeu">Le jeu</a><a href="#contact">Contact</a></nav>
 <header class="entree" id="entree"><div class="cadre" id="cadre">
 <div class="mot"><h1><span>Vous avez le problème.</span><span>Je construis la solution.</span></h1><p>Sites, applications, automatisations et coups de main numériques, pour les pros et les particuliers.</p><a class="btn" href="#services">Voir ce que je peux faire</a></div>
-<div class="corde" role="img" aria-label="Une corde bleue pleine de nœuds, qui se range en spirale quand on fait défiler la page"><img id="love" src="img/love.webp" alt=""><img id="noeud" src="img/noeud.webp" alt=""></div>
+<div class="scene" id="s-haut" role="img" aria-label="Une corde bleue pleine de nœuds, qui se range en spirale quand on fait défiler la page"><img class="secours" src="img/noeud.webp" alt=""></div>
 </div></header>
 
 <main>
 <section id="services"><div class="w"><h2>De quoi avez‑vous besoin ?</h2>
 <div class="choix" id="choix" role="group" aria-label="Vous êtes"></div><p id="dit" aria-live="polite"></p><div id="grille"></div></div></section>
 
-<section id="methode"><div class="w"><h2>Simple du début à la fin</h2><ol class="pas" id="pas">
+<section id="methode"><div class="w"><h2>Simple du début à la fin</h2><div class="suite"><ol id="pas">
 <li><h3>Vous racontez</h3><p>Ce qui vous prend du temps, qui est concerné, ce que vous avez déjà essayé.</p></li>
 <li><h3>Je cadre</h3><p>Une solution, son prix, ses limites, par écrit. Si un outil existant suffit, je vous le dis.</p></li>
 <li><h3>Je construis</h3><p>Une première version vite, avec l’aide de l’IA. Vous l’essayez en vrai, on corrige.</p></li>
-<li><h3>Vous l’utilisez</h3><p>Je vous montre comment ça marche et vous gardez un mode d’emploi court.</p></li></ol></div></section>
+<li><h3>Vous l’utilisez</h3><p>Je vous montre comment ça marche et vous gardez un mode d’emploi court.</p></li></ol><div class="scene" id="s-pas" aria-hidden="true"></div></div></div></section>
 
 <section class="jeu" id="jeu"><div class="w"><img src="img/lanterne.jpg" loading="lazy" alt="Une lanterne allumée devant une lourde porte entrouverte, la nuit"><div><h2>À essayer : un jeu de piste à Concarneau</h2>
 <p>Le problème : faire découvrir la Ville-Close à des enfants de 10 à 12 ans, sans animateur et sans ennui.</p>
 <p>La solution : « Qui a rouvert la porte ? », sur téléphone. Dix lieux, des détails à trouver dans la pierre et six personnages à interroger, autour d’un fait réel de 1576.</p>
 <a class="btn" href="https://claude.ai/artifact/TbY1p78sLjk56qq5cWFTFn" target="_blank" rel="noopener">Essayer le jeu</a></div></div></section>
 
-<section class="ct" id="contact"><div class="w"><div><h2>Racontez-moi ce qui coince</h2><p>Trois lignes suffisent, comme vous le diriez à un collègue.</p><p id="adr"></p></div>
+<section class="ct" id="contact"><div class="w"><div><h2>Racontez-moi ce qui coince</h2><p>Trois lignes suffisent. Plus vous écrivez, plus le nœud se défait.</p><div class="scene" id="s-fin" aria-hidden="true"></div></div>
 <form id="f"><div class="l" id="liste" aria-label="Services choisis"></div>
 <label for="nom">Votre nom<input id="nom" autocomplete="name" required></label><label for="act">Votre activité<input id="act" placeholder="Camping, particulier…"></label>
 <label class="l" for="msg">Le problème<textarea id="msg" required placeholder="Chaque lundi, je recopie…"></textarea></label>
-<div class="l"><button class="btn" id="go">Copier mon message</button><p id="etat" role="status"></p></div></form></div></section>
+<div class="l"><button class="btn" id="go">Copier mon message</button><p id="etat" role="status"></p><p id="adr"></p></div></form></div></section>
 </main>
 <footer><a class="nom" href="#haut">Kertizi</a><span>Solutions sur mesure, en Bretagne</span><span>Images créées par IA</span><span>Mentions légales : à compléter avant la mise en ligne</span></footer>
 <a class="btn" id="panier" href="#contact" data-n="0"></a>
 
+<script src="js/three.min.js"></script><script src="js/corde.js"></script>
 <script>{
 // Adresse de contact publique : à renseigner ici, le formulaire ouvrira alors la messagerie du visiteur.
 const EMAIL='';
@@ -204,23 +209,26 @@ if(document.startViewTransition&&!calme.matches)document.startViewTransition(()=
 const panier=()=>{document.querySelectorAll('.sv').forEach(b=>b.setAttribute('aria-pressed',pris.has(b.dataset.n)));
 $('panier').dataset.n=pris.size;if(pris.size)$('panier').textContent=pris.size>1?`Demander ces ${pris.size} services`:'Demander ce service';
 $('liste').innerHTML=[...pris].map(x=>`<button type="button" data-n="${x}" aria-label="Retirer ${x}">${x}</button>`).join('');
-$('msg').required=!pris.size};
+$('msg').required=!pris.size;demande()};
 const bascule=e=>{const b=e.target.closest('[data-n]');if(!b)return;const x=b.dataset.n;pris.has(x)?pris.delete(x):pris.add(x);panier()};
 $('grille').onclick=bascule;$('liste').onclick=bascule;
 const vue=new IntersectionObserver(es=>$('panier').classList.toggle('loin',es[0].isIntersecting),{rootMargin:'0px 0px -80px'});vue.observe($('contact'));
 
-// La corde : les nœuds s'effacent pendant que la spirale s'enroule.
+// La corde 3D : nœud puis spirale à l'accueil, un dessin par étape, un nœud qui se défait avec le message.
+let corde=null;try{corde=Corde(document.createElement('canvas'))}catch{document.body.classList.add('plat')}
+const ETAPES=['bulle','cadre','maison','coche'],lis=[...$('pas').children],dans=i=>{const r=$(i).getBoundingClientRect();return Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))};
 let attente=0;
-const avance=()=>{attente=0;const H=innerHeight,e=$('entree');
-const p=calme.matches?0:borne(scrollY/(e.offsetHeight-$('cadre').offsetHeight)/.82),b=borne((p-.04)/.96),d=b*b*(3-2*b);
-$('cadre').style.setProperty('--p',d);
-const m=b<=0?'linear-gradient(#0000,#0000)':b>=1?'none':`conic-gradient(from 90deg,#000 ${d*372-12}deg,#0000 ${d*372}deg)`;
-const k=b<=0?'none':b>=1?'linear-gradient(#0000,#0000)':`conic-gradient(from 90deg,#0000 ${d*372-12}deg,#000 ${d*372}deg)`;
-$('noeud').style.maskImage=k;$('noeud').style.webkitMaskImage=k;$('noeud').style.transform=`rotate(${d*40}deg)`;
-$('love').style.maskImage=m;$('love').style.webkitMaskImage=m;$('love').style.transform=`rotate(${(1-d)*-80}deg)`;
-const r=$('pas').getBoundingClientRect();$('pas').style.setProperty('--q',calme.matches?1:borne((H*.95-r.top)/(H*.55)))};
+const avance=()=>{attente=0;const H=innerHeight,e=$('entree'),p=calme.matches?0:borne(scrollY/(e.offsetHeight-$('cadre').offsetHeight)/.86);
+$('cadre').style.setProperty('--p',borne((p-.35)/.5));
+const c=lis.map(l=>{const r=l.getBoundingClientRect();return(r.top+r.bottom)/2}),vise=innerWidth>700?H*.5:H*.76;let q=0;for(let i=0;i<3;i++)q+=borne((vise-c[i])/(c[i+1]-c[i]));
+lis.forEach((l,i)=>l.classList.toggle('on',i===Math.round(q)));
+if(!corde)return;
+const[s]=['s-haut','s-pas','s-fin'].map(i=>[i,dans(i)]).sort((a,b)=>b[1]-a[1])[0];
+if(s==='s-haut'){corde.forme('noeud','spirale',p);corde.ancre($(s),{zoom:1.1})}
+else if(s==='s-pas'){const i=Math.min(2,q|0),f=borne((q-i-.22)/.56);corde.forme(ETAPES[i],ETAPES[i+1],f);corde.ancre($(s),{zoom:.95})}
+else{corde.forme('noeud','spirale',borne(($('msg').value.length+pris.size*18)/130));corde.ancre($(s),{couleur:'#ffffff',ombre:.36})}};
 const demande=()=>{attente||=requestAnimationFrame(avance)};
-addEventListener('scroll',demande,{passive:true});addEventListener('resize',demande);avance();
+addEventListener('scroll',demande,{passive:true});addEventListener('resize',demande);$('msg').addEventListener('input',demande);avance();
 
 if(EMAIL){const a=document.createElement('a');a.href='mailto:'+EMAIL;a.textContent=EMAIL;$('adr').append(a);$('go').textContent='Préparer mon e-mail'}
 else $('adr').textContent='L’adresse de contact sera ajoutée ici avant la mise en ligne.';
