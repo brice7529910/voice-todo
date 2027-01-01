@@ -212,6 +212,7 @@ nav{border-bottom:1px solid rgba(16,23,43,.07)}nav #menu{border:1px solid var(--
 .plus{gap:20px}.plus article,.plus>a{display:flex;flex-direction:column;align-items:flex-start;padding:28px;border:1px solid var(--trait);border-radius:14px;background:#fff;transition:transform .25s,border-color .25s,box-shadow .25s}.plus article:hover,.plus>a:hover{transform:translateY(-4px);border-color:#b9c5ff;box-shadow:0 18px 40px rgba(20,40,100,.07)}.plus .gros{font-weight:600}.plus h3{font-weight:600}.plus article>p:last-of-type{margin-bottom:20px}.plus .aj{translate:0 0;margin-top:auto;border:0;border-radius:8px;background:#edf1ff;color:var(--bleu);font-weight:600}
 .choix button{border-radius:8px}
 .ct{background:#111a35;color:#fff}.ct p{color:#c4cce0}.ct .btn{background:var(--corail);color:#171b2a;box-shadow:none}.ct .btn:hover{background:#ff8a78}.ct input,.ct textarea{border:1px solid #6d7897;border-radius:8px;padding:13px}footer{background:#0b1229;color:#fff}
+#tarifs .st{margin:clamp(48px,5vw,72px) 0 8px;font-size:clamp(24px,2.4vw,32px);font-weight:600}#k-liste{margin-top:28px}#k-liste .gros small{display:block;margin-top:4px;color:var(--gris);font-weight:500}.regle{margin:32px 0 0;padding:20px 24px;border-radius:14px;background:#edf1ff;max-width:none}
 .envoi{display:flex;flex-wrap:wrap;gap:12px}.cop{min-height:48px;padding:0 18px;border:1px solid #8f9ab8;border-radius:8px;background:none;color:#fff;font:600 16px/1.2 Onest,sans-serif;cursor:pointer}.cop[hidden]{display:none}.cop:hover{background:#ffffff14}.cop:focus-visible{outline:3px solid #fff;outline-offset:2px}#adr{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}#adr a{padding:12px 0;overflow-wrap:anywhere}
 @media(max-width:1000px){.eyebrow{font-size:12.5px!important;padding:6px 9px;letter-spacing:0}}
 @media(max-width:600px){.deux{flex-direction:column;align-items:stretch;gap:10px}.deux .btn{text-align:center;justify-content:center}.deux .lien{align-self:flex-start}.eyebrow{margin-bottom:14px!important;font-size:12.5px!important;letter-spacing:.02em}.plus article,.plus>a{padding:22px}}
@@ -239,7 +240,9 @@ nav{border-bottom:1px solid rgba(16,23,43,.07)}nav #menu{border:1px solid var(--
 <section id="demos"><div class="w"><div class="tete"><h2>Essayez avant d’en parler</h2><p>Trois aperçus à manipuler. Le vôtre serait fait à vos mesures, avec vos vrais prix et vos vrais textes.</p></div>
 <div class="demo"><div id="d-tabs" role="tablist" aria-orientation="vertical" aria-label="Démonstrations"></div><div><div id="d-vue" role="tabpanel"></div><p class="note">Démonstrations avec des données inventées.</p></div></div></div></section>
 
-<section id="tarifs"><div class="w"><div class="tete"><h2>Combien ça coûte</h2><p>Des prix de départ. Le vôtre est écrit noir sur blanc avant de commencer.</p></div><div class="plus" id="t-liste"></div></div></section>
+<section id="tarifs"><div class="w"><div class="tete"><h2>Combien ça coûte</h2><p>Des prix de départ. Le vôtre est écrit noir sur blanc avant de commencer.</p></div><div class="plus" id="t-liste"></div>
+<h3 class="st">Plusieurs besoins ? Un seul prix</h3><p class="note">Pour des prestations commandées ensemble. Les abonnements restent au prix normal.</p><div class="plus" id="k-liste"></div>
+<p class="regle"><b>Comment on paie.</b> Pour un site ou un pack : 30 % à la commande, le solde quand vous avez vu et validé le résultat.</p></div></section>
 
 <section id="services"><div class="w"><h2>De quoi avez‑vous besoin ?</h2>
 <div class="choix" id="choix" role="group" aria-label="Vous êtes"></div><p id="dit" aria-live="polite"></p><p class="note tarif">Ouvrez un thème pour voir le détail. Quand aucun prix n’est affiché, je vous le donne par écrit avant de commencer.</p><div id="grille"></div></div></section>
@@ -292,7 +295,12 @@ const TARIFS=[['190 €','puis 69 € par mois','Fiche Google et avis','Votre fi
 ['dès 490 €','','Automatisation','Une corvée qui revient chaque semaine : on la fait faire par l’ordinateur. Si un abonnement est nécessaire, son prix est annoncé avant.','Saisies automatiques'],
 ['dès 600 €','la demi-journée','Atelier IA en équipe','Les bases, les bons réflexes et des exercices sur votre travail. Prix par groupe.','Atelier pour une équipe'],
 ['dès 2 490 €','','Jeu de piste sur mesure','Votre lieu se visite en jouant, sur téléphone, avec une histoire écrite pour lui.','Jeu de piste et visite']];
-$('t-liste').innerHTML=TARIFS.map(x=>`<article><p class="gros">${x[0]}${x[1]?` <small>${x[1]}</small>`:''}</p><h3>${x[2]}</h3><p>${x[3]}</p><button type="button" class="aj" data-n="${x[4]}" aria-pressed="false" aria-label="Ajouter à ma demande : ${x[2]}">Ajouter à ma demande</button></article>`).join('');
+// Packs, même format. Au plus 10 % sous la somme des prix de départ ci-dessus, jamais sur les abonnements.
+const PACKS=[['dès 990 €','séparément : 1 080 €','Bien démarrer','Le site de cinq pages et votre fiche Google remise au propre. Tout est juste, partout, dès l’ouverture.','Pack Bien démarrer'],
+['dès 990 €','séparément : 1 090 €','Équipe','Un atelier d’une demi-journée, puis une corvée de votre équipe confiée à l’ordinateur.','Pack Équipe'],
+['dès 3 790 €','séparément : 4 170 €','Camping complet','Le site du camping, la fiche Google et un jeu de piste pour les familles.','Pack Camping complet']];
+const carte=x=>`<article><p class="gros">${x[0]}${x[1]?` <small>${x[1]}</small>`:''}</p><h3>${x[2]}</h3><p>${x[3]}</p><button type="button" class="aj" data-n="${x[4]}" aria-pressed="false" aria-label="Ajouter à ma demande : ${x[2]}">Ajouter à ma demande</button></article>`;
+$('t-liste').innerHTML=TARIFS.map(carte).join('');$('k-liste').innerHTML=PACKS.map(carte).join('');
 // Exemples à visiter : [fichier, commerce inventé, métier, ce qu'on peut y faire, nom ajouté à la demande, page métier]
 const EXEMPLES=[['camping','La Lune Salée','Camping','Choisir sa place vue du ciel et réserver en ligne, en trois langues.','Site du camping','campings'],
 ['fast-food','Groumf','Restauration rapide','Commander à la carte, composer son burger, choisir son heure.','Site de commande à emporter','restaurants'],
@@ -307,7 +315,7 @@ const visite=i=>{vu=EXEMPLES[i];$('v-nom').textContent=vu[1]+', exemple';$('v-e'
 addEventListener('click',e=>{const a=e.target.closest('[data-e]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();visite(a.dataset.e)}});
 $('v-t').onclick=e=>{if(e.target.dataset.t){taille=e.target.dataset.t;cadreV()}};$('v-x').onclick=()=>$('vis').close();$('vis').onclose=()=>$('v-e').innerHTML='';
 $('v-ok').onclick=()=>{pris.add(vu[4]);panier();$('vis').close();$('contact').scrollIntoView()};
-const NOMS=METIERS.flatMap(m=>[m.pack,...m.plus.map(x=>x[3])]).concat(EXEMPLES.map(x=>x[4]));
+const NOMS=METIERS.flatMap(m=>[m.pack,...m.plus.map(x=>x[3])]).concat(EXEMPLES.map(x=>x[4]),PACKS.map(x=>x[4]));
 let profil='',pris=new Set();
 const sur=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 $('a-liste').innerHTML=AVIS.map(a=>`<li><blockquote>« ${sur(a.texte)} »</blockquote><p>${sur(a.nom)}, ${sur(a.role)}<br>Service rendu en ${sur(a.service)}, avis publié le ${sur(a.publie)}</p></li>`).join('');$('avis').hidden=!AVIS.length;
@@ -354,7 +362,7 @@ const bascule=e=>{const b=e.target.closest('[data-n]');if(!b)return;const x=b.da
 const ouvre=b=>document.querySelectorAll('.sv').forEach(x=>{const o=x===b&&x.getAttribute('aria-expanded')!=='true',f=x.nextElementSibling;if(x!==b&&f.hidden)return;
 const y=b.getBoundingClientRect().top;x.setAttribute('aria-expanded',o);f.hidden=!o;if(x!==b){const d=b.getBoundingClientRect().top-y;if(d)scrollBy({top:d,behavior:'instant'})}
 if(o&&!calme.matches)f.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'})});
-$('grille').onclick=e=>{const t=e.target.closest('.gt');if(t){const o=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',o);$(t.getAttribute('aria-controls')).hidden=!o;demande();return}const b=e.target.closest('.sv');b?ouvre(b):bascule(e)};$('liste').onclick=bascule;$('t-liste').onclick=bascule;
+$('grille').onclick=e=>{const t=e.target.closest('.gt');if(t){const o=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',o);$(t.getAttribute('aria-controls')).hidden=!o;demande();return}const b=e.target.closest('.sv');b?ouvre(b):bascule(e)};$('liste').onclick=bascule;$('t-liste').onclick=$('k-liste').onclick=bascule;
 const menu=o=>{$('menu').setAttribute('aria-expanded',o);$('liens').classList.toggle('ouvert',o)};
 $('menu').onclick=()=>menu($('menu').getAttribute('aria-expanded')!=='true');$('liens').onclick=e=>{if(e.target.closest('a'))menu(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('liens').classList.contains('ouvert')){menu(false);$('menu').focus()}});
