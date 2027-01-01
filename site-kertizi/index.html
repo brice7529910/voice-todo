@@ -200,12 +200,27 @@ main>[hidden]{display:none}
 .an{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 3vw;margin-top:clamp(36px,4vw,60px)}.an li{border-top:2px solid var(--bleu);padding-top:18px}.an p{margin-top:8px;color:var(--gris)}
 @media(max-width:860px){.camp .w,.prix-d,.plus{grid-template-columns:minmax(0,1fr)}.an{grid-template-columns:1fr 1fr}.plus .aj{margin-top:0}}
 footer{align-items:center;background:var(--bleu);color:#fff}footer .nom img{height:90px}
+/* Direction artistique v2 */
+:root{--bleu:#1b3ecb;--encre:#10172b;--gris:#5a6379;--trait:#e3e7f0;--corail:#ff705c;--g:clamp(20px,5.2vw,88px)}
+nav{border-bottom:1px solid rgba(16,23,43,.07)}nav #menu{border:1px solid var(--trait);border-radius:8px;padding:10px 16px}
+.eyebrow{display:inline-block;margin:0 0 22px!important;padding:7px 12px;border:1px solid #dce3ff;border-radius:5px;background:#f4f6ff;color:var(--bleu)!important;font-size:13px!important;line-height:1.4!important;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+.entree{background:radial-gradient(ellipse at 76% 30%,#eef2ff 0,rgba(238,242,255,.45) 24%,transparent 55%)}
+.mot h1{font-weight:600;letter-spacing:-.05em;line-height:1}.mot h1 span+span{color:var(--bleu)}
+.btn{border-radius:8px;font-weight:600;box-shadow:0 10px 24px rgba(28,59,207,.16)}.btn:hover{background:#1736c3;transform:translateY(-2px)}
+.tete h2,section .w>h2{font-weight:600;letter-spacing:-.045em}
+.ml a{transition:padding .25s,color .25s}.ml a:hover{color:var(--bleu);padding-left:14px}
+.plus{gap:20px}.plus article,.plus>a{display:flex;flex-direction:column;align-items:flex-start;padding:28px;border:1px solid var(--trait);border-radius:14px;background:#fff;transition:transform .25s,border-color .25s,box-shadow .25s}.plus article:hover,.plus>a:hover{transform:translateY(-4px);border-color:#b9c5ff;box-shadow:0 18px 40px rgba(20,40,100,.07)}.plus .gros{font-weight:600}.plus h3{font-weight:600}.plus .aj{margin-top:auto;border:0;border-radius:8px;background:#edf1ff;color:var(--bleu);font-weight:600}
+.choix button{border-radius:8px}
+.ct{background:#111a35;color:#fff}.ct p{color:#c4cce0}.ct .btn{background:var(--corail);color:#171b2a;box-shadow:none}.ct .btn:hover{background:#ff8a78}.ct input,.ct textarea{border:1px solid #6d7897;border-radius:8px;padding:13px}footer{background:#0b1229;color:#fff}
+@media(max-width:1000px){.eyebrow{font-size:12.5px!important;padding:6px 9px;letter-spacing:0}}
+@media(max-width:600px){.deux{flex-direction:column;align-items:stretch;gap:10px}.deux .btn{text-align:center;justify-content:center}.deux .lien{align-self:flex-start}.eyebrow{margin-bottom:14px!important;font-size:12.5px!important;letter-spacing:.02em}.plus article,.plus>a{padding:22px}}
+@media(prefers-reduced-motion:reduce){.btn:hover,.plus article:hover,.plus>a:hover{transform:none}}
 </style></head><body id="haut">
 
 <nav aria-label="Navigation principale"><a class="nom" href="#haut" aria-label="Studio Kertizi, retour en haut"><img src="marque/kertizi-logo.svg" alt="" width="349" height="110"></a><button type="button" id="menu" aria-expanded="false" aria-controls="liens">Menu</button><div id="liens"><a href="#metiers">Métiers</a><a href="#realisations">Réalisations</a><a href="#demos">Démos</a><a href="#tarifs">Tarifs</a><a href="#services">Services</a><a href="#methode">Méthode</a><a href="#contact">Contact</a></div></nav>
 <main>
 <div id="v-accueil"><header class="entree" id="entree"><div class="cadre" id="cadre">
-<div class="mot"><h1><span>Vous avez le problème.</span><span>Je construis la solution.</span></h1><p>Sites, applications, automatisations et coups de main numériques, en Bretagne, pour les pros et les particuliers.</p><div class="deux"><a class="btn" href="#metiers">Trouver mon métier</a><a class="lien" href="#contact">Raconter mon problème</a></div></div>
+<div class="mot"><p class="eyebrow">Studio numérique indépendant, Bretagne</p><h1><span>Vous avez le problème.</span><span>Je construis la solution.</span></h1><p>Sites internet, applications et automatisations sur mesure pour les professionnels et les particuliers en Bretagne.</p><div class="deux"><a class="btn" href="#realisations">Voir ce que je peux construire</a><a class="lien" href="#contact">Présenter mon projet</a></div></div>
 <div class="scene" id="s-haut" role="img" aria-label="Une corde bleue pleine de nœuds, qui se range en spirale quand on fait défiler la page"><img class="secours" src="img/noeud.webp" alt=""></div>
 </div></header>
 
