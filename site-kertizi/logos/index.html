@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Le logo Kertizi, arrondi</title>
-<meta name="claude:search" content="Planche de logos pour Kertizi. Le logo d’origine (goutte, deux demi-lunes, triangles, cinq points) est décliné en six versions arrondies : fidèle, cercle, plein, goutte au cœur, médaillon, essentiel. Chacune est montrée en grand, avec le nom, en icône et en très petit. Six pistes sans le logo d’origine suivent, pour comparer.">
+<meta name="claude:search" content="Planche de logos pour Kertizi. Le dessin d’origine (goutte, deux demi-lunes, triangles, cinq points) est montré avec trois dosages de corail, puis face à huit autres logos à taille égale. Suivent six versions arrondies et six pistes sans l’original. Bleu outremer et corail sur blanc.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap">
 <style>
@@ -12,6 +12,8 @@ main{max-width:1320px;margin:auto;padding:clamp(40px,6vw,80px) max(5vw,20px)}
 h1,h2,p{margin:0}h1{font-size:clamp(36px,5vw,66px);font-weight:500;letter-spacing:-.035em;line-height:1.04}
 .o{display:grid;grid-template-columns:1fr auto;gap:30px 6vw;align-items:end}figure{margin:0}figure img{display:block;width:210px}figcaption{margin-top:12px;font-size:15px;color:var(--g)}.h{margin-top:110px;font-size:clamp(28px,3.4vw,44px)}@media(max-width:700px){.o{grid-template-columns:1fr}}
 main p:not(article p){max-width:60ch;margin-top:18px;color:var(--g)}
+#f{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:0 32px;margin-top:36px}
+#f div{padding:26px 0 22px;border-top:1px solid #dfe2ea}#f svg{height:64px;max-width:100%}#f span{display:block;margin-top:14px;font-size:16px;color:var(--g)}
 .p{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:64px 32px;margin-top:clamp(36px,5vw,64px)}
 svg{display:block}
 .gd{background:#f4f6fa;border-radius:12px 12px 0 0;display:grid;place-items:center;height:290px}.gd svg{height:170px;max-width:84%}
@@ -23,7 +25,9 @@ article p{margin-top:6px;color:var(--g)}
 .pt{display:flex;align-items:center;gap:18px;margin-top:16px;font-size:15px;color:var(--g)}
 .pt svg:nth-of-type(1){height:32px}.pt svg:nth-of-type(2){height:18px}
 .av h2::after{content:"Ma préférée";margin-left:12px;padding:5px 12px;border-radius:99px;background:var(--b);color:#fff;font-size:14px;letter-spacing:0;vertical-align:4px;display:inline-block;line-height:1.2}
-</style></head><body><main><div class="o"><div><h1>Votre logo, en plus rond</h1><p>Six versions du logo d’origine. Chacune est montrée en grand, avec le nom sur fond bleu, en icône et en tout petit.</p></div><figure><img src="origine.svg" alt="Logo Kertizi d’origine : une goutte, deux demi-lunes, deux triangles et cinq points"><figcaption>L’original</figcaption></figure></div><div class="p" id="v"></div>
+</style></head><body><main><div class="o"><div><h1>Votre logo, avec le corail</h1><p>Votre dessin exact, sans rien arrondir. Seules les couleurs changent, avec trois dosages de corail.</p></div><figure><img src="origine.svg" alt="Logo Kertizi d’origine : une goutte, deux demi-lunes, deux triangles et cinq points"><figcaption>L’original</figcaption></figure></div><div class="p" id="k"></div>
+<h1 class="h">Face à face</h1><p>Le vôtre et les miens, même taille, même nom, sur fond blanc.</p><div id="f"></div>
+<h1 class="h">Votre logo, en plus rond</h1><p>Six versions du même dessin, traits épaissis et angles adoucis.</p><div class="p" id="v"></div>
 <h1 class="h">Les pistes sans l’original</h1><p>Les six premières idées, pour comparer.</p><div class="p" id="p"></div></main>
 <script>{
 const t=(d,w,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,o=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
@@ -58,7 +62,11 @@ const V=[
 ['4. La goutte au cœur','La goutte descend dans le triangle et devient une flamme dans la maison. Plus large, moins haut.',(a,c)=>cad(.112,345,t(lune(190,345,166,34,1)+lune(610,345,166,34,-1)+tri([[400,140],[566,428],[234,428]],44),34,a)+gte(400,262,124,c)+pl(tri([[352,484],[448,484],[400,560]],18),a)+pts([[284,190],[516,190],[284,510],[516,510]],27,a))],
 ['5. Le médaillon','La version fidèle dans une pastille. Prête pour une photo de profil ou un badge.',(a,c,b)=>o(50,50,46,a)+cad(.083,338,fid(b,c))],
 ['6. L’essentiel','Deux demi-lunes, un triangle, la goutte. Sans les points, il reste net même minuscule.',(a,c)=>cad(.108,290,t(lune(212,330,186,44,1)+lune(588,330,186,44,-1)+tri([[400,214],[534,496],[266,496]],50),50,a)+gte(400,26,128,c))]];
-for(const[id,SS]of[['v',V],['p',SIG]])document.getElementById(id).innerHTML=SS.map(([n,d,f,av])=>{const g=(a,c,b)=>f?svg('4 4 92 92',f(a,c,b)):svg('-6 -6 40 72',t(L[0][0],9.500,a)+o(25,24,5.500,c)),B='#1b3ecb',C='#ff6b4a',W='#ffffff';
+const ori=(a,c,p)=>cad(.112,320,`<g fill="${p}"><circle cx="315" cy="177" r="25"/><circle cx="485" cy="177" r="25"/><circle cx="317" cy="487" r="23"/><circle cx="483" cy="487" r="23"/><circle cx="400" cy="598" r="23"/></g><path fill="${c}" d="M400 10q25 34 25 50a25 25 0 0 1-50 0q0-16 25-50z"/><g fill="none" stroke="${a}" stroke-width="18"><path d="M195 169a167 167 0 0 0 0 334zM605 169a167 167 0 0 1 0 334zM400 168l148 250H252z"/><path d="M354 432h92l-46 76z" stroke-width="8"/></g>`);
+const K=[['La goutte en corail','Une seule touche. L’œil va droit à la goutte, le reste tient le bleu.',(a,c)=>ori(a,c,a),1],['La goutte et les points','Plus gai, plus bijou. Le corail entoure le triangle.',(a,c)=>ori(a,c,c)],['Tout en corail','Chaleureux sur blanc. Sur fond bleu, le dessin et le nom se séparent.',(a,c)=>ori(c,c,c)]];
+const X=[['Le vôtre, goutte corail',K[0][2]],...[V[1],V[5],...SIG].map(x=>[x[0],x[2]])];
+document.getElementById('f').innerHTML=X.map(([n,f])=>`<div>${f?svg('0 0 346 92',`<g transform="translate(-4 -4)">${f('#1b3ecb','#ff6b4a','#ffffff')}</g><g transform="translate(118 17)">${mot('#0c1230','#ff6b4a')}</g>`):svg('0 0 346 92',`<g transform="translate(5 17)">${mot('#0c1230','#ff6b4a')}</g>`)}<span>${n}</span></div>`).join('');
+for(const[id,SS]of[['k',K],['v',V],['p',SIG]])document.getElementById(id).innerHTML=SS.map(([n,d,f,av])=>{const g=(a,c,b)=>f?svg('4 4 92 92',f(a,c,b)):svg('-6 -6 40 72',t(L[0][0],9.500,a)+o(25,24,5.500,c)),B='#1b3ecb',C='#ff6b4a',W='#ffffff';
 const nom=(a,c,b)=>f?svg('0 0 346 92',`<g transform="translate(-4 -4)">${f(a,c,b)}</g><g transform="translate(118 17)">${mot(a,c)}</g>`,'nom'):svg('-6 -6 222 74',mot(a,c),'nom');
 return`<article class="${av?'av':''}"><div class="gd">${f?g(B,C,'#f4f6fa'):svg('-6 -6 222 74',mot(B,C)).replace('<svg','<svg style="height:96px"')}</div><div class="ap">${nom(W,C,B)}<div class="ic">${g(B,C,W)}</div></div><h2>${n}</h2><p>${d}</p><div class="pt">${g(B,C,W)}${g(B,C,W)}<span>En 32 et 18 pixels</span></div></article>`}).join('');
 }</script></body></html>
