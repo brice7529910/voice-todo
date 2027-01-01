@@ -24,8 +24,20 @@ const regle = n => { LIEUX = n === 'petit' ? PETITS : n === 'duo' ? DUO : GRANDS
 regle(E.niveau);
 if (E.ecran === 'jeu') { const l = LIEUX[E.lieu]; if (l) E.pas = Math.min(E.pas, l.etapes.length - 1); else E = neuf(); } else E = neuf();
 // À l'ouverture, on repart toujours de la première page : elle propose de reprendre une partie commencée.
-let prets = 0, total = 0, pause = E.ecran === 'jeu', sur = 0;
+let prets = 0, total = 0, pause = E.ecran === 'jeu', sur = 0, souci = 0;
 const garde = () => { try { localStorage.setItem(CLE, JSON.stringify(E)); } catch (e) { /* navigation privée */ } };
+
+// La fiche de panne : ce qu'il faut savoir pour aider un joueur bloqué sans voir son téléphone. Rien ne part tout seul : c'est lui qui la copie et l'envoie.
+const VERSION = 'essai', PANNE = 'kertizi-panne';
+const note = m => { try { localStorage.setItem(PANNE, `${new Date().toLocaleString('fr-FR')} ${String(m).slice(0, 160)}`); } catch (e) { /* navigation privée */ } };
+addEventListener('error', e => note(e.message)); addEventListener('unhandledrejection', e => note(e.reason));
+const fiche = () => {
+  let panne = ''; try { panne = localStorage.getItem(PANNE); } catch (e) { panne = 'mémoire du téléphone bloquée'; }
+  const l = LIEUX[E.lieu], ici = E.ecran === 'jeu' && l;
+  return [`Jeu : Concarneau, version ${VERSION}`, `Niveau : ${{ petit: 'Petit guetteur', duo: 'Un grand et un petit', '': 'Enquêteur' }[E.niveau] ?? 'pas encore choisi'}`,
+    `Bloqué à : ${ici ? `lieu ${E.lieu + 1} sur ${LIEUX.length}, écran ${E.pas + 1} (${l.etapes[E.pas].type})` : 'avant le premier lieu'}`,
+    `Chargement : ${prets} sur ${total || '?'}`, `Erreur : ${panne || 'aucune'}`, `Écran : ${innerWidth} x ${innerHeight}`, `Téléphone : ${navigator.userAgent}`].join('\n');
+};
 
 // Attente avant chaque coup de pouce, en secondes : le premier après trente secondes, la solution après deux minutes.
 // Personne ne doit rester coincé : après PASSE secondes, chaque jeu peut se passer. Après trois erreurs, les cases à cocher donnent la réponse.
@@ -147,7 +159,8 @@ taille.onclick = () => { const oui = !document.documentElement.classList.contain
 
 function dessine(anime) {
   clearInterval(minuteur);
-  if (pause || E.ecran === 'accueil') app.innerHTML = `<div class="plein" style="background-image:url(images/nuit-porte.jpg)"></div>${logo}<div class="film"><h1>Qui a rouvert la porte ?</h1><p class="txt">En 1576, quelqu’un a sauvé cette ville. Personne ne lui a jamais dit merci.</p>${pause ? `<div class="bas">${k(`Reprendre au lieu ${E.lieu + 1}`, 'reprends')}<button class="s" data-a="efface0">${sur ? 'Sûr ? Touche encore pour tout effacer' : 'Recommencer du début'}</button></div>` : k('Retrouve-le', 'ouvre')}<p class="petit" id="charge" role="status"></p></div>`;
+  if (souci) app.innerHTML = `<div class="corps joue"><h1>Ça coince ?</h1><ol class="pannes"><li>Ferme cette page, puis rouvre-la. Ta partie est gardée.</li><li>Pas de son ? Monte le volume et coupe le mode silencieux.</li><li>Toujours bloqué ? Copie cette fiche. Envoie-la à la personne qui t’a donné le jeu.</li></ol><textarea id="fiche" readonly rows="8" aria-label="Fiche de panne">${fiche().replace(/&/g, '&amp;').replace(/</g, '&lt;')}</textarea><p class="petit" id="copie" role="status">Cette fiche ne contient ni ton nom, ni ta position.</p><div class="bas">${k('Copier la fiche', 'copie')}<button class="s" data-a="souci">Retour</button></div></div>`;
+  else if (pause || E.ecran === 'accueil') app.innerHTML = `<div class="plein" style="background-image:url(images/nuit-porte.jpg)"></div>${logo}<div class="film"><h1>Qui a rouvert la porte ?</h1><p class="txt">En 1576, quelqu’un a sauvé cette ville. Personne ne lui a jamais dit merci.</p>${pause ? `<div class="bas">${k(`Reprendre au lieu ${E.lieu + 1}`, 'reprends')}<button class="s" data-a="efface0">${sur ? 'Sûr ? Touche encore pour tout effacer' : 'Recommencer du début'}</button></div>` : k('Retrouve-le', 'ouvre')}<p class="petit" id="charge" role="status"></p><button class="lien" data-a="souci">Ça coince ?</button></div>`;
   else if (E.ecran === 'niveau') app.innerHTML = `<div class="corps joue niveaux"><h1>Qui joue ?</h1>${[['petit', 'Petit guetteur', '5 à 8 ans, avec un parent', '5 lieux, environ 45 minutes. On bouge, on mime, on cherche.'], ['', 'Enquêteur', '9 ans et plus, en famille', '10 lieux, de 1 h 30 à 2 heures. On observe, on interroge.'], ['duo', 'Un grand et un petit', 'Ensemble, sur un seul téléphone', 'Toute l’enquête, avec une mission pour le petit dans chaque lieu.']].map(([n, t, a, d]) => `<button data-a="niveau:${n}"><b>${t}</b><strong>${a}</strong><span>${d}</span></button>`).join('')}</div>`;
   else if (E.ecran === 'film') {
     const f = OUVERTURE[E.pas];
@@ -187,6 +200,12 @@ const FAIT = {
   ouvre: () => aller({ ecran: 'niveau', pas: 0 }), niveau: (e, n) => { regle(n); aller({ niveau: n, ecran: 'film', pas: 0 }); }, commence: () => aller({ ecran: 'jeu', lieu: 0, pas: 0 }),
   suite: () => E.ecran === 'jeu' && !LIEUX[E.lieu].etapes[E.pas + 1] ? aller({ lieu: E.lieu + 1, pas: 0 }) : aller({ pas: E.pas + 1 }),
   retour: () => E.pas ? aller({ pas: E.pas - 1 }) : E.lieu ? aller({ lieu: E.lieu - 1, pas: LIEUX[E.lieu - 1].etapes.length - 1 }) : aller({ ecran: 'film', pas: OUVERTURE.length - 1 }),
+  souci: () => { souci = +!souci; dessine(); scrollTo(0, 0); },
+  copie: async () => {
+    const z = document.getElementById('fiche'), c = document.getElementById('copie'); let oui = 0;
+    try { await navigator.clipboard.writeText(z.value); oui = 1; } catch (e) { z.focus(); z.select(); try { oui = document.execCommand('copy'); } catch (e) { /* copie refusée */ } }
+    c.textContent = oui ? 'Copié. Colle la fiche dans ton message.' : 'Appuie longtemps sur le texte, puis choisis Copier.';
+  },
   reprends: () => { pause = 0; aller({}); }, efface0: () => { if (!sur) { sur = 1; return dessine(); } pause = sur = 0; aller(neuf()); },
   recommence: () => { maison = 0; aller(neuf()); }, maison: () => { maison = 1; dessine(); }, plan: () => { plan = +!plan; dessine(); },
   // Dans le jeu de la lanterne, l'aide s'ajoute sans remettre la partie à zéro.

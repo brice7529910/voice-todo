@@ -118,3 +118,10 @@ details{background:var(--pierre);border-radius:6px;padding:0 16px}summary{min-he
 .grand{--t:1.25}
 #taille{position:absolute;z-index:3;top:10px;right:max(10px,calc(50% - 230px));min-width:48px;min-height:44px;border-radius:99px;border:2px solid var(--gris);background:#0b1116cc;color:var(--clair);font-weight:700;font-size:20px;line-height:1}
 .grand #taille{border-color:var(--jaune);color:var(--jaune)}
+
+/* « Ça coince ? » : l'aide et la fiche de panne. */
+.pannes{margin:0;padding-left:28px;display:grid;gap:10px}
+#fiche{width:100%;box-sizing:border-box;background:var(--pierre);color:var(--clair);border:2px solid #56636a;border-radius:10px;padding:12px;font:calc(15px*var(--t))/1.4 IS,sans-serif;resize:none}
+.film .lien{justify-self:center;align-self:center}
+/* À l’accueil, le logo garde sa place : le titre descend dessous, même en texte agrandi. */
+#app>.logo{position:relative;top:0;padding-top:20px}#app>.logo~.film{gap:16px;padding-top:12px}
