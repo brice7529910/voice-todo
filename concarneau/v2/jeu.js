@@ -139,6 +139,12 @@ function cale() {
 }
 addEventListener('resize', cale); app.addEventListener('load', cale, true); // et à chaque image chargée
 
+// Texte plus grand, pour lire au soleil ou sans lunettes. Gardé à part de la partie : « Recommencer » ne l'efface pas.
+const taille = document.createElement('button'), agrandit = oui => { document.documentElement.classList.toggle('grand', oui); taille.setAttribute('aria-pressed', oui); };
+taille.id = 'taille'; taille.textContent = 'Aa'; taille.setAttribute('aria-label', 'Texte plus grand'); document.body.append(taille);
+try { agrandit(localStorage.getItem('kertizi-grand') === '1'); } catch (e) { agrandit(false); }
+taille.onclick = () => { const oui = !document.documentElement.classList.contains('grand'); agrandit(oui); try { localStorage.setItem('kertizi-grand', +oui); } catch (e) { /* navigation privée */ } cale(); };
+
 function dessine(anime) {
   clearInterval(minuteur);
   if (pause || E.ecran === 'accueil') app.innerHTML = `<div class="plein" style="background-image:url(images/nuit-porte.jpg)"></div>${logo}<div class="film"><h1>Qui a rouvert la porte ?</h1><p class="txt">En 1576, quelqu’un a sauvé cette ville. Personne ne lui a jamais dit merci.</p>${pause ? `<div class="bas">${k(`Reprendre au lieu ${E.lieu + 1}`, 'reprends')}<button class="s" data-a="efface0">${sur ? 'Sûr ? Touche encore pour tout effacer' : 'Recommencer du début'}</button></div>` : k('Retrouve-le', 'ouvre')}<p class="petit" id="charge" role="status"></p></div>`;
