@@ -49,7 +49,7 @@ Puis une partie entière jouée avec les bonnes réponses, en Enquête et en Pro
   pour la version vendue, et la garder hors du dépôt.
 - `appId` `fr.quiarouvertlaporte.jeu` : provisoire, définitif une fois publié. Il figure dans
   `capacitor.config.json` et dans `android/` (build.gradle, strings.xml, dossier de MainActivity).
-- Icône provisoire : `icone/icone.svg`. À remplacer dans Android Studio (New > Image Asset).
+- Icône : `icone/icone.svg` (symbole Kertizi). Après un changement, `node scripts/icone.js` refait toutes les tailles.
 - Paiement : le bouton 5,99 € ouvre encore la suite gratuitement.
 - Les photos des joueurs restent dans l'appli : désinstaller les efface.
 - Diplôme : l'appui long pour l'enregistrer ne marche pas dans l'appli, capture d'écran seulement.
