@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Kertizi, solutions sur mesure</title>
-<meta name="claude:search" content="Site vitrine de Kertizi, solutions sur mesure en Bretagne. Une corde bleue en 3D, emmêlée, se range en spirale au défilement, réagit au curseur et dessine chaque étape de la méthode. Le visiteur filtre les services par profil (commerce, artisan, tourisme, association, particulier), en choisit plusieurs et prépare son message. Fond blanc, bleu outremer, très épuré. Landing page de création de sites, applications et automatisations.">
+<meta name="claude:search" content="Site vitrine de Kertizi, solutions sur mesure en Bretagne. Une corde bleue en 3D, emmêlée, se range en spirale au défilement, réagit au curseur et dessine chaque étape de la méthode. Deux jeux réalisés, trois démonstrations à manipuler (devis, carte, réponses). Le visiteur filtre les services par profil (commerce, artisan, tourisme, association, particulier), en choisit plusieurs et prépare son message. Fond blanc, bleu outremer, très épuré. Landing page de création de sites, applications et automatisations.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Sites internet, applications, automatisations et coups de main numériques, pour les professionnels et les particuliers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,9 +78,44 @@ nav .nom{margin-right:auto;font-size:25px}
 #s-pas{position:sticky;top:12vh;height:76vh}
 
 /* Jeu */
-.jeu .w{display:grid;grid-template-columns:1fr 1fr;gap:50px 7vw;align-items:center}
-.jeu img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 58%;border-radius:6px}
-.jeu p{margin:22px 0 0;max-width:48ch;color:var(--gris)}.jeu .btn{margin-top:34px}
+#realisations{padding-top:clamp(50px,6vw,90px)}
+.tete{display:grid;grid-template-columns:8fr 4fr;gap:20px 6vw;align-items:end}.tete p{color:var(--gris);font-size:18px}
+.prod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 2.4vw;margin-top:clamp(36px,4vw,60px)}
+.prod a,.prod article{display:flex;flex-direction:column;text-decoration:none}
+.vue{aspect-ratio:10/11;border-radius:8px;overflow:hidden;background:#0c1626}
+.vue img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--e)}
+.prod a:hover .vue img{transform:scale(1.045)}
+.prod h3{margin-top:20px}.prod p{margin-top:8px;color:var(--gris)}
+.prod b{margin-top:14px;font-weight:500;color:var(--bleu)}.prod a:hover b{text-decoration:underline;text-underline-offset:5px}
+.prod .vous .vue{background:var(--bleu);color:#fff;display:flex;align-items:end;padding:28px;font-size:clamp(30px,3.1vw,46px);line-height:1.06;letter-spacing:-.035em;font-weight:500;transition:background .3s}
+.prod .vous:hover .vue{background:#102a98}
+
+/* Démos */
+#demos{background:#f4f6fa}
+.demo{display:grid;grid-template-columns:4fr 7fr;gap:30px 5vw;margin-top:clamp(36px,4vw,60px)}
+#d-tabs button{display:block;width:100%;padding:22px 0;border:0;border-top:1px solid #cfd5e3;background:none;color:var(--gris);font:inherit;text-align:left;cursor:pointer}
+#d-tabs button:last-child{border-bottom:1px solid #cfd5e3}
+#d-tabs b{display:block;font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--encre);transition:color .25s}
+#d-tabs button:hover b,#d-tabs [aria-selected=true] b{color:var(--bleu)}
+#d-vue{min-height:560px;padding:clamp(20px,3vw,40px);border-radius:12px;background:#fff;display:flex;flex-direction:column;gap:22px}
+#d-vue h4{margin:0;font-size:17px;font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;padding:9px 16px;border:1px solid #c5cad8;border-radius:22px;background:#fff;color:var(--encre);font:500 15px/1.3 Onest,system-ui,sans-serif;text-align:left;cursor:pointer}
+.opts button:hover{border-color:var(--bleu)}.opts [aria-pressed=true]{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.feuille{flex:1;border-top:2px solid var(--encre);padding-top:18px}
+.lg{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--trait)}
+.lg span:last-child,.total span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.lg small{grid-column:1/-1;font-size:15px;color:var(--gris)}
+.lg.fini{color:#6a7188}.lg.fini span:first-child{text-decoration:line-through}
+.plat-l{width:100%;border:0;border-bottom:1px solid var(--trait);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:48px}
+.plat-l:hover{color:var(--bleu)}
+.total{display:flex;justify-content:space-between;padding-top:16px;font-size:24px;font-weight:500;letter-spacing:-.02em}
+.mail{white-space:pre-line;font-size:18px;line-height:1.6}
+.note{margin-top:18px;font-size:15px;color:var(--gris)}
+
+/* Avis */
+#avis ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px 3vw;margin-top:48px}
+#avis blockquote{margin:0 0 18px;font-size:23px;line-height:1.4;letter-spacing:-.015em}#avis li p{color:var(--gris);font-size:16px}
 
 /* Contact */
 .ct{background:var(--bleu);color:#fff;padding-top:clamp(64px,7vw,100px)}#adr{color:#dfe5ff}
@@ -103,10 +138,11 @@ footer{display:flex;flex-wrap:wrap;gap:10px 36px;align-items:baseline;padding:34
 footer .nom{margin-right:auto;color:var(--encre)}
 
 @media(max-width:860px){
- .gr,.jeu .w,.ct .w{grid-template-columns:minmax(0,1fr)}
+ .gr,.ct .w,.tete,.demo{grid-template-columns:minmax(0,1fr)}
  #s-fin{height:330px;margin:6px 0 -20px}
 }
 @media(max-width:700px){
+ .prod{grid-template-columns:minmax(0,1fr)}.vous .vue{aspect-ratio:16/9}#d-vue{min-height:520px}
  nav a.x{display:none}.choix{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--g)*-1);padding:4px var(--g)}.choix button{flex:none}.gr ul,form{grid-template-columns:minmax(0,1fr)}
  .cadre{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;padding-top:92px;gap:0}
  .mot p{margin:16px 0 22px;font-size:17px}
@@ -116,13 +152,23 @@ footer .nom{margin-right:auto;color:var(--encre)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.entree{height:auto}.suite li{opacity:1;min-height:40vh}.cadre{position:relative}*,::view-transition-group(*){animation:none!important;transition:none!important}}
 </style></head><body id="haut">
 
-<nav aria-label="Navigation principale"><a class="nom" href="#haut">Kertizi</a><a class="x" href="#services">Services</a><a class="x" href="#methode">Méthode</a><a class="x" href="#jeu">Le jeu</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Navigation principale"><a class="nom" href="#haut">Kertizi</a><a class="x" href="#realisations">Réalisations</a><a class="x" href="#demos">Démos</a><a class="x" href="#services">Services</a><a class="x" href="#methode">Méthode</a><a href="#contact">Contact</a></nav>
 <header class="entree" id="entree"><div class="cadre" id="cadre">
-<div class="mot"><h1><span>Vous avez le problème.</span><span>Je construis la solution.</span></h1><p>Sites, applications, automatisations et coups de main numériques, pour les pros et les particuliers.</p><a class="btn" href="#services">Voir ce que je peux faire</a></div>
+<div class="mot"><h1><span>Vous avez le problème.</span><span>Je construis la solution.</span></h1><p>Sites, applications, automatisations et coups de main numériques, pour les pros et les particuliers.</p><a class="btn" href="#realisations">Voir ce que j’ai construit</a></div>
 <div class="scene" id="s-haut" role="img" aria-label="Une corde bleue pleine de nœuds, qui se range en spirale quand on fait défiler la page"><img class="secours" src="img/noeud.webp" alt=""></div>
 </div></header>
 
 <main>
+<section id="realisations"><div class="w"><div class="tete"><h2>Déjà construit</h2><p>Deux jeux pour deux villes du Finistère, de l’histoire jusqu’au code.</p></div>
+<div class="prod">
+<a href="https://claude.ai/artifact/TbY1p78sLjk56qq5cWFTFn" target="_blank" rel="noopener"><div class="vue"><img src="img/lanterne.jpg" loading="lazy" alt="Une lanterne allumée devant une lourde porte entrouverte, la nuit" style="object-position:50% 60%"></div><h3>Qui a rouvert la porte ?</h3><p>Jeu de piste sur téléphone dans la Ville-Close de Concarneau. Dix lieux, six personnages à interroger, un fait réel de 1576. Dès 10 ans.</p><b>Essayer la version test</b></a>
+<article><div class="vue"><img src="img/derniere-peche.jpg" loading="lazy" alt="Écran d’accueil du jeu La Dernière Pêche : une conserverie la nuit, à Douarnenez" style="object-position:50% 0"></div><h3>La Dernière Pêche</h3><p>Enquête policière à Douarnenez, en 1987. Indices, interrogatoires et un seul coupable à démontrer. Fonctionne sans réseau.</p><b style="color:var(--gris)">Sortie en préparation</b></article>
+<a class="vous" href="#contact"><div class="vue">Et le prochain, c’est le vôtre ?</div><h3>Votre projet</h3><p>Un site, un outil, un jeu, une corvée à faire disparaître. Décrivez-le en trois lignes.</p><b>Raconter mon projet</b></a>
+</div></div></section>
+
+<section id="demos"><div class="w"><div class="tete"><h2>Essayez avant d’en parler</h2><p>Trois aperçus à manipuler. Le vôtre serait fait à vos mesures, avec vos vrais prix et vos vrais textes.</p></div>
+<div class="demo"><div id="d-tabs" role="tablist" aria-orientation="vertical" aria-label="Démonstrations"></div><div><div id="d-vue" role="tabpanel"></div><p class="note">Démonstrations avec des données inventées.</p></div></div></div></section>
+
 <section id="services"><div class="w"><h2>De quoi avez‑vous besoin ?</h2>
 <div class="choix" id="choix" role="group" aria-label="Vous êtes"></div><p id="dit" aria-live="polite"></p><div id="grille"></div></div></section>
 
@@ -132,10 +178,7 @@ footer .nom{margin-right:auto;color:var(--encre)}
 <li><h3>Je construis</h3><p>Une première version vite, avec l’aide de l’IA. Vous l’essayez en vrai, on corrige.</p></li>
 <li><h3>Vous l’utilisez</h3><p>Je vous montre comment ça marche et vous gardez un mode d’emploi court.</p></li></ol><div class="scene" id="s-pas" aria-hidden="true"></div></div></div></section>
 
-<section class="jeu" id="jeu"><div class="w"><img src="img/lanterne.jpg" loading="lazy" alt="Une lanterne allumée devant une lourde porte entrouverte, la nuit"><div><h2>À essayer : un jeu de piste à Concarneau</h2>
-<p>Le problème : faire découvrir la Ville-Close à des enfants de 10 à 12 ans, sans animateur et sans ennui.</p>
-<p>La solution : « Qui a rouvert la porte ? », sur téléphone. Dix lieux, des détails à trouver dans la pierre et six personnages à interroger, autour d’un fait réel de 1576.</p>
-<a class="btn" href="https://claude.ai/artifact/TbY1p78sLjk56qq5cWFTFn" target="_blank" rel="noopener">Essayer le jeu</a></div></div></section>
+<section id="avis" hidden><div class="w"><h2>Ce qu’ils en disent</h2><ul id="a-liste"></ul><p class="note">Avis recueillis directement auprès des clients, publiés avec leur accord, du plus récent au plus ancien. Aucune contrepartie.</p></div></section>
 
 <section class="ct" id="contact"><div class="w"><div><h2>Racontez-moi ce qui coince</h2><p>Trois lignes suffisent. Plus vous écrivez, plus le nœud se défait.</p><div class="scene" id="s-fin" aria-hidden="true"></div></div>
 <form id="f"><div class="l" id="liste" aria-label="Services choisis"></div>
@@ -193,8 +236,37 @@ const SERVICES=[
 ['CV et candidatures','Un CV net, une lettre qui vous ressemble.','p'],
 ['Vendre ses objets','Des annonces bien écrites, avec de bonnes photos.','p'],
 ['Carnet de voyage','Votre itinéraire et vos réservations dans une seule page.','p']]]];
+// Témoignages : uniquement de vrais clients, avec leur accord. La rubrique apparaît dès le premier.
+// Exemple de ligne : {texte:'…',nom:'…',role:'…',service:'mars 2027',publie:'2 avril 2027'}
+const AVIS=[];
 const $=i=>document.getElementById(i),F=['nom','act','msg'],calme=matchMedia('(prefers-reduced-motion:reduce)'),borne=x=>Math.min(1,Math.max(0,x));
 let profil='',pris=new Set();
+const sur=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+$('a-liste').innerHTML=AVIS.map(a=>`<li><blockquote>« ${sur(a.texte)} »</blockquote><p>${sur(a.nom)}, ${sur(a.role)}<br>Service rendu en ${sur(a.service)}, avis publié le ${sur(a.publie)}</p></li>`).join('');$('avis').hidden=!AVIS.length;
+
+// Démos
+const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const NOTES=[['« Salle de bain, 6 m² de carrelage, deux jours de pose »',[['Dépose et préparation du sol','6 m² à 18 €',108],['Fourniture du carrelage','6 m² à 42 €',252],['Pose','2 jours à 380 €',760]]],
+['« Peindre un salon, 48 m² de murs, deux couches »',[['Protection et préparation','forfait',140],['Peinture acrylique mate','48 m² à 6 €',288],['Application, deux couches','48 m² à 17 €',816]]],
+['« Changer trois fenêtres, évacuer les anciennes »',[['Fenêtres double vitrage','3 à 410 €',1230],['Dépose et pose','3 à 190 €',570],['Évacuation','forfait',90]]]];
+const CARTE={fr:['Toucher un plat pour le marquer épuisé',[['Soupe de poisson, croûtons et rouille','Poisson, gluten, œuf',9],['Galette complète au blé noir','Lait, œuf',11],['Moules marinières, frites','Mollusques, céleri',15],['Lieu jaune, beurre blanc','Poisson, lait',19],['Far breton','Gluten, lait, œuf',6]],'Épuisé'],
+en:['Tap a dish to mark it sold out',[['Fish soup, croutons and rouille','Fish, gluten, egg',9],['Buckwheat galette, ham, egg, cheese','Milk, egg',11],['Mussels in white wine, fries','Molluscs, celery',15],['Pollack, white butter sauce','Fish, milk',19],['Breton custard cake','Gluten, milk, egg',6]],'Sold out'],
+de:['Gericht antippen, um es als ausverkauft zu markieren',[['Fischsuppe mit Croûtons und Rouille','Fisch, Gluten, Ei',9],['Buchweizen-Galette mit Schinken, Ei, Käse','Milch, Ei',11],['Miesmuscheln in Weißwein, Pommes','Weichtiere, Sellerie',15],['Pollack mit weißer Buttersauce','Fisch, Milch',19],['Bretonischer Far','Gluten, Milch, Ei',6]],'Ausverkauft']};
+const QUEST=[['À quelle heure peut-on arriver ?',{fr:'Bonjour,\n\nVotre emplacement vous attend à partir de 14 h. Si vous arrivez après 20 h, appelez-nous dans la journée : nous vous laisserons le plan et le code à l’entrée.\n\nBonne route !',en:'Hello,\n\nYour pitch is ready from 2 pm. If you arrive after 8 pm, please call us during the day: we will leave the map and the code at the entrance.\n\nSafe travels!',de:'Guten Tag,\n\nIhr Stellplatz ist ab 14 Uhr frei. Falls Sie nach 20 Uhr ankommen, rufen Sie uns bitte tagsüber an: Wir hinterlegen Plan und Code am Eingang.\n\nGute Fahrt!'}],
+['Les chiens sont-ils acceptés ?',{fr:'Bonjour,\n\nOui, votre chien est le bienvenu, tenu en laisse dans le camping. Pensez à prendre son carnet de vaccination.\n\nÀ bientôt !',en:'Hello,\n\nYes, your dog is welcome, on a lead within the campsite. Please bring its vaccination record.\n\nSee you soon!',de:'Guten Tag,\n\nja, Ihr Hund ist willkommen, auf dem Platz bitte an der Leine. Bringen Sie bitte den Impfpass mit.\n\nBis bald!'}],
+['La plage est-elle loin à pied ?',{fr:'Bonjour,\n\nLa plage est à dix minutes à pied par le sentier, qui part derrière l’aire de jeux. Une poussette passe sans problème.\n\nBelle journée !',en:'Hello,\n\nThe beach is a ten-minute walk along the path that starts behind the playground. It is fine with a pushchair.\n\nHave a lovely day!',de:'Guten Tag,\n\nder Strand ist zu Fuß in zehn Minuten über den Weg hinter dem Spielplatz erreichbar. Auch mit Kinderwagen kein Problem.\n\nSchönen Tag!'}]];
+const LG=[['fr','Français'],['en','English'],['de','Deutsch']],dm={t:0,n:0,l:'fr',fini:[],q:0,m:'fr'};
+const op=(k,v,t)=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(dm[k])===String(v)}">${t}</button>`;
+const DEMOS=[['Le devis dicté','Une phrase sur le chantier, un devis prêt à relire.',()=>{const n=NOTES[dm.n],ht=n[1].reduce((a,x)=>a+x[2],0);return`<h4>L’artisan dit :</h4><div class="opts">${NOTES.map((x,i)=>op('n',i,x[0])).join('')}</div><div class="feuille"><h4>Le brouillon de devis</h4>${n[1].map(x=>`<div class="lg"><span>${x[0]}</span><span>${eur(x[2])}</span><small>${x[1]}</small></div>`).join('')}<div class="total"><span>Total hors taxes</span><span>${eur(ht)}</span></div></div>`}],
+['La carte du restaurant','Trois langues, et un plat épuisé barré en un geste.',()=>{const c=CARTE[dm.l];return`<div class="opts">${LG.map(x=>op('l',...x)).join('')}</div><div class="feuille"><h4>${c[0]}</h4>${c[1].map((x,i)=>{const f=dm.fini.includes(i);return`<button type="button" class="plat-l lg${f?' fini':''}" data-plat="${i}" aria-pressed="${f}"><span>${x[0]}</span><span>${f?c[2]:eur(x[2])}</span><small>${x[1]}</small></button>`}).join('')}</div>`}],
+['La réponse du camping','Une question qui revient, une réponse déjà écrite.',()=>`<h4>Le vacancier demande :</h4><div class="opts">${QUEST.map((x,i)=>op('q',i,x[0])).join('')}</div><div class="opts">${LG.map(x=>op('m',...x)).join('')}</div><div class="feuille mail">${QUEST[dm.q][1][dm.m]}</div>`]];
+$('d-tabs').innerHTML=DEMOS.map((d,i)=>`<button type="button" role="tab" id="d${i}" aria-controls="d-vue"><b>${d[0]}</b>${d[1]}</button>`).join('');
+const demo=()=>{[...$('d-tabs').children].forEach((b,i)=>{b.setAttribute('aria-selected',i===dm.t);b.tabIndex=i===dm.t?0:-1});$('d-vue').setAttribute('aria-labelledby','d'+dm.t);$('d-vue').innerHTML=DEMOS[dm.t][2]();
+if(!calme.matches)$('d-vue').querySelectorAll('.feuille>*').forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:380,delay:i*55,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}))};
+$('d-tabs').onclick=e=>{const b=e.target.closest('button');if(b){dm.t=+b.id[1];demo()}};
+$('d-tabs').onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();dm.t=(dm.t+d+3)%3;demo();$('d'+dm.t).focus()}};
+$('d-vue').onclick=e=>{const b=e.target.closest('button');if(!b)return;let c;if(b.dataset.plat){const i=+b.dataset.plat;dm.fini=dm.fini.includes(i)?dm.fini.filter(x=>x!==i):[...dm.fini,i];c=`[data-plat="${i}"]`}else{dm[b.dataset.k]=b.dataset.v;c=`[data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`}demo();$('d-vue').querySelector(c).focus({preventScroll:true})};
+demo();
 
 $('choix').innerHTML=PROFILS.map(p=>`<button type="button" id="p-${p[0]||'tous'}" data-p="${p[0]}">${p[1]}</button>`).join('');
 let n=0;
