@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<title>Six logos pour Kertizi</title>
-<meta name="claude:search" content="Planche de six propositions de logo pour Kertizi : spirale, K souple, maison d’un seul trait, nœud, foyer et lettrage seul. Chaque piste est montrée en grand, avec le nom, en icône et en très petit. Formes rondes, bleu outremer et point corail sur blanc. Planche de marque à comparer.">
+<title>Le logo Kertizi, arrondi</title>
+<meta name="claude:search" content="Planche de logos pour Kertizi. Le logo d’origine (goutte, deux demi-lunes, triangles, cinq points) est décliné en six versions arrondies : fidèle, cercle, plein, goutte au cœur, médaillon, essentiel. Chacune est montrée en grand, avec le nom, en icône et en très petit. Six pistes sans le logo d’origine suivent, pour comparer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap">
 <style>
@@ -10,8 +10,9 @@
 body{margin:0;color-scheme:light;background:#fff;color:var(--n);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
 main{max-width:1320px;margin:auto;padding:clamp(40px,6vw,80px) max(5vw,20px)}
 h1,h2,p{margin:0}h1{font-size:clamp(36px,5vw,66px);font-weight:500;letter-spacing:-.035em;line-height:1.04}
-main>p{max-width:60ch;margin-top:18px;color:var(--g)}
-#p{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:64px 32px;margin-top:clamp(36px,5vw,64px)}
+.o{display:grid;grid-template-columns:1fr auto;gap:30px 6vw;align-items:end}figure{margin:0}figure img{display:block;width:210px}figcaption{margin-top:12px;font-size:15px;color:var(--g)}.h{margin-top:110px;font-size:clamp(28px,3.4vw,44px)}@media(max-width:700px){.o{grid-template-columns:1fr}}
+main p:not(article p){max-width:60ch;margin-top:18px;color:var(--g)}
+.p{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:64px 32px;margin-top:clamp(36px,5vw,64px)}
 svg{display:block}
 .gd{background:#f4f6fa;border-radius:12px 12px 0 0;display:grid;place-items:center;height:290px}.gd svg{height:170px;max-width:84%}
 .ap{display:grid;grid-template-columns:1fr 92px;background:var(--b);border-radius:0 0 12px 12px;align-items:center;padding:20px 24px;gap:20px;height:112px}
@@ -22,7 +23,8 @@ article p{margin-top:6px;color:var(--g)}
 .pt{display:flex;align-items:center;gap:18px;margin-top:16px;font-size:15px;color:var(--g)}
 .pt svg:nth-of-type(1){height:32px}.pt svg:nth-of-type(2){height:18px}
 .av h2::after{content:"Ma préférée";margin-left:12px;padding:5px 12px;border-radius:99px;background:var(--b);color:#fff;font-size:14px;letter-spacing:0;vertical-align:4px;display:inline-block;line-height:1.2}
-</style></head><body><main><h1>Six logos pour Kertizi</h1><p>Chaque piste est montrée en grand, avec le nom sur fond bleu, en icône d’application et en tout petit. Un bon logo doit tenir dans les quatre.</p><div id="p"></div></main>
+</style></head><body><main><div class="o"><div><h1>Votre logo, en plus rond</h1><p>Six versions du logo d’origine. Chacune est montrée en grand, avec le nom sur fond bleu, en icône et en tout petit.</p></div><figure><img src="origine.svg" alt="Logo Kertizi d’origine : une goutte, deux demi-lunes, deux triangles et cinq points"><figcaption>L’original</figcaption></figure></div><div class="p" id="v"></div>
+<h1 class="h">Les pistes sans l’original</h1><p>Les six premières idées, pour comparer.</p><div class="p" id="p"></div></main>
 <script>{
 const t=(d,w,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,o=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
 // Lettrage dessiné, un seul trait rond. a = encre, c = accent
@@ -36,12 +38,27 @@ const arc=(u,v)=>{let d='';for(let i=u;i<=v;i++){const q=tr((i+240)%240);d+=(i==
 const SIG=[
 ['A. La spirale','La corde rangée du site. Très lisible en petit, mais beaucoup de marques ont déjà une spirale.',(a,c)=>t(sp,10,a)+o(fin[0],fin[1],7.500,c)],
 ['B. Le K souple','L’initiale, en deux gestes. Simple et sérieux, le plus classique des six.',(a,c)=>t('M26 16V84',13,a)+t('M28 54C48 54 62 42 70 20',13,a)+t('M46 51C58 56 66 68 72 84',13,a)+o(70,20,9,c)],
-['C. La maison d’un trait','Un foyer dessiné avec la corde du site. Le nom, l’image et le métier disent la même chose.',(a,c)=>t('M39 84H29Q19 84 19 74V49Q19 43 23.500 39L43 21Q50 15 57 21L76.500 39Q81 43 81 49V74Q81 84 71 84H67Q61 84 61 78V66A11 11 0 0 0 39 66V67',10.500,a)+o(39,68,7.500,c),1],
+['C. La maison d’un trait','Un foyer dessiné avec la corde du site. Le nom, l’image et le métier disent la même chose.',(a,c)=>t('M39 84H29Q19 84 19 74V49Q19 43 23.500 39L43 21Q50 15 57 21L76.500 39Q81 43 81 49V74Q81 84 71 84H67Q61 84 61 78V66A11 11 0 0 0 39 66V67',10.500,a)+o(39,68,7.500,c)],
 ['D. Le nœud','Le problème à défaire. Beau en grand, chargé en tout petit.',(a,c,f)=>t(arc(0,240),10,a)+[10, 90, 170].map(m=>t(arc(m-8,m+8),17,f).replace('round"','butt"')+t(arc(m-11,m+11),10,a)).join('')],
 ['E. Le foyer','Une arche et sa braise : la porte, la cheminée, l’accueil. Chaleureux et très simple.',(a,c)=>t('M17 84V49A33 33 0 0 1 83 49V84',10.500,a)+t('M36 84V51A14 14 0 0 1 64 51V84',10.500,a)+o(50,80,7.500,c)],
 ['F. Le nom seul','Un lettrage rond dessiné pour toi, avec deux points corail. En icône, il ne reste que le k.',null]];
-const $p=document.getElementById('p');
-$p.innerHTML=SIG.map(([n,d,f,av])=>{const g=(a,c,b)=>f?svg('4 4 92 92',f(a,c,b)):svg('-6 -6 40 72',t(L[0][0],9.500,a)+o(25,24,5.500,c)),B='#1b3ecb',C='#ff6b4a',W='#ffffff';
+// Le logo d'origine, redessiné. Repère 800 × 640, comme le fichier de départ.
+const tri=(P,k)=>{let d='';P.forEach((q,i)=>{const a=P[(i+2)%3],b=P[(i+1)%3],v=m=>{const l=Math.hypot(m[0]-q[0],m[1]-q[1]);return(q[0]+(m[0]-q[0])*k/l).toFixed(1)+' '+(q[1]+(m[1]-q[1])*k/l).toFixed(1)};d+=(i?'L':'M')+v(a)+'Q'+q.join(' ')+' '+v(b)});return d+'Z'};
+const lune=(x,cy,R,k,g)=>{const y=Math.sqrt(R*R-k*k);return`M${x} ${cy-R+k}V${cy+R-k}Q${x} ${cy+R} ${x-g*k} ${(cy+y).toFixed(1)}A${R} ${R} 0 0 ${g>0?1:0} ${x-g*k} ${(cy-y).toFixed(1)}Q${x} ${cy-R} ${x} ${cy-R+k}Z`};
+const gte=(x,y,h,c)=>`<path transform="translate(${x} ${y}) scale(${h/100})" d="M-6 5Q0 -3 6 5C16 20 33 46 33 66A33 33 0 0 1 -33 66C-33 46 -16 20 -6 5Z" fill="${c}"/>`;
+const pl=(d,c)=>`<path d="${d}" fill="${c}" stroke="${c}" stroke-width="16" stroke-linejoin="round"/>`;
+const cad=(k,cy,g)=>`<g transform="translate(50 50) scale(${k}) translate(-400 ${-cy})">${g}</g>`,pts=(P,r,c)=>P.map(q=>o(q[0],q[1],r,c)).join('');
+const G=[[400,172],[542,418],[258,418]],P4=[[300,178],[500,178],[300,500],[500,500]];
+const fid=(a,c)=>t(lune(196,338,166,34,1)+lune(604,338,166,34,-1)+tri(G,38),34,a)+t(tri([[346,474],[454,474],[400,560]],20),22,a)+gte(400,12,100,c)+pts([...P4,[400,640]],27,a);
+const arcs=(R,u)=>{const q=(w)=>`${(400+R*Math.cos(w)).toFixed(1)} ${(330+R*Math.sin(w)).toFixed(1)}`,z=u*Math.PI/180,H=Math.PI/2;return`M${q(-H+z)}A${R} ${R} 0 0 1 ${q(H-z)}M${q(H+z)}A${R} ${R} 0 0 1 ${q(-H-z)}`};
+const V=[
+['1. Fidèle','Tout est gardé. Traits plus épais, angles adoucis, espaces réguliers. C’est votre logo, en plus lisible.',(a,c)=>cad(.112,338,fid(a,c))],
+['2. Le cercle','Les demi-lunes s’ouvrent et entourent le reste. Le plus compact. En tout petit, la version 6 prend le relais.',(a,c)=>cad(.137,317,t(arcs(282,17),40,a)+t(tri([[400,172],[532,400],[268,400]],40),38,a)+pl(tri([[362,466],[438,466],[400,526]],14),a)+gte(400,-4,104,c)+pts([[286,214],[514,214],[286,476],[514,476],[400,612]],26,a)),1],
+['3. Plein','Les mêmes formes, remplies. Le plus fort de loin, parfait pour un tampon ou un autocollant.',(a,c)=>cad(.112,338,pl(lune(206,338,180,34,1)+lune(594,338,180,34,-1)+tri([[400,160],[548,424],[252,424]],34),a)+pl(tri([[346,470],[454,470],[400,558]],18),a)+gte(400,12,100,c)+pts([...P4,[400,640]],28,a))],
+['4. La goutte au cœur','La goutte descend dans le triangle et devient une flamme dans la maison. Plus large, moins haut.',(a,c)=>cad(.112,345,t(lune(190,345,166,34,1)+lune(610,345,166,34,-1)+tri([[400,140],[566,428],[234,428]],44),34,a)+gte(400,262,124,c)+pl(tri([[352,484],[448,484],[400,560]],18),a)+pts([[284,190],[516,190],[284,510],[516,510]],27,a))],
+['5. Le médaillon','La version fidèle dans une pastille. Prête pour une photo de profil ou un badge.',(a,c,b)=>o(50,50,46,a)+cad(.083,338,fid(b,c))],
+['6. L’essentiel','Deux demi-lunes, un triangle, la goutte. Sans les points, il reste net même minuscule.',(a,c)=>cad(.108,290,t(lune(212,330,186,44,1)+lune(588,330,186,44,-1)+tri([[400,214],[534,496],[266,496]],50),50,a)+gte(400,26,128,c))]];
+for(const[id,SS]of[['v',V],['p',SIG]])document.getElementById(id).innerHTML=SS.map(([n,d,f,av])=>{const g=(a,c,b)=>f?svg('4 4 92 92',f(a,c,b)):svg('-6 -6 40 72',t(L[0][0],9.500,a)+o(25,24,5.500,c)),B='#1b3ecb',C='#ff6b4a',W='#ffffff';
 const nom=(a,c,b)=>f?svg('0 0 346 92',`<g transform="translate(-4 -4)">${f(a,c,b)}</g><g transform="translate(118 17)">${mot(a,c)}</g>`,'nom'):svg('-6 -6 222 74',mot(a,c),'nom');
 return`<article class="${av?'av':''}"><div class="gd">${f?g(B,C,'#f4f6fa'):svg('-6 -6 222 74',mot(B,C)).replace('<svg','<svg style="height:96px"')}</div><div class="ap">${nom(W,C,B)}<div class="ic">${g(B,C,W)}</div></div><h2>${n}</h2><p>${d}</p><div class="pt">${g(B,C,W)}${g(B,C,W)}<span>En 32 et 18 pixels</span></div></article>`}).join('');
 }</script></body></html>
