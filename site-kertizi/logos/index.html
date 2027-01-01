@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Six logos pour Kertizi</title>
+<meta name="claude:search" content="Planche de six propositions de logo pour Kertizi : spirale, K souple, maison d’un seul trait, nœud, foyer et lettrage seul. Chaque piste est montrée en grand, avec le nom, en icône et en très petit. Formes rondes, bleu outremer et point corail sur blanc. Planche de marque à comparer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap">
+<style>
+:root{--b:#1b3ecb;--c:#ff6b4a;--n:#0c1230;--g:#59607a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#fff;color:var(--n);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1320px;margin:auto;padding:clamp(40px,6vw,80px) max(5vw,20px)}
+h1,h2,p{margin:0}h1{font-size:clamp(36px,5vw,66px);font-weight:500;letter-spacing:-.035em;line-height:1.04}
+main>p{max-width:60ch;margin-top:18px;color:var(--g)}
+#p{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:64px 32px;margin-top:clamp(36px,5vw,64px)}
+svg{display:block}
+.gd{background:#f4f6fa;border-radius:12px 12px 0 0;display:grid;place-items:center;height:290px}.gd svg{height:170px;max-width:84%}
+.ap{display:grid;grid-template-columns:1fr 92px;background:var(--b);border-radius:0 0 12px 12px;align-items:center;padding:20px 24px;gap:20px;height:112px}
+.ap .nom{height:42px;max-width:100%}
+.ic{width:72px;height:72px;border-radius:18px;background:#fff;display:grid;place-items:center;justify-self:end}.ic svg{height:50px;max-width:60px}
+h2{margin-top:22px;font-size:25px;font-weight:500;letter-spacing:-.02em}
+article p{margin-top:6px;color:var(--g)}
+.pt{display:flex;align-items:center;gap:18px;margin-top:16px;font-size:15px;color:var(--g)}
+.pt svg:nth-of-type(1){height:32px}.pt svg:nth-of-type(2){height:18px}
+.av h2::after{content:"Ma préférée";margin-left:12px;padding:5px 12px;border-radius:99px;background:var(--b);color:#fff;font-size:14px;letter-spacing:0;vertical-align:4px;display:inline-block;line-height:1.2}
+</style></head><body><main><h1>Six logos pour Kertizi</h1><p>Chaque piste est montrée en grand, avec le nom sur fond bleu, en icône d’application et en tout petit. Un bon logo doit tenir dans les quatre.</p><div id="p"></div></main>
+<script>{
+const t=(d,w,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,o=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+// Lettrage dessiné, un seul trait rond. a = encre, c = accent
+const L=[['M0 0V60M25 24L1 45M10 37L27 60',39],['M1 42H36A18 18 0 1 0 30.500 55',48],['M0 24V60M0 42A17 17 0 0 1 18 24',28],['M9 8V47A13 13 0 0 0 22 60H24M0 24H23',38],['M0 24V60',14,1],['M0 24H27L0 60H28',42],['M0 24V60',0,1]];
+const mot=(a,c,x=0)=>{let s='';for(const[d,w,p]of L){s+=`<g transform="translate(${x} 0)">${t(d,9.500,a)}${p?o(0,7,6.500,c):''}</g>`;x+=w}return s};
+const svg=(v,s,k='')=>`<svg class="${k}" viewBox="${v}" aria-hidden="true">${s}</svg>`;
+let sp='';for(let i=0;i<=150;i++){const a=i/150*Math.PI*2*2.6+.6,r=5+i/150*35;sp+=(i?'L':'M')+(50+Math.cos(a)*r).toFixed(2)+' '+(50+Math.sin(a)*r).toFixed(2)}
+const fin=sp.split('L').pop().split(' ').map(Number);
+const tr=i=>{const a=i/240*Math.PI*2;return[50+(Math.sin(a)+2*Math.sin(2*a))*12.6,54+(Math.cos(a)-2*Math.cos(2*a))*12.6]};
+const arc=(u,v)=>{let d='';for(let i=u;i<=v;i++){const q=tr((i+240)%240);d+=(i===u?'M':'L')+q[0].toFixed(2)+' '+q[1].toFixed(2)}return d};
+const SIG=[
+['A. La spirale','La corde rangée du site. Très lisible en petit, mais beaucoup de marques ont déjà une spirale.',(a,c)=>t(sp,10,a)+o(fin[0],fin[1],7.500,c)],
+['B. Le K souple','L’initiale, en deux gestes. Simple et sérieux, le plus classique des six.',(a,c)=>t('M26 16V84',13,a)+t('M28 54C48 54 62 42 70 20',13,a)+t('M46 51C58 56 66 68 72 84',13,a)+o(70,20,9,c)],
+['C. La maison d’un trait','Un foyer dessiné avec la corde du site. Le nom, l’image et le métier disent la même chose.',(a,c)=>t('M39 84H29Q19 84 19 74V49Q19 43 23.500 39L43 21Q50 15 57 21L76.500 39Q81 43 81 49V74Q81 84 71 84H67Q61 84 61 78V66A11 11 0 0 0 39 66V67',10.500,a)+o(39,68,7.500,c),1],
+['D. Le nœud','Le problème à défaire. Beau en grand, chargé en tout petit.',(a,c,f)=>t(arc(0,240),10,a)+[10, 90, 170].map(m=>t(arc(m-8,m+8),17,f).replace('round"','butt"')+t(arc(m-11,m+11),10,a)).join('')],
+['E. Le foyer','Une arche et sa braise : la porte, la cheminée, l’accueil. Chaleureux et très simple.',(a,c)=>t('M17 84V49A33 33 0 0 1 83 49V84',10.500,a)+t('M36 84V51A14 14 0 0 1 64 51V84',10.500,a)+o(50,80,7.500,c)],
+['F. Le nom seul','Un lettrage rond dessiné pour toi, avec deux points corail. En icône, il ne reste que le k.',null]];
+const $p=document.getElementById('p');
+$p.innerHTML=SIG.map(([n,d,f,av])=>{const g=(a,c,b)=>f?svg('4 4 92 92',f(a,c,b)):svg('-6 -6 40 72',t(L[0][0],9.500,a)+o(25,24,5.500,c)),B='#1b3ecb',C='#ff6b4a',W='#ffffff';
+const nom=(a,c,b)=>f?svg('0 0 346 92',`<g transform="translate(-4 -4)">${f(a,c,b)}</g><g transform="translate(118 17)">${mot(a,c)}</g>`,'nom'):svg('-6 -6 222 74',mot(a,c),'nom');
+return`<article class="${av?'av':''}"><div class="gd">${f?g(B,C,'#f4f6fa'):svg('-6 -6 222 74',mot(B,C)).replace('<svg','<svg style="height:96px"')}</div><div class="ap">${nom(W,C,B)}<div class="ic">${g(B,C,W)}</div></div><h2>${n}</h2><p>${d}</p><div class="pt">${g(B,C,W)}${g(B,C,W)}<span>En 32 et 18 pixels</span></div></article>`}).join('');
+}</script></body></html>
