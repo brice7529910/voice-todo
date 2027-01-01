@@ -2,77 +2,74 @@
 <html lang="fr"><head><meta charset="utf-8"><title>Groumf, burgers à emporter</title>
 <meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-@font-face{font-family:Titan;src:url(polices/titan-one.woff2);font-display:swap}
+@font-face{font-family:Big;src:url(polices/big-shoulders.woff2);font-weight:100 900;font-display:swap}
 @font-face{font-family:Outfit;src:url(polices/outfit.woff2);font-weight:100 900;font-display:swap}
-:root{--j:#ffc61a;--r:#d3260f;--n:#2b1107}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;color-scheme:light;background:var(--j);color:var(--n);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul{margin:0;padding:0;list-style:none}h1,h2,h3{font-family:Titan,Impact,sans-serif;font-weight:400;line-height:1;text-wrap:balance}
-button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--n);outline-offset:3px}
-.demo{background:var(--n);color:#ffe9b0;text-align:center;font-size:14px;padding:7px 16px}
-nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:26px;padding:10px 5vw;background:var(--j)}
-nav b{font:400 30px/1 Titan,Impact,sans-serif;color:var(--r);margin-right:auto}nav a{color:inherit;font-weight:600;text-decoration:none;padding:10px 0}
-.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:0;border-radius:99px;background:var(--r);color:#fff;font-weight:700}.pill:hover{background:#a81a07}
-.hero{display:grid;grid-template-columns:5fr 6fr;gap:20px 4vw;align-items:center;max-width:1300px;margin:auto;padding:26px 5vw 60px;min-height:min(680px,86vh)}
-h1{font-size:clamp(46px,6.6vw,92px);color:var(--r)}.hero p{max-width:34ch;margin:20px 0 24px;font-size:20px}
-#ing{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}#ing button{min-height:44px;padding:8px 16px;border:2px solid var(--n);border-radius:99px;background:none;font-weight:600}#ing [aria-pressed=true]{background:var(--n);color:#ffe9b0}
-#grand{position:relative;width:min(100%,620px);aspect-ratio:1/.98;margin:auto}#grand::before{content:"";position:absolute;left:10%;right:10%;bottom:9%;height:8%;border-radius:50%;background:#7a3c0055;filter:blur(14px)}#grand img{position:absolute;left:0;bottom:0;width:100%;transform:translateY(var(--y));transition:transform .5s cubic-bezier(.3,1.45,.5,1)}#grand img.tombe{animation:tombe .55s cubic-bezier(.35,1.5,.55,1) both;animation-delay:var(--d,0s)}@keyframes tombe{from{transform:translateY(calc(var(--y) - 130%));opacity:0}40%{opacity:1}}@media(hover:hover){#grand:hover img{transform:translateY(calc(var(--y) - var(--i)*6%))}}
-.menu{background:#fff;border-radius:44px 44px 0 0;padding:64px 5vw 90px}.w{max-width:1200px;margin:auto}
-h2{font-size:clamp(34px,4.6vw,58px)}
-#cat{display:flex;gap:8px;overflow-x:auto;margin:26px -5vw 30px;padding:4px 5vw;scrollbar-width:none}#cat button{flex:none;min-height:46px;padding:8px 22px;border:0;border-radius:99px;background:#fff0c2;font-weight:600}#cat [aria-pressed=true]{background:var(--n);color:#fff}
-#plats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
-.pl{display:flex;flex-direction:column;border-radius:26px;background:#fff4d2;padding:20px}.pl img{width:100%;height:auto;aspect-ratio:520/375;margin-bottom:16px;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}.pl:hover img{transform:translateY(-6px) scale(1.05) rotate(-2deg)}.pl h3{font-size:23px}.pl p{margin:8px 0;font-size:16px;line-height:1.4}.pl small{font-size:14px;color:#7a4a2c}
-.pl div{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:16px}.pl strong{font-size:22px;font-weight:700}
-.cmd{background:var(--r);color:#fff;padding:64px 5vw 80px}.cmd .w{display:grid;grid-template-columns:5fr 6fr;gap:36px 6vw}.cmd p{margin-top:14px;max-width:38ch}
-#t{background:#fff;color:var(--n);border-radius:26px;padding:24px}.li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:2px dashed #ecd9ab}.q{display:flex;align-items:center;gap:8px}.q button{width:44px;height:44px;border:0;border-radius:50%;background:#fff0c2;font-size:22px;line-height:1}
-.li b,.tot{font-variant-numeric:tabular-nums}.tot{display:flex;justify-content:space-between;font-size:26px;font-weight:700;padding:18px 0}label{display:block;font-weight:600;margin-bottom:16px}select{display:block;width:100%;min-height:50px;margin-top:6px;padding:8px 14px;border:2px solid var(--n);border-radius:14px;background:#fff;color:var(--n);font:600 17px Outfit,sans-serif}#t .pill{width:100%}
-footer{background:var(--n);color:#ffe9b0;padding:30px 5vw 90px}footer .w{display:flex;flex-wrap:wrap;gap:8px 40px}
-#bas{position:fixed;left:50%;bottom:16px;translate:-50% 0;z-index:6;background:var(--n);white-space:nowrap;box-shadow:0 8px 26px #0005}#bas[hidden]{display:none}
-@media(max-width:800px){nav a{display:none}.hero{grid-template-columns:minmax(0,1fr);padding-top:14px}#grand{order:-1;width:min(78%,330px)}.cmd .w{grid-template-columns:minmax(0,1fr)}.hero p{margin:12px 0 18px;font-size:18px}}
+:root{--n:#140d09;--c:#f8ead2;--m:#ffb31a;--g:clamp(20px,5vw,76px)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;color-scheme:dark;background:var(--n);color:var(--c);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Big,Impact,sans-serif;font-weight:900;line-height:.9;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--m);outline-offset:3px}
+.demo{background:var(--m);color:var(--n);text-align:center;font-size:14px;font-weight:500;padding:7px 16px}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:30px;height:68px;padding:0 var(--g);background:#140d09f2}
+nav b{font:900 36px/1 Big,Impact,sans-serif;color:var(--m);margin-right:auto}nav a{color:inherit;text-decoration:none;padding:12px 0}nav a:hover{color:var(--m)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:0;border-radius:6px;background:var(--m);color:var(--n);font-weight:700;text-decoration:none;transition:background .2s}.pill:hover{background:#ffd06b}
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;min-height:min(940px,calc(100svh - 104px));padding:40px var(--g)}
+.hero picture{position:absolute;inset:0}.hero img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;animation:entre 1.6s cubic-bezier(.2,.7,.2,1) both}@keyframes entre{from{transform:scale(1.09);filter:brightness(.35)}}
+.hero div{position:relative;max-width:min(620px,50%)}h1{font-size:clamp(62px,9vw,142px);line-height:.84}.hero p{max-width:30ch;margin:24px 0 28px;font-size:20px}.hero small{display:block;margin-top:22px;font-size:16px;color:#dcc7a5}
+section{padding:clamp(64px,8vw,120px) var(--g)}.w{max-width:1320px;margin:auto}h2{font-size:clamp(50px,6.4vw,98px)}
+.haut{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px 40px;margin-bottom:38px}
+#cat{display:flex;gap:26px}#cat button{min-height:46px;padding:0;border:0;border-bottom:3px solid transparent;background:none;font-size:18px;color:#dcc7a5}#cat [aria-pressed=true]{border-color:var(--m);color:var(--c)}
+#plats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 28px}
+.pl{display:flex;flex-direction:column}.ph{overflow:hidden;border-radius:6px;aspect-ratio:1;background:#22160f}.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}.pl:hover .ph img{transform:scale(1.06)}
+.pl h3{display:flex;justify-content:space-between;gap:12px;margin-top:20px;font-size:34px}.pl h3 span{color:var(--m);white-space:nowrap}.pl p{margin-top:9px}.pl small{font-size:15px;color:#c9b18c}.pl .pill{align-self:start;margin-top:16px;background:none;box-shadow:inset 0 0 0 2px var(--m);color:var(--m)}.pl .pill:hover{background:var(--m);color:var(--n)}
+#aussi{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}#aussi div{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid #4a3423}#aussi b{margin-left:auto;font-weight:500;white-space:nowrap}#aussi button{flex:none;width:44px;height:44px;border:2px solid var(--m);border-radius:6px;background:none;color:var(--m);font-size:24px;line-height:1}#aussi button:hover{background:var(--m);color:var(--n)}
+.perso{background:var(--m);color:var(--n)}.perso .w{display:grid;grid-template-columns:5fr 7fr;gap:40px 6vw;align-items:end}.perso p{margin-top:18px;max-width:34ch;font-size:19px}.perso .pill{margin-top:28px;background:var(--n);color:var(--c)}.perso .pill:hover{background:#3a2517}
+#ing button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:62px;padding:4px 0;border:0;border-bottom:2px solid var(--n);background:none;text-align:left;font:900 clamp(32px,3.6vw,52px)/1 Big,Impact,sans-serif;opacity:.42;transition:opacity .2s,padding .3s}#ing button:hover{opacity:.75}#ing [aria-pressed=true]{opacity:1;padding-left:14px}#ing small{font:500 17px Outfit,sans-serif}
+.cmd .w{display:grid;grid-template-columns:5fr 6fr;gap:36px 6vw}.cmd p{margin-top:16px;max-width:38ch}
+#t{background:var(--c);color:var(--n);color-scheme:light;border-radius:6px;padding:26px}#t h3{font-size:38px}.li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #d2bd98}.q{display:flex;align-items:center;gap:8px}.q button{width:44px;height:44px;border:0;border-radius:6px;background:#ead7b4;font-size:22px;line-height:1}
+.li b,.tot{font-variant-numeric:tabular-nums}.tot{display:flex;justify-content:space-between;font-size:26px;font-weight:700;padding:18px 0}label{display:block;font-weight:600;margin-bottom:16px}select{display:block;width:100%;min-height:50px;margin-top:6px;padding:8px 14px;border:2px solid var(--n);border-radius:6px;background:#fff;color:var(--n);font:600 17px Outfit,sans-serif}#t .pill{width:100%}
+footer{border-top:1px solid #4a3423;padding:34px var(--g) 96px;color:#dcc7a5}footer .w{display:flex;flex-wrap:wrap;gap:8px 40px}
+#bas{position:fixed;left:50%;bottom:16px;translate:-50% 0;z-index:6;white-space:nowrap;box-shadow:0 8px 30px #000a}#bas[hidden]{display:none}
+@media(max-width:900px){#plats{grid-template-columns:repeat(2,minmax(0,1fr))}#aussi,.perso .w,.cmd .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){nav a{display:none}.hero{align-items:end;min-height:calc(100svh - 124px);padding-bottom:34px}.hero picture{inset:0 0 auto}.hero picture::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(#140d0900,#140d09)}.hero img{display:block;height:auto;max-height:58svh}.hero div{z-index:1;max-width:none}.hero p{margin:14px 0 20px;font-size:18px}#plats{grid-template-columns:minmax(0,1fr)}#cat{gap:20px}#cat button{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <p class="demo">Site de démonstration. Ce restaurant est inventé, aucune commande n’est envoyée.</p>
-<nav><b>Groumf</b><a href="#carte">La carte</a><a href="#commande">Ma commande</a><a href="#infos">Horaires</a></nav>
-<header class="hero"><div><h1>Empilez, on s’occupe du reste</h1><p>Choisissez ce qu’on met dedans. Votre burger est prêt à l’heure que vous voulez.</p><div id="ing" role="group" aria-label="Ingrédients"></div><button class="pill" id="aj">Ajouter</button></div><div id="grand" role="img" aria-label="Votre burger"></div></header>
-<main><section class="menu" id="carte"><div class="w"><h2>La carte</h2><div id="cat" role="group" aria-label="Catégories"></div><div id="plats"></div></div></section>
+<nav><b>Groumf</b><a href="#carte">La carte</a><a href="#perso">Composer</a><a href="#commande">Ma commande</a></nav>
+<header class="hero"><picture><source media="(max-width:700px)" srcset="img/burger-m.webp"><img src="img/burger.webp" alt="Un burger à deux steaks, fromage fondu et pain brioché"></picture><div><h1>Ça va couler sur les doigts</h1><p>Steak écrasé sur la plaque, pain toasté au beurre. Commandez, c’est prêt à votre heure.</p><a class="pill" href="#carte">Voir la carte</a><small>Ouvert du mardi au dimanche, midi et soir</small></div></header>
+<main><section id="carte"><div class="w"><div class="haut"><h2>La carte</h2><div id="cat" role="group" aria-label="Catégories"></div></div><div id="plats"></div><div id="aussi"></div></div></section>
+<section class="perso" id="perso"><div class="w"><div><h2>Ou faites le vôtre</h2><p>Touchez ce que vous voulez dedans. Le prix suit.</p><button class="pill" id="aj">Ajouter</button></div><div id="ing" role="group" aria-label="Ingrédients"></div></div></section>
 <section class="cmd" id="commande"><div class="w"><div><h2>Votre commande</h2><p>Payez au comptoir en venant la chercher. Un changement ? Appelez-nous, on décroche.</p></div><div id="t" aria-live="polite"></div></div></section></main>
-<footer id="infos"><div class="w"><span>Du mardi au dimanche, 11 h 30 à 14 h et 18 h 30 à 22 h</span><span>Port de plaisance, face aux bateaux</span><span>Allergènes affichés sous chaque plat</span></div></footer>
-<a class="pill" id="bas" href="#commande" hidden style="text-decoration:none"></a>
+<footer><div class="w"><span>11 h 30 à 14 h et 18 h 30 à 22 h</span><span>Port de plaisance, face aux bateaux</span><span>Allergènes affichés sous chaque plat</span></div></footer>
+<a class="pill" id="bas" href="#commande" hidden></a>
 <script>{
 const $=i=>document.getElementById(i),eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
-// Chaque couche monte de tant, en centièmes de la largeur.
-const C={bas:8.5,salade:4.5,steak:8.5,poulet:9.5,fromage:1.7,tomate:4.5,oignon:2.2,haut:0};
-const ph=n=>`<img src="img/${n}.webp" alt="" width="520" height="375" loading="lazy">`;
 const CARTE=[
-['b','Le Groumf','Steak, fromage, salade, oignon rouge.','Gluten, lait, œuf',9.5,ph('groumf')],
-['b','Le Double','Deux steaks, deux fromages. Prévoyez une sieste.','Gluten, lait, œuf',12.5,ph('double')],
-['b','Le Poulet','Poulet croustillant, salade, tomate.','Gluten, œuf, moutarde',10,ph('coq')],
-['b','Le Potager','Galette de blé noir, fromage, tomate, salade.','Gluten, lait',9.5,ph('potager')],
-['a','Frites maison','Coupées ce matin, cuites deux fois.','Aucun allergène',3.5,ph('frites')],
-['a','Croustillants','Cinq bouchées de poulet, sauce au choix.','Gluten, œuf',6,ph('croustillants')],
-['d','Limonade','Citron, peu sucrée, 33 cl.','Aucun allergène',3,ph('limonade')],
-['d','Cola breton','33 cl, bien frais.','Aucun allergène',3,ph('cola')],
-['d','Glace vanille','Pépites de chocolat par-dessus.','Lait, soja',4,ph('glace')]];
-const CAT=[['','Tout'],['b','Burgers'],['a','À côté'],['d','Boissons et desserts']];
-const ING=[['salade','Salade',0],['steak','Steak',0],['fromage','Fromage',1],['tomate','Tomate',.5],['oignon','Oignon',.5],['poulet','Poulet',3]],ordre=['salade','steak','poulet','fromage','tomate','oignon'];
+['b','Le Groumf','Steak, cheddar, salade, oignon rouge.','Gluten, lait, œuf',9.5,'groumf'],
+['b','Le Double','Deux steaks, deux cheddars. Prévoyez une sieste.','Gluten, lait, œuf',12.5,'double'],
+['b','Le Poulet','Poulet croustillant, chou croquant, pickles.','Gluten, œuf, moutarde',10,'poulet'],
+['a','Frites maison','Coupées ce matin, cuites deux fois.','Aucun allergène',3.5,'frites'],
+['a','Croustillants','Cinq filets de poulet, sauce au choix.','Gluten, œuf, moutarde',6,'croustillants'],
+['a','Limonade','Citron pressé, menthe, 33 cl.','Aucun allergène',3,'limonade']];
+const AUSSI=[['Cola breton, 33 cl',3],['Glace vanille',4],['Sauce en plus',.5]];
+const CAT=[['','Tout'],['b','Burgers'],['a','À côté']];
+const ING=[['salade','Salade',0],['steak','Steak',0],['fromage','Cheddar',1],['tomate','Tomate',.5],['oignon','Oignon',.5],['poulet','Poulet',3]];
 let choisi=new Set(['salade','steak','fromage','tomate']),cat='',heure='19 h 00';const pan=new Map();
 const prix=()=>7.5+ING.reduce((a,x)=>a+(choisi.has(x[0])?x[2]:0),0);
-$('ing').innerHTML=ING.map(x=>`<button type="button" data-k="${x[0]}">${x[1]}</button>`).join('');
-const burger=()=>{const g=$('grand'),l=['bas',...ordre.filter(k=>choisi.has(k)),'haut'],neuf=!g.children.length;let y=0;
-[...g.children].forEach(i=>l.includes(i.dataset.k)||i.remove());
-l.forEach((k,n)=>{let i=g.querySelector(`[data-k=${k}]`);if(!i){i=new Image;i.src=`img/b-${k}.webp`;i.alt='';i.dataset.k=k;i.className='tombe';i.onanimationend=()=>i.classList.remove('tombe');if(neuf)i.style.setProperty('--d',n*.11+'s')}i.style.zIndex=n;i.style.setProperty('--y',-y/.62+6+'%');i.style.setProperty('--i',n);if(i.parentNode!==g)g.append(i);y+=C[k]});
-$('ing').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',choisi.has(b.dataset.k)));$('aj').textContent='Ajouter mon burger, '+eur(prix())};
-$('ing').onclick=e=>{const k=e.target.dataset.k;if(k){choisi.has(k)?choisi.delete(k):choisi.add(k);burger()}};
+$('ing').innerHTML=ING.map(x=>`<button type="button" data-k="${x[0]}">${x[1]}<small>${x[2]?'+ '+eur(x[2]):'compris'}</small></button>`).join('');
+const burger=()=>{$('ing').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',choisi.has(b.dataset.k)));$('aj').textContent='Ajouter mon burger, '+eur(prix())};
+$('ing').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k){choisi.has(k)?choisi.delete(k):choisi.add(k);burger()}};
 const ajoute=(n,p,d)=>{const x=pan.get(n)||{p,q:0};x.q+=d;x.q>0?pan.set(n,x):pan.delete(n);ticket()};
 $('aj').onclick=()=>{const l=ING.filter(x=>choisi.has(x[0])).map(x=>x[1].toLowerCase()).join(', ');ajoute('Mon burger'+(l?' : '+l:' tout nu'),prix(),1)};
-const carte=()=>{$('cat').innerHTML=CAT.map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${c[0]===cat}">${c[1]}</button>`).join('');$('plats').innerHTML=CARTE.map((x,i)=>cat&&x[0]!==cat?'':`<article class="pl">${x[5]}<h3>${x[1]}</h3><p>${x[2]}</p><small>${x[3]}</small><div><strong>${eur(x[4])}</strong><button class="pill" data-i="${i}" aria-label="Ajouter ${x[1]}">Ajouter</button></div></article>`).join('')};
+const carte=()=>{$('cat').innerHTML=CAT.map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${c[0]===cat}">${c[1]}</button>`).join('');$('plats').innerHTML=CARTE.map((x,i)=>cat&&x[0]!==cat?'':`<article class="pl"><div class="ph"><img src="img/p-${x[5]}.webp" alt="" width="700" height="700" loading="lazy"></div><h3>${x[1]}<span>${eur(x[4])}</span></h3><p>${x[2]}</p><small>${x[3]}</small><button class="pill" data-i="${i}" aria-label="Ajouter ${x[1]}">Ajouter</button></article>`).join('')};
 $('cat').onclick=e=>{if(e.target.dataset.c!==undefined&&e.target.id!=='cat'){cat=e.target.dataset.c;carte();$('cat').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
 $('plats').onclick=e=>{const i=e.target.dataset.i;if(i)ajoute(CARTE[i][1],CARTE[i][4],1)};
+$('aussi').innerHTML=AUSSI.map((x,i)=>`<div>${x[0]}<b>${eur(x[1])}</b><button type="button" data-i="${i}" aria-label="Ajouter ${x[0]}">+</button></div>`).join('');$('aussi').onclick=e=>{const x=AUSSI[e.target.dataset.i];if(x)ajoute(x[0],x[1],1)};
 const H=['18 h 30','18 h 45','19 h 00','19 h 15','19 h 30','19 h 45','20 h 00','20 h 30','21 h 00'];
 const ticket=()=>{const l=[...pan],n=l.reduce((a,x)=>a+x[1].q,0),s=l.reduce((a,x)=>a+x[1].q*x[1].p,0);$('bas').hidden=!n;$('bas').textContent=`Ma commande (${n}), ${eur(s)}`;
-$('t').innerHTML=n?l.map(([k,x],i)=>`<div class="li"><span>${k}</span><div class="q"><button type="button" data-l="${i}" data-d="-1" aria-label="Retirer un">−</button>${x.q}<button type="button" data-l="${i}" data-d="1" aria-label="Ajouter un">+</button></div><b>${eur(x.p*x.q)}</b></div>`).join('')+`<div class="tot"><span>Total</span><span>${eur(s)}</span></div><label for="h">Je passe à<select id="h">${H.map(h=>`<option${h===heure?' selected':''}>${h}</option>`).join('')}</select></label><button class="pill" id="ok">Commander</button>`:'<h3 style="font-size:26px">Rien pour l’instant</h3><p>Ajoutez un burger, il apparaîtra ici.</p>'};
+$('t').innerHTML=n?l.map(([k,x],i)=>`<div class="li"><span>${k}</span><div class="q"><button type="button" data-l="${i}" data-d="-1" aria-label="Retirer un">−</button>${x.q}<button type="button" data-l="${i}" data-d="1" aria-label="Ajouter un">+</button></div><b>${eur(x.p*x.q)}</b></div>`).join('')+`<div class="tot"><span>Total</span><span>${eur(s)}</span></div><label for="h">Je passe à<select id="h">${H.map(h=>`<option${h===heure?' selected':''}>${h}</option>`).join('')}</select></label><button class="pill" id="ok">Commander</button>`:'<h3>Rien pour l’instant</h3><p>Ajoutez un burger, il apparaîtra ici.</p>'};
 $('t').onchange=e=>heure=e.target.value;
-$('t').onclick=e=>{const d=e.target.dataset;if(d.d){const[k,x]=[...pan][d.l];ajoute(k,x.p,+d.d)}else if(e.target.id==='ok'){pan.clear();$('bas').hidden=true;$('t').innerHTML=`<h3 style="font-size:30px;color:var(--r)">C’est noté pour ${heure}</h3><p>Dans la vraie vie, la cuisine recevrait votre commande à cet instant. Ici, c’est une démonstration : rien n’est parti.</p>`}};
+$('t').onclick=e=>{const d=e.target.dataset;if(d.d){const[k,x]=[...pan][d.l];ajoute(k,x.p,+d.d)}else if(e.target.id==='ok'){pan.clear();$('bas').hidden=true;$('t').innerHTML=`<h3 >C’est noté pour ${heure}</h3><p>Dans la vraie vie, la cuisine recevrait votre commande à cet instant. Ici, c’est une démonstration : rien n’est parti.</p>`}};
 const voit=new IntersectionObserver(x=>$('bas').style.visibility=x[0].isIntersecting?'hidden':'');voit.observe($('commande'));
 burger();carte();ticket();
 }</script></body></html>
