@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Kertizi, solutions sur mesure</title>
-<meta name="claude:search" content="Site vitrine de Kertizi, solutions sur mesure en Bretagne. Une corde bleue en 3D, emmêlée, se range en spirale au défilement, réagit au curseur et dessine chaque étape de la méthode. Deux jeux réalisés, trois démonstrations à manipuler (devis, carte, réponses). Le visiteur filtre les services par profil (commerce, artisan, tourisme, association, particulier), en choisit plusieurs et prépare son message. Fond blanc, bleu outremer, très épuré. Landing page de création de sites, applications et automatisations.">
+<meta name="claude:search" content="Site vitrine de Kertizi, solutions sur mesure en Bretagne. Une corde bleue en 3D, emmêlée, se range en spirale au défilement, réagit au curseur et dessine chaque étape de la méthode. Deux jeux réalisés, trois démonstrations à manipuler (devis, carte, réponses). Le visiteur filtre les services par profil (commerce, artisan, tourisme, association, particulier), ouvre la fiche de chacun (cas concret, contenu, limites) et prépare son message. Fond blanc, bleu outremer, très épuré. Landing page de création de sites, applications et automatisations.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSI0IDQgOTIgOTIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJLZXJ0aXppIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MCA1MCkgc2NhbGUoMC4xMDgpIHRyYW5zbGF0ZSgtNDAwIC0yOTApIj48cGF0aCBkPSJNMjEyIDE4OFY0NzJRMjEyIDUxNiAxNjggNTEwLjdBMTg2IDE4NiAwIDAgMSAxNjggMTQ5LjNRMjEyIDE0NCAyMTIgMTg4Wk01ODggMTg4VjQ3MlE1ODggNTE2IDYzMiA1MTAuN0ExODYgMTg2IDAgMCAwIDYzMiAxNDkuM1E1ODggMTQ0IDU4OCAxODhaTTM3OC41IDI1OS4yUTQwMCAyMTQgNDIxLjUgMjU5LjJMNTEyLjUgNDUwLjhRNTM0IDQ5NiA0ODQuMCA0OTYuMEwzMTYuMCA0OTYuMFEyNjYgNDk2IDI4Ny41IDQ1MC44WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWIzZWNiIiBzdHJva2Utd2lkdGg9IjUwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjwvcGF0aD48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MDAgMjYpIHNjYWxlKDEuMjgpIiBkPSJNLTYgNVEwIC0zIDYgNUMxNiAyMCAzMyA0NiAzMyA2NkEzMyAzMyAwIDAgMSAtMzMgNjZDLTMzIDQ2IC0xNiAyMCAtNiA1WiIgZmlsbD0iI2ZmNmI0YSI+PC9wYXRoPjwvZz48L3N2Zz4=">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Sites internet, applications, automatisations et coups de main numériques, pour les professionnels et les particuliers.">
@@ -53,17 +53,25 @@ nav .nom{margin-right:auto;font-size:25px}
 #dit{min-height:2.5em;margin-bottom:clamp(34px,4vw,56px);max-width:24ch;font-size:clamp(26px,3vw,42px);line-height:1.18;letter-spacing:-.03em;color:var(--bleu);text-wrap:balance}
 .gr{display:grid;grid-template-columns:3fr 9fr;gap:20px 4vw;padding:34px 0 40px;border-top:1px solid var(--encre)}
 .gr h3{font-size:27px}
-.gr ul{display:grid;grid-template-columns:1fr 1fr;gap:0 4vw}
-.sv{display:grid;grid-template-columns:1fr 34px;gap:4px 18px;width:100%;height:100%;align-content:start;padding:16px 0 20px;border:0;border-bottom:1px solid var(--trait);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.gr ul{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:0 4vw}
+.sv{display:grid;grid-template-columns:1fr 34px;gap:4px 18px;width:100%;align-content:start;padding:16px 0 20px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .sv b{font-size:19px;font-weight:500;letter-spacing:-.015em;line-height:1.3;transition:color .25s}
 .sv span{color:var(--gris);font-size:16px;line-height:1.5}
 .sv i{grid-column:2;grid-row:1/3;position:relative;width:34px;height:34px;border:1px solid #c5cad8;border-radius:50%;transition:background .25s,border-color .25s,transform .4s var(--e)}
 .sv i::before,.sv i::after{content:"";position:absolute;inset:16px 10px 15px;background:var(--bleu);transition:background .25s}
 .sv i::after{transform:rotate(90deg)}
 .sv:hover b{color:var(--bleu)}.sv:hover i{border-color:var(--bleu)}
-.sv[aria-pressed=true] i{background:var(--bleu);border-color:var(--bleu);transform:rotate(45deg)}
-.sv[aria-pressed=true] i::before,.sv[aria-pressed=true] i::after{background:#fff}
-.sv[aria-pressed=true] b{color:var(--bleu)}
+.gr li[data-q]{border-bottom:1px solid var(--trait)}
+.sv i::before,.sv i::after{transition:transform .35s var(--e)}
+.sv[aria-expanded=true] i::after{transform:none}.sv[aria-expanded=true] b,.pris .sv b{color:var(--bleu)}
+.pris .sv i{background:var(--bleu);border-color:var(--bleu)}.pris .sv i::before,.pris .sv i::after{background:#fff}
+.fi{padding:2px 0 28px}.fi[hidden]{display:none}.fi p{font-size:16px;line-height:1.55;color:var(--gris)}
+.fi .cas{padding:16px 18px;border-radius:8px;background:#f4f6fa;color:var(--encre)}
+.fi h4{margin:20px 0 8px;font-size:16px;font-weight:500}
+.fi ol{margin:0 0 16px;padding:0;list-style:none}.fi ol li{position:relative;padding:5px 0 5px 24px;font-size:16px;line-height:1.5}
+.fi ol li::before{content:"";position:absolute;left:3px;top:13px;width:8px;height:8px;border-radius:50%;background:#ff6b4a}
+.aj{min-height:46px;margin-top:18px;padding:10px 20px;border:1px solid var(--bleu);border-radius:24px;background:#fff;color:var(--bleu);font:500 16px/1.3 Onest,system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.aj:hover,.aj[aria-pressed=true]{background:var(--bleu);color:#fff}
 #panier{position:fixed;z-index:9;left:50%;bottom:max(18px,env(safe-area-inset-bottom));translate:-50% 0;white-space:nowrap;box-shadow:0 10px 34px #0c123040;transition:transform .5s var(--e),visibility .5s,background .25s}
 #panier[data-n="0"],#panier.loin{transform:translateY(110px);visibility:hidden}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
@@ -193,6 +201,7 @@ footer{align-items:center;background:var(--bleu);color:#fff}footer .nom img{heig
 <a class="btn" id="panier" href="#contact" data-n="0"></a>
 
 <script src="js/three.min.js"></script><script src="js/corde.js"></script>
+<script src="js/services.js"></script>
 <script>{
 // Adresse de contact publique : à renseigner ici, le formulaire ouvrira alors la messagerie du visiteur.
 const EMAIL='';
@@ -203,42 +212,6 @@ const PROFILS=[['','Tout voir','Choisissez votre profil, ou piochez directement 
 ['t','Camping et tourisme','« Le téléphone sonne toute la journée pour les mêmes dix questions. »'],
 ['s','Association et établissement','« On saisit la même information à trois endroits différents. »'],
 ['p','Particulier','« J’ai une idée, mais je ne sais pas par où commencer. »']];
-// Services : nom, description, profils concernés.
-const SERVICES=[
-['Sites internet',[
-['Création de site','Un site clair et rapide, lisible sur téléphone.','catsp'],
-['Reprise de site','Il a vieilli ou ne marche plus : je le répare ou je le refais.','cats'],
-['Boutique en ligne','Vendre à distance ou faire retirer sur place.','ca'],
-['Réservation et rendez-vous','Vos clients choisissent un créneau, vous recevez l’essentiel.','cats'],
-['Entretien du site','Mises à jour, nouveaux textes, photos, sauvegardes.','cats'],
-['Page pour un événement','Mariage, fête, cousinade : infos, réponses et photos au même endroit.','sp']]],
-['Applications et jeux',[
-['Application sur mesure','Une idée, un besoin précis : je la construis avec vous.','catsp'],
-['Outil interne','Stock, planning, matériel : un écran simple pour l’équipe.','cats'],
-['Jeu de piste et visite','Un lieu à découvrir en jouant, sur téléphone.','ts'],
-['Menu ou livret par QR code','La carte, les infos pratiques, toujours à jour.','ct'],
-['Jeu personnalisé','Une enquête ou un quiz bâti sur votre famille ou vos amis.','p']]],
-['Être visible',[
-['Point sur votre visibilité','Ce que les gens trouvent sur vous, et quoi corriger.','cats'],
-['Fiche Google','Horaires, photos, description : tout est juste et complet.','cat'],
-['Réponses aux avis','Des réponses posées, prêtes à relire et publier.','cat'],
-['Réseaux sociaux','Un calendrier, des textes et des visuels d’avance.','cats'],
-['Affiches, flyers et cartes','Des supports propres, prêts à imprimer.','catsp'],
-['Textes en plusieurs langues','Site, menu, livret d’accueil pour vos visiteurs étrangers.','ct']]],
-['Gagner du temps',[
-['Devis et relances','Un brouillon prêt le jour même, un rappel si ça traîne.','ca'],
-['Mails et réponses types','Les questions qui reviennent ont déjà leur réponse.','cats'],
-['Saisies automatiques','Une information entrée une fois, recopiée partout.','cats'],
-['Tableaux de bord','Vos chiffres utiles sur une page, dans Excel ou en ligne.','cats'],
-['Comptes rendus et courriers','Vous dictez, le document sort propre, à relire.','as'],
-['Papiers et photos classés','Tout retrouver, sans y passer ses dimanches.','asp']]],
-['Être accompagné',[
-['Débuter avec l’IA','Des usages concrets, sur vos propres exemples.','catsp'],
-['Choisir ses outils','Ce qu’il vous faut, et ce que vous payez pour rien.','cats'],
-['Coup de main numérique','Téléphone, comptes, sauvegardes : on remet de l’ordre ensemble.','p'],
-['CV et candidatures','Un CV net, une lettre qui vous ressemble.','p'],
-['Vendre ses objets','Des annonces bien écrites, avec de bonnes photos.','p'],
-['Carnet de voyage','Votre itinéraire et vos réservations dans une seule page.','p']]]];
 // Témoignages : uniquement de vrais clients, avec leur accord. La rubrique apparaît dès le premier.
 // Exemple de ligne : {texte:'…',nom:'…',role:'…',service:'mars 2027',publie:'2 avril 2027'}
 const AVIS=[];
@@ -273,20 +246,23 @@ demo();
 
 $('choix').innerHTML=PROFILS.map(p=>`<button type="button" id="p-${p[0]||'tous'}" data-p="${p[0]}">${p[1]}</button>`).join('');
 let n=0;
-$('grille').innerHTML=SERVICES.map(g=>`<div class="gr"><h3>${g[0]}</h3><ul>${g[1].map(s=>`<li data-q="${s[2]}" style="view-transition-name:s${n}"><button type="button" class="sv" id="s${n++}" data-n="${s[0]}"><b>${s[0]}</b><span>${s[1]}</span><i></i></button></li>`).join('')}</ul></div>`).join('');
+$('grille').innerHTML=SERVICES.map(g=>`<div class="gr"><h3>${g[0]}</h3><ul>${g[1].map(s=>`<li data-q="${s[2]}" style="view-transition-name:s${n}"><button type="button" class="sv" id="s${n}" aria-expanded="false" aria-controls="f${n}" data-o="${s[0]}"><b>${s[0]}</b><span>${s[1]}</span><i></i></button><div class="fi" id="f${n++}" hidden><p class="cas">${s[3]}</p><h4>Ce que vous recevez</h4><ol>${s[4].map(x=>`<li>${x}</li>`).join('')}</ol><p>${s[5]}</p><button type="button" class="aj" data-n="${s[0]}" aria-pressed="false">Ajouter à ma demande</button></div></li>`).join('')}</ul></div>`).join('');
 
 const filtre=p=>{profil=p;document.querySelectorAll('#choix button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
 $('dit').textContent=PROFILS.find(x=>x[0]===p)[2];
-document.querySelectorAll('.gr').forEach(g=>{let k=0;g.querySelectorAll('li').forEach(l=>{l.hidden=!l.dataset.q.includes(p);k+=!l.hidden});g.hidden=!k;g.style.display=k?'':'none'})};
+document.querySelectorAll('.gr').forEach(g=>{let k=0;g.querySelectorAll('li[data-q]').forEach(l=>{l.hidden=!l.dataset.q.includes(p);k+=!l.hidden});g.hidden=!k;g.style.display=k?'':'none'})};
 $('choix').onclick=e=>{const b=e.target.closest('button');if(!b)return;
 if(document.startViewTransition&&!calme.matches)document.startViewTransition(()=>filtre(b.dataset.p));else filtre(b.dataset.p)};
 
-const panier=()=>{document.querySelectorAll('.sv').forEach(b=>b.setAttribute('aria-pressed',pris.has(b.dataset.n)));
+const panier=()=>{document.querySelectorAll('.aj').forEach(b=>{const o=pris.has(b.dataset.n);b.setAttribute('aria-pressed',o);b.textContent=o?'Ajouté, retirer':'Ajouter à ma demande';b.closest('li').classList.toggle('pris',o)});
 $('panier').dataset.n=pris.size;if(pris.size)$('panier').textContent=pris.size>1?`Demander ces ${pris.size} services`:'Demander ce service';
 $('liste').innerHTML=[...pris].map(x=>`<button type="button" data-n="${x}" aria-label="Retirer ${x}">${x}</button>`).join('');
 $('msg').required=!pris.size;demande()};
 const bascule=e=>{const b=e.target.closest('[data-n]');if(!b)return;const x=b.dataset.n;pris.has(x)?pris.delete(x):pris.add(x);panier()};
-$('grille').onclick=bascule;$('liste').onclick=bascule;
+const ouvre=b=>document.querySelectorAll('.sv').forEach(x=>{const o=x===b&&x.getAttribute('aria-expanded')!=='true',f=x.nextElementSibling;if(x!==b&&f.hidden)return;
+const y=b.getBoundingClientRect().top;x.setAttribute('aria-expanded',o);f.hidden=!o;if(x!==b){const d=b.getBoundingClientRect().top-y;if(d)scrollBy({top:d,behavior:'instant'})}
+if(o&&!calme.matches)f.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'})});
+$('grille').onclick=e=>{const b=e.target.closest('.sv');b?ouvre(b):bascule(e)};$('liste').onclick=bascule;
 const vue=new IntersectionObserver(es=>$('panier').classList.toggle('loin',es[0].isIntersecting),{rootMargin:'0px 0px -80px'});vue.observe($('contact'));
 
 // La corde 3D : nœud puis spirale à l'accueil, un dessin par étape, un nœud qui se défait avec le message.
