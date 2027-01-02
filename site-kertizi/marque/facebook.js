@@ -1,0 +1,5 @@
+// Photo de couverture Facebook (1702 x 630, soit 851 x 315 en double). Usage : node facebook.js
+const fs=require('fs'),path=require('path'),{chromium}=require('playwright'),lis=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:851,height:315},deviceScaleFactor:2});
+await p.setContent(`<!DOCTYPE html><meta charset="utf-8"><style>${lis('../police.css')}*{margin:0;box-sizing:border-box}body{width:851px;height:315px;background:#1b3ecb;color:#fff;font-family:Onest,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}h1{font-size:43px;line-height:1.1;letter-spacing:-.03em;font-weight:500}p{margin-top:20px;font-size:19px}i{display:block;width:44px;height:4px;border-radius:2px;background:#ff6b4a;margin-bottom:22px}</style><i></i><h1>Vous avez le problème.<br>Je construis la solution.</h1><p>Sites, outils et jeux sur mesure, à Trégunc</p>`);
+await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:path.join(__dirname,'facebook-couverture.png')});await b.close()})();
