@@ -41,7 +41,7 @@ footer{border-top:1px solid #4a3423;padding:34px var(--g) 96px;color:#dcc7a5}foo
 <main><section id="carte"><div class="w"><div class="haut"><h2>La carte</h2><div id="cat" role="group" aria-label="Catégories"></div></div><div id="plats"></div><div id="aussi"></div></div></section>
 <section class="perso" id="perso"><div class="w"><div><h2>Ou faites le vôtre</h2><p>Touchez ce que vous voulez dedans. Le prix suit.</p><button class="pill" id="aj">Ajouter</button></div><div id="pile" role="img"></div><div id="ing" role="group" aria-label="Ingrédients"></div></div></section>
 <section class="cmd" id="commande"><div class="w"><div><h2>Votre commande</h2><p>Payez au comptoir en venant la chercher. Un changement ? Appelez-nous, on décroche.</p></div><div id="t" aria-live="polite"></div></div></section></main>
-<footer><div class="w"><span>11 h 30 à 14 h et 18 h 30 à 22 h</span><span>Port de plaisance, face aux bateaux</span><span>Allergènes affichés sous chaque plat</span></div></footer>
+<footer><div class="w"><span>11 h 30 à 14 h et 18 h 30 à 22 h</span><span>Port de plaisance, face aux bateaux</span><span>Allergènes affichés sous chaque plat</span><a href="../index.html" onclick="try{const d=parent.document.getElementById('vis');if(d){d.close();return false}}catch{}" style="flex-basis:100%;margin-top:18px;padding:12px 0;color:inherit;opacity:.82;font-size:14.5px;text-align:center;text-decoration:none">Site imaginé par Studio Kertizi, à Trégunc, Finistère</a></div></footer>
 <a class="pill" id="bas" href="#commande" hidden></a>
 <script>{
 const $=i=>document.getElementById(i),eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
