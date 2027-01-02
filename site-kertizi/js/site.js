@@ -1,8 +1,6 @@
 {
 // Adresse de contact publique : à renseigner ici, le formulaire ouvrira alors la messagerie du visiteur.
 const EMAIL='contact@studio-kertizi.fr';
-// Mentions légales : à remplir avant la mise en ligne. Une ligne vide s'affiche « à compléter ».
-const EDITEUR={nom:'',adresse:'',tel:'',siret:'',tva:'',mediateur:''};
 // Profils : code, nom, phrase type.
 const PROFILS=[['','Tout voir','Choisissez votre profil, ou piochez directement dans la liste.'],
 ['c','Commerce et restaurant','« Je fais mes commandes de tête, et je me trompe une fois sur deux. »'],
