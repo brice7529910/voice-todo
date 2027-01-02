@@ -10,7 +10,7 @@ fs.writeFileSync('index.html',accueil);
 for(const m of METIERS){
  const titre=`${TITRES[m.id]||m.nom}, Concarneau et alentours | Studio Kertizi`,u=S+m.id+'.html';let t=accueil;
  t=change(t,/<title>.*?<\/title>/,`<title>${titre}</title>`);
- t=change(t,/<meta name="claude:search"[^>]*>/,`<meta name="claude:search" content="${att(`Page du Studio Kertizi pour ${m.pour} : un exemple à essayer, les offres et leurs prix, puis un formulaire de contact.`)}">`);
+ t=change(t,/<meta name="claude:search"[^>]*>/,`<meta name="claude:search" content="${att(`Page du Studio Kertizi pour ${m.pour} : un exemple à essayer, les offres, puis un formulaire de contact.`)}">`);
  t=change(t,/<meta name="description"[^>]*>/,`<meta name="description" content="${att(m.intro+' Studio Kertizi, à Trégunc, près de Concarneau.')}">`);
  t=change(t,/<link rel="canonical"[^>]*>/,`<link rel="canonical" href="${u}">`);
  t=change(t,/<meta property="og:url"[^>]*?>/,`<meta property="og:url" content="${u}">`);

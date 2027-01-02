@@ -13,21 +13,6 @@ const PROFILS=[['','Tout voir','Choisissez votre profil, ou piochez directement 
 const AVIS=[];
 // Sur une page métier, l'accueil n'existe pas : ses rubriques se dessinent dans des blocs vides, jamais affichés.
 const PAGE=document.body.dataset.page||'',vides={},$=i=>document.getElementById(i)||(vides[i]||=document.createElement('div')),F=['nom','act','mel','msg'],calme=matchMedia('(prefers-reduced-motion:reduce)'),borne=x=>Math.min(1,Math.max(0,x));
-// Prix de départ affichés. Une ligne à retirer ou à changer, et le site suit.
-const PRIX={'Création de site':'Dès 890 €','Entretien du site':'35 € par mois','Jeu de piste et visite':'Dès 2 490 €','Fiche Google':'190 €, puis 69 € par mois avec les avis','Réponses aux avis':'69 € par mois, fiche Google comprise','Saisies automatiques':'Dès 490 €','Atelier pour une équipe':'Dès 600 € la demi-journée, par groupe'};
-// Section Tarifs : [prix, précision, titre, texte, nom ajouté à la demande]. À garder d'accord avec PRIX et js/metiers.js.
-const TARIFS=[['190 €','puis 69 € par mois','Fiche Google et avis','Votre fiche remise au propre, puis une réponse préparée pour chaque avis, jusqu’à 20 par mois.','Fiche Google'],
-['dès 890 €','','Site de cinq pages','Clair, rapide, lisible sur téléphone, textes compris. Entretien en option : 35 € par mois, 30 minutes de modifications incluses.','Création de site'],
-['dès 1 490 €','','Site de camping','Emplacements, tarifs par période, plan et accès, en trois langues. Réservation en ligne en option, sur devis.','Site du camping'],
-['dès 490 €','','Automatisation','Une corvée qui revient chaque semaine : on la fait faire par l’ordinateur. Si un abonnement est nécessaire, son prix est annoncé avant.','Saisies automatiques'],
-['dès 600 €','la demi-journée','Atelier IA en équipe','Les bases, les bons réflexes et des exercices sur votre travail. Prix par groupe.','Atelier pour une équipe'],
-['dès 2 490 €','','Jeu de piste sur mesure','Votre lieu se visite en jouant, sur téléphone, avec une histoire écrite pour lui.','Jeu de piste et visite']];
-// Packs, même format. Au plus 10 % sous la somme des prix de départ ci-dessus, jamais sur les abonnements.
-const PACKS=[['dès 990 €','séparément : 1 080 €','Bien démarrer','Le site de cinq pages et votre fiche Google remise au propre. Tout est juste, partout, dès l’ouverture.','Pack Bien démarrer'],
-['dès 990 €','séparément : 1 090 €','Équipe','Un atelier d’une demi-journée, puis une corvée de votre équipe confiée à l’ordinateur.','Pack Équipe'],
-['dès 3 790 €','séparément : 4 170 €','Camping complet','Le site du camping, la fiche Google et un jeu de piste pour les familles.','Pack Camping complet']];
-const carte=x=>`<article><p class="gros">${x[0]}${x[1]?` <small>${x[1]}</small>`:''}</p><h3>${x[2]}</h3><p>${x[3]}</p><button type="button" class="aj" data-n="${x[4]}" aria-pressed="false" aria-label="Ajouter à ma demande : ${x[2]}">Ajouter à ma demande</button></article>`;
-$('t-liste').innerHTML=TARIFS.map(carte).join('');$('k-liste').innerHTML=PACKS.map(carte).join('');
 $('e-liste').innerHTML=EXEMPLES.map((x,i)=>`<a href="exemples/${x[0]}.html" data-e="${i}"><div class="vue"><img src="exemples/vues/${x[0]}.webp" loading="lazy" alt="Page d’accueil du site de démonstration ${x[1]}"></div><h3>${x[2]}</h3><p>${x[3]}</p><b>Visiter ${x[1]}</b></a>`).join('');
 let vu=null,taille='o';
 const cadreV=()=>{$('v-e').dataset.t=taille;$('v-t').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===taille))};
@@ -35,8 +20,7 @@ const visite=i=>{vu=EXEMPLES[i];$('v-nom').textContent=vu[1]+', exemple';$('v-e'
 addEventListener('click',e=>{const a=e.target.closest('[data-e]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();visite(a.dataset.e)}});
 $('v-t').onclick=e=>{if(e.target.dataset.t){taille=e.target.dataset.t;cadreV()}};$('v-x').onclick=()=>$('vis').close();$('vis').onclose=()=>$('v-e').innerHTML='';
 $('v-ok').onclick=()=>{pris.add(vu[4]);panier();$('vis').close();$('contact').scrollIntoView()};
-addEventListener('click',e=>{const a=e.target.closest('[data-lance]');if(a){pris.add(a.dataset.lance);panier();$('contact').scrollIntoView()}});
-const NOMS=METIERS.flatMap(m=>[m.pack,...m.plus.map(x=>x[3])]).concat(EXEMPLES.map(x=>x[4]),PACKS.map(x=>x[4]),'Offre de lancement, site');
+const NOMS=METIERS.flatMap(m=>[m.pack,...m.plus.map(x=>x[2])]).concat(EXEMPLES.map(x=>x[4]));
 let profil='',pris=new Set();
 const sur=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 $('a-liste').innerHTML=AVIS.map(a=>`<li><blockquote>« ${sur(a.texte)} »</blockquote><p>${sur(a.nom)}, ${sur(a.role)}<br>Service rendu en ${sur(a.service)}, avis publié le ${sur(a.publie)}</p></li>`).join('');$('avis').hidden=!AVIS.length;
@@ -67,7 +51,7 @@ demo();
 
 $('choix').innerHTML=PROFILS.map(p=>`<button type="button" id="p-${p[0]||'tous'}" data-p="${p[0]}">${p[1]}</button>`).join('');
 let n=0;
-$('grille').innerHTML=SERVICES.map((g,i)=>`<div class="gr"><h3><button type="button" class="gt" aria-expanded="false" aria-controls="g${i}"><b>${g[0]}</b><span></span><i></i></button></h3><ul id="g${i}" hidden>${g[1].map(s=>`<li data-q="${s[2]}" style="view-transition-name:s${n}"><button type="button" class="sv" id="s${n}" aria-expanded="false" aria-controls="f${n}" data-o="${s[0]}"><b>${s[0]}</b><span>${s[1]}</span>${PRIX[s[0]]?`<em>${PRIX[s[0]]}</em>`:''}<i></i></button><div class="fi" id="f${n++}" hidden><p class="cas">${s[3]}</p><h4>Ce que vous recevez</h4><ol>${s[4].map(x=>`<li>${x}</li>`).join('')}</ol><p>${s[5]}</p><button type="button" class="aj" data-n="${s[0]}" aria-pressed="false">Ajouter à ma demande</button></div></li>`).join('')}</ul></div>`).join('');
+$('grille').innerHTML=SERVICES.map((g,i)=>`<div class="gr"><h3><button type="button" class="gt" aria-expanded="false" aria-controls="g${i}"><b>${g[0]}</b><span></span><i></i></button></h3><ul id="g${i}" hidden>${g[1].map(s=>`<li data-q="${s[2]}" style="view-transition-name:s${n}"><button type="button" class="sv" id="s${n}" aria-expanded="false" aria-controls="f${n}" data-o="${s[0]}"><b>${s[0]}</b><span>${s[1]}</span><i></i></button><div class="fi" id="f${n++}" hidden><p class="cas">${s[3]}</p><h4>Ce que vous recevez</h4><ol>${s[4].map(x=>`<li>${x}</li>`).join('')}</ol><p>${s[5]}</p><button type="button" class="aj" data-n="${s[0]}" aria-pressed="false">Ajouter à ma demande</button></div></li>`).join('')}</ul></div>`).join('');
 
 const filtre=p=>{profil=p;document.querySelectorAll('#choix button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
 $('dit').textContent=PROFILS.find(x=>x[0]===p)[2];
@@ -83,7 +67,7 @@ const bascule=e=>{const b=e.target.closest('[data-n]');if(!b)return;const x=b.da
 const ouvre=b=>document.querySelectorAll('.sv').forEach(x=>{const o=x===b&&x.getAttribute('aria-expanded')!=='true',f=x.nextElementSibling;if(x!==b&&f.hidden)return;
 const y=b.getBoundingClientRect().top;x.setAttribute('aria-expanded',o);f.hidden=!o;if(x!==b){const d=b.getBoundingClientRect().top-y;if(d)scrollBy({top:d,behavior:'instant'})}
 if(o&&!calme.matches)f.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'})});
-$('grille').onclick=e=>{const t=e.target.closest('.gt');if(t){const o=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',o);$(t.getAttribute('aria-controls')).hidden=!o;demande();return}const b=e.target.closest('.sv');b?ouvre(b):bascule(e)};$('liste').onclick=bascule;$('t-liste').onclick=$('k-liste').onclick=bascule;
+$('grille').onclick=e=>{const t=e.target.closest('.gt');if(t){const o=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',o);$(t.getAttribute('aria-controls')).hidden=!o;demande();return}const b=e.target.closest('.sv');b?ouvre(b):bascule(e)};$('liste').onclick=bascule;
 const menu=o=>{$('menu').setAttribute('aria-expanded',o);$('liens').classList.toggle('ouvert',o)};
 $('menu').onclick=()=>menu($('menu').getAttribute('aria-expanded')!=='true');$('liens').onclick=e=>{if(e.target.closest('a'))menu(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('liens').classList.contains('ouvert')){menu(false);$('menu').focus()}});
