@@ -35,7 +35,8 @@ const visite=i=>{vu=EXEMPLES[i];$('v-nom').textContent=vu[1]+', exemple';$('v-e'
 addEventListener('click',e=>{const a=e.target.closest('[data-e]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();visite(a.dataset.e)}});
 $('v-t').onclick=e=>{if(e.target.dataset.t){taille=e.target.dataset.t;cadreV()}};$('v-x').onclick=()=>$('vis').close();$('vis').onclose=()=>$('v-e').innerHTML='';
 $('v-ok').onclick=()=>{pris.add(vu[4]);panier();$('vis').close();$('contact').scrollIntoView()};
-const NOMS=METIERS.flatMap(m=>[m.pack,...m.plus.map(x=>x[3])]).concat(EXEMPLES.map(x=>x[4]),PACKS.map(x=>x[4]));
+addEventListener('click',e=>{const a=e.target.closest('[data-lance]');if(a){pris.add(a.dataset.lance);panier();$('contact').scrollIntoView()}});
+const NOMS=METIERS.flatMap(m=>[m.pack,...m.plus.map(x=>x[3])]).concat(EXEMPLES.map(x=>x[4]),PACKS.map(x=>x[4]),'Offre de lancement, site');
 let profil='',pris=new Set();
 const sur=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 $('a-liste').innerHTML=AVIS.map(a=>`<li><blockquote>« ${sur(a.texte)} »</blockquote><p>${sur(a.nom)}, ${sur(a.role)}<br>Service rendu en ${sur(a.service)}, avis publié le ${sur(a.publie)}</p></li>`).join('');$('avis').hidden=!AVIS.length;
