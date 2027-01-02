@@ -12,7 +12,7 @@ const PROFILS=[['','Tout voir','Choisissez votre profil, ou piochez directement 
 // Exemple de ligne : {texte:'…',nom:'…',role:'…',service:'mars 2027',publie:'2 avril 2027'}
 const AVIS=[];
 // Sur une page métier, l'accueil n'existe pas : ses rubriques se dessinent dans des blocs vides, jamais affichés.
-const PAGE=document.body.dataset.page||'',vides={},$=i=>document.getElementById(i)||(vides[i]||=document.createElement('div')),F=['nom','act','msg'],calme=matchMedia('(prefers-reduced-motion:reduce)'),borne=x=>Math.min(1,Math.max(0,x));
+const PAGE=document.body.dataset.page||'',vides={},$=i=>document.getElementById(i)||(vides[i]||=document.createElement('div')),F=['nom','act','mel','msg'],calme=matchMedia('(prefers-reduced-motion:reduce)'),borne=x=>Math.min(1,Math.max(0,x));
 // Prix de départ affichés. Une ligne à retirer ou à changer, et le site suit.
 const PRIX={'Création de site':'Dès 890 €','Entretien du site':'35 € par mois','Jeu de piste et visite':'Dès 2 490 €','Fiche Google':'190 €, puis 69 € par mois avec les avis','Réponses aux avis':'69 € par mois, fiche Google comprise','Saisies automatiques':'Dès 490 €','Atelier pour une équipe':'Dès 600 € la demi-journée, par groupe'};
 // Section Tarifs : [prix, précision, titre, texte, nom ajouté à la demande]. À garder d'accord avec PRIX et js/metiers.js.
@@ -100,7 +100,7 @@ const ligneM=(t,v)=>`<dt>${t}</dt><dd>${v?sur(v):'À compléter'}</dd>`;
 const MENTIONS={id:'mentions',pour:'mentions',html:()=>`<section class="ment"><div class="w"><h1>Mentions légales</h1>
 <h2>Qui édite ce site</h2><dl>${ligneM('Nom',EDITEUR.nom)}${ligneM('Nom commercial','Studio Kertizi')}${ligneM('Adresse',EDITEUR.adresse)}${ligneM('Téléphone',EDITEUR.tel)}${ligneM('E-mail',EMAIL)}${ligneM('SIRET',EDITEUR.siret)}${EDITEUR.tva?ligneM('TVA',EDITEUR.tva):''}${ligneM('Directeur de la publication',EDITEUR.nom)}${EDITEUR.mediateur?ligneM('Médiateur de la consommation',EDITEUR.mediateur):''}</dl>
 <h2>Qui l’héberge</h2><p>OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. Téléphone : 1007.</p>
-<h2>Vos données</h2><p>Ce site ne dépose pas de cookie et ne mesure pas votre visite. Le formulaire ne garde rien : il prépare un message que vous envoyez vous-même. Si vous m’écrivez, votre message sert uniquement à vous répondre. Vous pouvez demander à le consulter ou à le faire supprimer, et saisir la CNIL en cas de désaccord.</p>
+<h2>Vos données</h2><p>Ce site ne dépose pas de cookie et ne mesure pas votre visite. Le formulaire m’envoie par e-mail votre nom, votre activité, votre adresse et votre message, en passant par mon hébergeur, OVH. Rien n’est enregistré sur le site. Je m’en sers uniquement pour vous répondre et je les garde le temps de traiter votre demande. Vous pouvez demander à le consulter ou à le faire supprimer, et saisir la CNIL en cas de désaccord.</p>
 <h2>Images et textes</h2><p>Les textes, le logo et les jeux appartiennent au Studio Kertizi. Certaines images sont créées par IA. Les exemples des démonstrations et les sept sites à visiter sont inventés, leurs images sont créées par ordinateur. Polices Onest, Gabarito, Big Shoulders, Caprasimo, Figtree, Bricolage Grotesque, Outfit, Instrument Sans, Familjen Grotesk et Lexend, sous licence libre SIL OFL.</p></div></section>`};
 const vueDe=()=>{if(PAGE){metier=METIERS.find(x=>x.id===PAGE);exemple();panier();return}const k=location.hash.slice(1),m=k==='mentions'?MENTIONS:METIERS.find(x=>x.id===k)||null;if(k==='contact'||m===metier)return;
 metier=m;ex=0;$('v-accueil').hidden=!!m;$('v-metier').hidden=!m;$('v-metier').innerHTML=m?(m.html?m.html():page(m)):'';if(m&&!m.html){exemple();panier()}
@@ -129,16 +129,20 @@ const demande=()=>{attente||=requestAnimationFrame(avance)};
 addEventListener('scroll',demande,{passive:true});addEventListener('resize',demande);$('msg').addEventListener('input',demande);avance();vueDe();
 if(PAGE){const o=new IntersectionObserver(x=>{if(x[0].isIntersecting){o.disconnect();charge()}},{rootMargin:'900px'});o.observe($('s-fin'))}else document.readyState==='complete'?charge():addEventListener('load',charge);
 
-if(EMAIL){const a=document.createElement('a');a.href='mailto:'+EMAIL;a.textContent=EMAIL;const b=document.createElement('button');b.type='button';b.className='cop';b.textContent='Copier l’adresse';b.onclick=async()=>{$('etat').textContent=await copie(EMAIL)?'Adresse copiée.':'La copie est bloquée ici. Gardez l’appui sur l’adresse pour la copier.'};$('adr').append(a,b);$('go').textContent='Préparer mon e-mail';$('cop').hidden=false}
+if(EMAIL){const a=document.createElement('a');a.href='mailto:'+EMAIL;a.textContent=EMAIL;const b=document.createElement('button');b.type='button';b.className='cop';b.textContent='Copier l’adresse';b.onclick=async()=>{$('etat').textContent=await copie(EMAIL)?'Adresse copiée.':'La copie est bloquée ici. Gardez l’appui sur l’adresse pour la copier.'};$('adr').append(a,b);$('go').textContent='Envoyer mon message';$('cop').hidden=false}
 else $('adr').textContent='L’adresse de contact sera ajoutée ici avant la mise en ligne.';
 // Copie, avec un second moyen quand le navigateur ou l'appli qui affiche la page refuse le premier.
 const copie=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{const z=document.createElement('textarea'),f=document.activeElement;z.value=t;z.readOnly=true;z.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';document.body.append(z);z.select();z.setSelectionRange(0,t.length);let o=false;try{o=document.execCommand('copy')}catch{}z.remove();f?.focus({preventScroll:true});return o}};
-const texte=()=>{const v=i=>$(i).value.trim();return['Bonjour,',pris.size&&'Ces services m’intéressent :\n'+[...pris].map(x=>'- '+x).join('\n'),v('msg'),v('nom')+(v('act')?', '+v('act'):'')].filter(Boolean).join('\n\n')};
+const texte=()=>{const v=i=>$(i).value.trim();return['Bonjour,',pris.size&&'Ces services m’intéressent :\n'+[...pris].map(x=>'- '+x).join('\n'),v('msg'),v('nom')+(v('act')?', '+v('act'):''),v('mel')].filter(Boolean).join('\n\n')};
 const copier=async()=>{$('etat').textContent=await copie(texte())?'Message copié. '+(EMAIL?'Collez-le dans un e-mail à '+EMAIL+'.':'Rien n’a été envoyé.'):'La copie est bloquée ici. Sélectionnez votre texte pour le copier.'};
 $('cop').onclick=()=>{if($('f').reportValidity())copier()};
-$('f').onsubmit=e=>{e.preventDefault();if(!EMAIL)return copier();
-$('etat').textContent='Votre messagerie s’ouvre avec le message prêt à envoyer. Rien ne s’ouvre ? Touchez « Copier mon message », puis collez-le dans un e-mail à '+EMAIL+'.';
+const messagerie=()=>{$('etat').textContent='L’envoi direct ne répond pas. Votre messagerie s’ouvre avec le message prêt à partir. Rien ne s’ouvre ? Touchez « Copier mon message », puis collez-le dans un e-mail à '+EMAIL+'.';
 location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Un problème à résoudre')}&body=${encodeURIComponent(texte().replace(/\n/g,'\r\n'))}`};
+// Envoi direct par envoi.php. S'il échoue, la messagerie du visiteur prend le relais : aucun message perdu.
+$('f').onsubmit=async e=>{e.preventDefault();if(!EMAIL)return copier();const b=$('go');if(b.disabled)return;b.disabled=true;$('etat').textContent='Envoi en cours…';
+const d=new FormData;['nom','act','mel','msg','site'].forEach(i=>d.append(i,$(i).value));d.append('pris',[...pris].map(x=>'- '+x).join('\n'));
+let ok=false;try{const r=await fetch('envoi.php',{method:'POST',body:d,signal:AbortSignal.timeout?.(15000)});ok=r.ok&&(await r.json()).ok===true}catch{}
+b.disabled=false;if(!ok)return messagerie();const m=$('mel').value.trim();$('f').reset();pris.clear();panier();demande();$('etat').textContent='Message envoyé, merci. Je vous réponds à '+m+'.'};
 const h=window.claude?.hot,start=d=>{filtre(PROFILS.some(x=>x[0]===d?.profil)?d.profil:'');pris=new Set((d?.pris||[]).filter(x=>NOMS.includes(x)||SERVICES.some(g=>g[1].some(s=>s[0]===x))));panier();F.forEach(i=>{if(d?.v?.[i])$(i).value=d.v[i]})};
 h?.snapshot?.(()=>({profil,pris:[...pris],v:Object.fromEntries(F.map(i=>[i,$(i).value]))}));
 h?.ready?h.ready(start):start(h?.data);
