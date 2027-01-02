@@ -20,6 +20,10 @@ const visite=i=>{vu=EXEMPLES[i];$('v-nom').textContent=vu[1]+', exemple';$('v-e'
 addEventListener('click',e=>{const a=e.target.closest('[data-e]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();visite(a.dataset.e)}});
 $('v-t').onclick=e=>{if(e.target.dataset.t){taille=e.target.dataset.t;cadreV()}};$('v-x').onclick=()=>$('vis').close();$('vis').onclose=()=>$('v-e').innerHTML='';
 $('v-ok').onclick=()=>{pris.add(vu[4]);panier();$('vis').close();$('contact').scrollIntoView()};
+// Feuille de tarifs : les prix s'écrivent dans index.html (dialog « feuille »), puis node pages.js.
+addEventListener('click',e=>{if(e.target.closest('[data-feuille]')){$('feuille').showModal();$('feuille').scrollTop=0}});
+$('ft-x').onclick=()=>$('feuille').close();$('feuille').onclick=e=>{if(e.target===$('feuille'))$('feuille').close()};
+$('ft-ok').onclick=()=>{const m=METIERS.find(x=>x.id===PAGE);if(m){pris.add(m.pack);panier()}$('feuille').close();$('contact').scrollIntoView();$('nom').focus({preventScroll:true})};
 const NOMS=METIERS.flatMap(m=>[m.pack,...m.plus.map(x=>x[2])]).concat(EXEMPLES.map(x=>x[4]));
 let profil='',pris=new Set();
 const sur=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
