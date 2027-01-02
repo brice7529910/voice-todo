@@ -30,6 +30,9 @@ if ($f && flock($f, LOCK_EX)) {
   ftruncate($f, 0); rewind($f); fwrite($f, implode(',', $t)); fclose($f);
 }
 $corps = "Nom : $nom\nActivité : " . ($act ?: 'non précisée') . "\nE-mail : $mel\n" . ($pris !== '' ? "\nServices choisis :\n$pris\n" : '') . "\nMessage :\n$msg\n\n--\nEnvoyé depuis le formulaire du site. Répondez à cet e-mail pour écrire au visiteur.\n";
-$sujet = '=?UTF-8?B?' . base64_encode('Demande depuis le site') . '?=';
+// Nom et heure dans le titre : sinon la messagerie range tous les clients dans la même conversation.
+date_default_timezone_set('Europe/Paris');
+$titre = 'Demande de ' . (preg_match('/^.{1,40}/u', $nom, $n) ? $n[0] : 'visiteur') . ', le ' . date('d/m à H:i');
+$sujet = implode(' ', array_map(function ($x) { return '=?UTF-8?B?' . base64_encode($x) . '?='; }, preg_split('/(?<=\G.{10})/us', $titre, -1, PREG_SPLIT_NO_EMPTY)));
 $ok = mail(A, $sujet, chunk_split(base64_encode($corps)), implode("\r\n", ['From: Studio Kertizi <' . A . '>', 'Reply-To: ' . $mel, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=utf-8', 'Content-Transfer-Encoding: base64']));
 fin($ok ? 200 : 500, $ok);
